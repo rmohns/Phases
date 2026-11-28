@@ -18,6 +18,8 @@ public enum SyntheticInput {
     case escape = 53
     // Draft 64: folding grid headings [D-grid-collapse].
     case leftArrow = 123
+    // Draft 66: ⌘. cancels a dialog [D-cancel-keys].
+    case period = 47
   }
 
   package static func click(at point: CGPoint) async throws {

@@ -198,6 +198,14 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
 
 ## Other investigations
 
+- `[L-one-key-per-button]` **An alert button holds one key, so a default
+  Cancel can't also answer Escape and ⌘. by itself, in SwiftUI or
+  AppKit.** Verified. Promoted to `[Q-one-key-per-button]` (2026-11-28),
+  then demoted the same day before merging: draft 67 doesn't make Cancel
+  the default, so nothing works around it now. The entry, with its
+  `[Q-one-key-per-button]` tag, is in the record. ⌘. follows whichever
+  button holds Escape, and `NSAlert` gives a button titled "Cancel"
+  Escape. Record: `[X-cancel-keys]`.
 - `[L-store-watch]` **Watching the wallpaper store hears System Settings
   picks within about 0.3 s.** Verified, one display. Promoted to
   `[Q-wallpaper-store]` (2026-11-06). Record: `[X-wallpaper-store-watch]`.

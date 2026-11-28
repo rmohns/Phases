@@ -8,7 +8,6 @@ struct SettingsView: View {
   @State private var memoryFootprint: UInt64?
   /// [D-cache-in-about] Read each time Settings appears, and after Clear….
   @State private var photoCacheUsage: PhotoCache.Usage?
-  @State private var isConfirmingClearCache = false
 
   var body: some View {
     Form {
@@ -98,6 +97,8 @@ struct SettingsView: View {
       // No Quit button; Quit is in the app menu [D-app-menu].
       Section("Launch & Quit") {
         Toggle("Launch at Login", isOn: launchAtLoginBinding)
+          // [D-ui-test-ids]
+          .accessibilityIdentifier("launchAtLoginSwitch")
         if scheduler.launchAtLogin.needsApproval {
           HStack {
             Text("Waiting for approval in System Settings.")
@@ -141,7 +142,14 @@ struct SettingsView: View {
           LabeledContent {
             HStack {
               Text(PhotoCacheRules.usageText(bytes: photoCacheUsage.bytes, photos: photoCacheUsage.photos))
-              Button("Clear…") { isConfirmingClearCache = true }
+              // [D-cancel-keys] AppKit's alert, not SwiftUI's: SwiftUI
+              // can't make Cancel the default and keep Escape and ⌘.
+              Button("Clear…") {
+                ClearCacheConfirmation.ask(over: NSApp.keyWindow) {
+                  scheduler.clearPhotoCache()
+                  self.photoCacheUsage = scheduler.photoCacheUsage()
+                }
+              }
                 // [D-ui-test-ids]
                 .accessibilityIdentifier("clearPhotoCacheButton")
             }
@@ -161,17 +169,6 @@ struct SettingsView: View {
     .onAppear {
       memoryFootprint = MemoryUse.footprint()
       photoCacheUsage = scheduler.photoCacheUsage()
-    }
-    .alert("Clear the Photos cache?", isPresented: $isConfirmingClearCache) {
-      Button("Clear") {
-        scheduler.clearPhotoCache()
-        photoCacheUsage = scheduler.photoCacheUsage()
-      }
-      // [D-cache-in-about] Cancel is the default.
-      Button("Cancel", role: .cancel) {}
-        .keyboardShortcut(.defaultAction)
-    } message: {
-      Text("Phases will download photos again as it needs them. Photos in use as a wallpaper are kept.")
     }
     .alert("Launch Phases at login?", isPresented: $isConfirmingLaunchAtLogin) {
       Button("Add Login Item") { scheduler.launchAtLogin.enable() }

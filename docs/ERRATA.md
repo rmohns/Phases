@@ -606,6 +606,9 @@ once run.
     was drawn on a SwiftUI `Menu` label. That version had dead zones and
     opened like a pull-down, and was replaced the same day; see the
     record.
+- An alert button answers one key, so a default Cancel loses Escape
+  and ⌘.: Demoted to `[L-one-key-per-button]` (2026-11-28); the entry,
+  `[Q-one-key-per-button]`, is in `[X-cancel-keys]`.
 
 ### Build (Xcode)
 

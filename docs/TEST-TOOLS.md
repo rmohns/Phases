@@ -27,7 +27,7 @@ Used by both groups. Reference, not steps.
   it to `SyntheticInput` and `phases-drive`.
   - From `UITests/`: `swift run phases-drive where`,
     `… move <x> <y>`, `… click <x> <y>`,
-    `… key tab|down|right|x [shift] [cmd] [opt] [ctrl]` (modifiers are pressed
+    `… key tab|down|right|x|escape|return|period [shift] [cmd] [opt] [ctrl]` (period and the Escape and Return keys from 2026-11-28, for `[D-cancel-keys]`; modifiers are pressed
     around the key `[D-input-modifier-keys]`), and `… flags`, which sends
     no input and prints the modifiers the system reads as held.
   - From 2026-11-25 (Phase editor checks): `… wheel <x> <y> <lines>`, a
@@ -300,6 +300,17 @@ neither can leak into normal use.
     both sides. Faking the Mac's memory rather than moving the 16 GB line
     tests the real threshold (author asked for a way to test it,
     2026-11-24, GitHub issue #2).
+  - `[D-test-photo-cache-files]` start the test photo cache with `<n>`
+    placeholder files of 1 MB each, as if just fetched, when launched
+    with `-PhasesUITestPhotoCacheFiles <n>` as well. Written after the
+    launch cleanup `[D-photos-cache-cleanup]`, so it keeps them; any
+    earlier test cache files are deleted first. Ignored outside test
+    mode, which never touches the user's cache. *Why:* About's Photos
+    Cache line `[D-cache-in-about]` shows only with something to show,
+    and a Clear… test needs files whose disappearance tells Clear from
+    Cancel. The app is sandboxed, so the test can't put files in its
+    cache itself (`[D-cancel-keys]`, Claude, 2026-11-28; approved by the
+    author, 2026-11-28).
   - AppKit's own saved window frame and sidebar layout live in the normal
     settings, outside the separate store. The UI tests record both before
     each launch, clear them so the test starts from the defaults, and put

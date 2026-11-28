@@ -528,10 +528,34 @@ and to Settings, not to the phase editor.
       unit-tested.
     - **Clear…** asks first: "Clear the Photos cache?", with "Phases
       will download photos again as it needs them. Photos in use as a
-      wallpaper are kept." and the buttons **Clear** and **Cancel**
-      (Cancel the default). Clear deletes every file the cleanup rules
-      may delete; the files they never delete stay
+      wallpaper are kept." Buttons, left to right: **Cancel**, then
+      **Clear Cache** at the right as the default (draft 67). Return
+      clears; Escape and ⌘. cancel `[D-cancel-keys]`. Neither button is
+      colored as destructive. Clear Cache deletes every file the cleanup
+      rules may delete; the files they never delete stay
       `[D-photos-cache-cleanup]`. The line then shows what's left.
+      - *Why this order and default:* the Mac's rule since 1984: the
+        action button is at the right and is the default, with Cancel
+        immediately to its left (author, 2026-11-28, citing the Mac
+        OS 8 HIG: "Place the action button in the lower-right corner
+        with the Cancel button to its left"). That HIG keeps a default
+        off only a *dangerous* action, "for example, if it causes a loss
+        of user data"; clearing loses nothing, since Phases downloads
+        photos again and keeps the ones in use, so it can be the
+        default.
+      - *Why not red:* destructive red on a harmless
+        action reads as danger it doesn't carry, and draft 66 also
+        colored Cancel blue as the default, so both buttons were
+        colored and neither color meant what it usually does (author,
+        2026-11-28).
+      - *Why "Clear Cache," not "Clear":* the button names what it
+        clears (HIG: "name a button with a verb that describes the
+        action that it performs").
+      - *History:* drafts 65–66 had Cancel first and default, Clear red
+        at the right. Draft 66's Return-Escape-⌘. arrangement needed a
+        key monitor to work around `[Q-one-key-per-button]`
+        (`[X-cancel-keys]`); this layout needs none, since `NSAlert`
+        gives a button titled "Cancel" Escape and ⌘. by itself.
     - *Why in About:* it's information, like Memory. The button makes it
       the odd line out, but it should rarely be needed, since the cleanup
       rules keep the cache small by themselves. It's there so nobody has
