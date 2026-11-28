@@ -287,6 +287,8 @@ private struct ThumbnailCell: View {
   var isSelected: Bool
   /// Whether the grid's keyboard cursor is on this image.
   var showsCursor: Bool
+  /// How far the selection plate reaches outside the cell.
+  private static let plateReach: CGFloat = 5
   @State private var image: NSImage?
   @Environment(\.displayScale) private var displayScale
 
@@ -307,14 +309,7 @@ private struct ThumbnailCell: View {
         .clipShape(.rect(cornerRadius: 6))
         .overlay {
           RoundedRectangle(cornerRadius: 6)
-            .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.separator), lineWidth: isSelected ? 3 : 1)
-        }
-        .overlay {
-          if showsCursor {
-            RoundedRectangle(cornerRadius: 9)
-              .strokeBorder(Color(nsColor: .keyboardFocusIndicatorColor), lineWidth: 3)
-              .padding(-4)
-          }
+            .strokeBorder(.separator, lineWidth: 1)
         }
         .overlay(alignment: .topTrailing) {
           if isSelected {
@@ -331,6 +326,23 @@ private struct ThumbnailCell: View {
         .lineLimit(1)
         .truncationMode(.middle)
         .foregroundStyle(isSelected ? .primary : .secondary)
+    }
+    // [X-grid-selection-plate] The plate and cursor ring reach into the
+    // grid's 12 pt gaps instead of taking layout space, so nothing in the
+    // grid moves or resizes when the selection changes.
+    .background {
+      if isSelected {
+        RoundedRectangle(cornerRadius: 6 + Self.plateReach)
+          .fill(.tint.opacity(0.35))
+          .padding(-Self.plateReach)
+      }
+    }
+    .overlay {
+      if showsCursor {
+        RoundedRectangle(cornerRadius: 6 + Self.plateReach)
+          .strokeBorder(Color(nsColor: .keyboardFocusIndicatorColor), lineWidth: 3)
+          .padding(-Self.plateReach)
+      }
     }
     .contentShape(.rect)
     .task(id: name) {
