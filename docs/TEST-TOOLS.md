@@ -309,8 +309,8 @@ neither can leak into normal use.
     Cache line `[D-cache-in-about]` shows only with something to show,
     and a Clear… test needs files whose disappearance tells Clear from
     Cancel. The app is sandboxed, so the test can't put files in its
-    cache itself (`[D-cancel-keys]`, Claude, 2026-11-28; to be approved
-    with that change).
+    cache itself (`[D-cancel-keys]`, Claude, 2026-11-28; approved by the
+    author, 2026-11-28).
   - AppKit's own saved window frame and sidebar layout live in the normal
     settings, outside the separate store. The UI tests record both before
     each launch, clear them so the test starts from the defaults, and put

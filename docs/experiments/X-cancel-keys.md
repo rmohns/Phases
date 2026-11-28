@@ -8,7 +8,7 @@ Listed in [EXPERIMENTS.md](../EXPERIMENTS.md) "Other investigations".
 - **When, on what:** from 2026-11-28, macOS 27.2. Each candidate is
   built into Phases on the branch and checked by an interface test that
   opens Settings › About › Clear… in UI test mode and presses each key.
-- **Branch:** `fix/cancel-keys` (the fix and its experiment share it).
+- **Branch:** `fix/cancel-keys` (the fix and its experiment share it), archived as tag `archive/fix/cancel-keys`; the fix landed on `main` (draft 67).
 - **Outcome:** (b2) works: `NSAlert` with Cancel on Return plus a key monitor for Escape and ⌘. (runs 4 and 5). Neither a SwiftUI alert nor a plain `NSAlert` can do all three (runs 1–3). Promoted to `[Q-one-key-per-button]`. *Then* (2026-11-28, before merging): the author rejected a default Cancel on the Mac's button rules; draft 67 makes Clear Cache the default, a plain `NSAlert` with no monitor, and the quirk was demoted back into this record ("Retired before merging").
 - **Findings:** `[L-one-key-per-button]`.
 
