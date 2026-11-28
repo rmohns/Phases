@@ -6,15 +6,15 @@ each item names its draft and commit. Work that landed between two drafts
 is listed under the draft it landed on. Doc-process and rules changes are
 left out.
 
-**Key:** **New** feature · **Changed** behavior · **Fix** bug fix ·
-**Tests** test tooling
+**Key:** **New:** feature · **Changed:** behavior · **Fix:** bug fix ·
+**Tests:** QA & test tooling
 
 ## October 2026
 
 ### 2026-10-25 · Drafts 1–3
 The first version: a menu bar wallpaper scheduler, renamed Phases the same
-day and rounded out with appearance conditions and restoring the wallpaper
-on quit.
+day; added appearance conditions and restoring the user's previous wallpaper 
+on quit. Set initial requirements to always write spec first, then code.
 - **New:** "Wallpaper Scheduler": a menu bar app running a list of phases,
   each starting at a clock time, dawn, or dusk (with offset), or Always.
   Images from one folder, Random or In order, optional rotation, per-display
@@ -29,7 +29,8 @@ on quit.
   `4e86957`).
 
 ### 2026-10-26 · Drafts 4–5
-Crossfade transitions, and getting them to run without flashing.
+Crossfade transitions; getting them to run without flashing, twitching 
+or glitching.
 - **New:** crossfade transition, using a cover window over the desktop
   (draft 4, `23d8129`).
 - **Changed:** only Quit keeps a keyboard shortcut (draft 5, `505d2da`).
@@ -40,8 +41,8 @@ Crossfade transitions, and getting them to run without flashing.
   removed (draft 5, `505d2da`).
 
 ### 2026-10-27 · Drafts 6–10
-One window for everything, and a visual identity: icons and a branding
-panel, refined over several drafts.
+Unified window design, light visual identity: icons and a brand panel, 
+refined over several drafts.
 - **New:** image selections per display (draft 6, `3c76bea`).
 - **New:** app and menu bar icons; branding panel; App and Phases sidebar
   sections (draft 7, `f7b1272`).
@@ -58,9 +59,9 @@ panel, refined over several drafts.
 - **Fix:** tagline cut off after its first line (draft 10, `17ca9a3`).
 
 ### 2026-10-28 · Drafts 11–24
-Paying down UI debt in the sidebar, keyboard focus, and window layout, and
-laying groundwork: unit tests, diagnostic logging, and tagged decisions and
-quirks.
+Pay down UI debt: sidebar, keyboard focus, window layout. Build infrastructure 
+to prevent regressions: unit tests, diagnostic logging, and tagged decisions 
+and quirks to prevent breaking references.
 - **New:** Restore original wallpaper on quit becomes a preference
   (draft 13, `6a7ce87`).
 - **New:** version, spec draft, and build time in Settings (draft 23,
@@ -103,8 +104,10 @@ quirks.
   (draft 24, `2b31671`).
 
 ### 2026-10-29 · Drafts 25–31
-Making Phases behave like a regular Mac app (Dock icon, menus, Quit, and
-window focus across Spaces), and the first UI regression tests.
+Make Phases behave like a Mac app rather than a SwiftUI iPhone app: 
+Real Mac menus, icon, and window focus across Spaces. First UI regression 
+tests. Split out quirks handling into ERRATA.md to document where SwiftUI 
+or macOS fought the design intent, and what we did to resolve it.
 - **New:** Dock icon and app menu while the window is open; Quit asks to
   confirm (drafts 25–27, merged in `f6bd7a6`).
 - **Changed:** Quit leaves the window for the app menu; no File menu;
@@ -123,6 +126,7 @@ window focus across Spaces), and the first UI regression tests.
   (draft 31, `9593cc8`).
 
 ### 2026-10-30 · Draft 32
+Reduce profligate memory use; restructured LEARNINGS.md. for clarity.
 - **Fix:** memory grew with each crossfade; covers now draw into an
   IOSurface `[D-cover-iosurface]`, and closing the window frees the grid.
   Ten changes cost 2–3 MB (was about 200) (draft 32, `ecd7f70`).
@@ -130,8 +134,9 @@ window focus across Spaces), and the first UI regression tests.
 ## November 2026
 
 ### 2026-11-03 · Drafts 33–34
-The crossfade cover becomes a lasting window, and hands-on checks split off
-from the unit tests.
+The crossfade cover technique became a lasting window object to conceal
+the Finder's variably-delayed wallpaper animation. Hands-on checks split 
+off from the unit tests.
 - **New:** launching Phases while it runs shows the window (#13) (draft 34,
   `7b22353`).
 - **Changed:** the crossfade cover stays up while its Space shows, belongs
@@ -147,7 +152,7 @@ from the unit tests.
   (draft 35, `1df1652`).
 
 ### 2026-11-05 · Draft 36
-Small items from the GitHub issue list, and one driver for all test input.
+Small items from the GitHub issue list. One UI driver for all test input.
 - **New:** dawn/dusk phases with no location are flagged in the sidebar
   (#16) (draft 36, `b7ea773`).
 - **Fix:** Random could repeat the image already showing (#10) (draft 36,
@@ -204,24 +209,25 @@ aside.
   drafts 52, 60, and 63.
 
 ### 2026-11-12 · Draft 52
-Recovering the lost drafts, and images from more than one folder.
+Recover the lost drafts. Support images from more than one folder.
 - **New:** several image sources (folders), with an Image Sources list,
   drag in from Finder, reorder, undo removal `[D-image-sources]` (#33)
   (draft 52, `a5d06e9`).
 - Drafts 45–50 put back after the 2026-11-09 restore (`84997cd`).
 
 ### 2026-11-13 · Drafts 53–54
-More ways to pick images: Photos albums as a source, and In order picks up
+Add Photos albums as a source, including iCloud photos. In-order picks up
 where it left off.
 - **New:** Photos albums as image sources, fetched ahead and cached (#33)
   (draft 54, `1148bed`).
 - **Changed:** In order remembers the last image it showed and steps from
-  there `[D-in-order-remembers]` (draft 53, `a93c301`).
+  there `[D-in-order-remembers]` (draft 53, `a93c301`), instead of 
+  recalculating a potentially long list of missed transitions.
 - **Tests:** fake Photos library for the UI tests; Photos hands-on checks
   (draft 54, `1148bed`).
 
 ### 2026-11-14 · Drafts 55–57
-Polish: a crash fix and smaller UI refinements.
+Crash fix. UI refinements.
 - **Changed:** the Reduce Motion note shows only when it's on, dims
   Transition, and offers Open Motion Settings…; layered app icon
   (draft 56, `775cd7d`).
@@ -232,7 +238,8 @@ Polish: a crash fix and smaller UI refinements.
   `[D-record-after-wait]` (#36) (draft 55, `06dc3e7`).
 
 ### 2026-11-22 · Drafts 58–59
-Platform groundwork: the App Sandbox and a move to an Xcode project.
+Platform groundwork: Move to running in App Sandbox; migrated to an Xcode 
+project structure.
 - **Changed:** runs in the macOS App Sandbox `[D-sandbox-entitlements]`
   (#19); displays Phases can't check are left alone at Quit (draft 58,
   `d955ce5`).
@@ -242,8 +249,8 @@ Platform groundwork: the App Sandbox and a move to an Xcode project.
 - **Tests:** Sandbox hands-on checks (draft 58, `d955ce5`).
 
 ### 2026-11-24 · Drafts 60–62
-A Settings cleanup, and getting the test tools working again after the
-sandbox move.
+Clean up Settings and user messaging. Get the test tools compatible with
+Phases running in the App Sandbox.
 - **New:** low-memory note on Transition; location privacy note; memory use
   in About (draft 60, `514da3f`).
 - **Changed:** Settings cleanup: Pause wallpaper changes switch, Launch &
