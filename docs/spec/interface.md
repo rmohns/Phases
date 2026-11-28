@@ -18,18 +18,20 @@ Dock icon and app menu. The window: [window.md](window.md) and
   - *Why:* the author's standing design principle, moved here from
     CLAUDE.md (2026-11-01) so it carries a tag like other decisions.
 - `[D-cancel-keys]` **Every dialog or sheet with a Cancel button cancels
-  on Escape and on ⌘. (Command-period)**, as well as on a click. Where
-  Cancel is also the default button, Return cancels too, and all three
-  keys still work (draft 66).
+  on Escape and on ⌘. (Command-period)**, as well as on a click (draft
+  66). Cancel isn't made the default button (draft 67): where the action
+  is too risky to be the default, the dialog has no default.
   - *Why:* ⌘. is the Mac's way to cancel, decades older on the Mac than
     Escape; a dialog that ignores it is broken (author, 2026-11-28).
   - Found on the Clear… confirmation `[D-cache-in-about]`: making Cancel
     the default took away its Escape, so Escape and ⌘. only beeped
     (*observed* by the author, 2026-11-28, draft 65 installed build).
     A default Cancel is where macOS fights this; see
-    `[Q-one-key-per-button]`.
+    `[Q-one-key-per-button]`. Draft 66 worked around it; draft 67
+    dropped the default Cancel instead, on the Mac's long-standing
+    button rules (author, 2026-11-28; `[D-cache-in-about]`).
   - The dialogs, each checked with Escape and ⌘. by `CancelKeysTests`
-    (*verified* 2026-11-28 by Claude): Clear… (Return too), Remove a
+    (*verified* 2026-11-28 by Claude): Clear…, Remove a
     source `[D-undo-remove-source]`, Launch at Login `[D-login-consent]`,
     Quit Phases `[D-quit-confirm]`, and the Add Photos Album sheet
     `[D-photos-sources]`. A new dialog gets a case there.

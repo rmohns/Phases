@@ -4,10 +4,10 @@ import PhasesUIDriver
 import Testing
 
 extension PhasesUITests {
-  /// [D-cancel-keys] Every dialog with Cancel cancels on Escape and on ⌘.;
-  /// where Cancel is the default, Return cancels too. Draft 65's Clear…
-  /// confirmation [D-cache-in-about] lost Escape and ⌘. by making Cancel
-  /// the default ([X-cancel-keys] runs 1–5). The test photo cache starts
+  /// [D-cancel-keys] Every dialog with Cancel cancels on Escape and on ⌘..
+  /// Draft 65's Clear… confirmation [D-cache-in-about] lost Escape and ⌘.
+  /// by making Cancel the default ([X-cancel-keys] runs 1–5); from draft
+  /// 67, Clear Cache is the default and Return clears. The test photo cache starts
   /// with three 1 MB placeholders [D-test-photo-cache-files], so a key
   /// that cleared instead of cancelling shows in the About line.
   @Suite(.enabled(if: !PhasesUITests.isSlowRun))
@@ -15,6 +15,7 @@ extension PhasesUITests {
   struct CancelKeysTests {
     private typealias Photos = TestImages.Photos
     private static let fullCache = "3 MB · 3 photos"
+    private static let clearButton = "Clear Cache"
 
     /// A key that should cancel, with its name for messages.
     struct CancelKey: CustomTestStringConvertible, Sendable {
@@ -28,28 +29,35 @@ extension PhasesUITests {
       static let returnKey = CancelKey(key: .returnKey, name: "Return")
     }
 
-    // MARK: - Clear… [D-cache-in-about]: Cancel is the default
+    // MARK: - Clear… [D-cache-in-about]: Clear Cache is the default
 
-    @Test(arguments: [CancelKey.escape, .commandPeriod, .returnKey])
+    @Test(arguments: [CancelKey.escape, .commandPeriod])
     func clearConfirmationCancels(on key: CancelKey) async throws {
       let app = try await PhasesApp.launch(photoCacheFiles: 3)
       defer { app.quit() }
       try await Self.openClearConfirmation(app)
       try await app.press(key.key, modifiers: key.modifiers)
-      try await waitUntil("\(key.name) to close the confirmation") { Self.dialogButton(app, "Clear") == nil }
+      try await waitUntil("\(key.name) to close the confirmation") { Self.dialogButton(app, Self.clearButton) == nil }
       // Give a Clear that fired a moment to update the line.
       try await Task.sleep(for: .seconds(0.5))
       #expect(Self.text(app, Self.fullCache) != nil, "\(key.name) cleared the cache instead of cancelling")
     }
 
-    /// The other side: Clear does clear, so a kept line above means the
-    /// key cancelled, not that clearing did nothing.
-    @Test func clearConfirmationClearsOnClear() async throws {
+    /// The other side: Clear Cache does clear, by a click or by Return
+    /// (it's the default, draft 67), so a kept line above means the key
+    /// cancelled, not that clearing did nothing.
+    @Test(arguments: [false, true])
+    func clearConfirmationClears(byReturn: Bool) async throws {
       let app = try await PhasesApp.launch(photoCacheFiles: 3)
       defer { app.quit() }
       try await Self.openClearConfirmation(app)
-      try await app.click(try #require(Self.dialogButton(app, "Clear"), "No Clear button in the confirmation"))
-      try await waitUntil("the confirmation to close") { Self.dialogButton(app, "Clear") == nil }
+      if byReturn {
+        try await app.press(CancelKey.returnKey.key)
+      } else {
+        try await app.click(
+          try #require(Self.dialogButton(app, Self.clearButton), "No Clear Cache button in the confirmation"))
+      }
+      try await waitUntil("the confirmation to close") { Self.dialogButton(app, Self.clearButton) == nil }
       try await waitUntil("the cache line to change from \(Self.fullCache)") { Self.text(app, Self.fullCache) == nil }
     }
 
@@ -135,7 +143,7 @@ extension PhasesUITests {
       _ = try await scrollIntoView(app, "the Clear… button") { try? app.element("clearPhotoCacheButton") }
       _ = try await waitFor("the cache line to read \(fullCache)") { text(app, fullCache) }
       try await app.click(try app.element("clearPhotoCacheButton"))
-      _ = try await waitFor("the confirmation's Clear button") { dialogButton(app, "Clear") }
+      _ = try await waitFor("the confirmation's Clear Cache button") { dialogButton(app, clearButton) }
     }
 
     /// Scrolls Settings down with the wheel until the element is well

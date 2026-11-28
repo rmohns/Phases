@@ -291,17 +291,18 @@ first run the same day (see Runs, at the end of this section). A heading is one 
   "Functionally, all that seems to work" (*observed*, per-check results
   not recorded). The tightened spacing looked right ("Beautiful").
 
-### Cancel keys tests (draft 66)
+### Cancel keys tests (drafts 66–67)
 
 `CancelKeysTests` `[D-cancel-keys]`: every dialog with Cancel closes on
 Escape and on ⌘., and does nothing else.
 
-- **Clear…** `[D-cache-in-about]` (`clearConfirmationCancels`, Escape,
-  ⌘., and Return): launched with three 1 MB placeholders in the test
-  photo cache `[D-test-photo-cache-files]`; after each key the About
-  line still reads "3 MB · 3 photos". `clearConfirmationClearsOnClear`
-  is the other side: Clear changes the line, so a kept line means the key
-  cancelled.
+- **Clear…** `[D-cache-in-about]` (`clearConfirmationCancels`, Escape
+  and ⌘.): launched with three 1 MB placeholders in the test photo
+  cache `[D-test-photo-cache-files]`; after each key the About line
+  still reads "3 MB · 3 photos". `clearConfirmationClears` is the other
+  side, by a click on Clear Cache and by Return (the default from draft
+  67): the line changes, so a kept line means the key cancelled. Through
+  draft 66 Return cancelled instead.
 - **Remove a source** (`removeSourceConfirmationCancels`): Select All
   first, since only a source a phase uses asks; the row stays.
 - **Launch at Login** (`launchAtLoginConfirmationCancels`): the switch
