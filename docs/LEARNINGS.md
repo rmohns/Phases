@@ -183,6 +183,8 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
 - `[L-mock-known-displays]` **The known-displays list grows without
   bound;** show a disconnected display only when the phase gives it
   images. Observed. Record: `[X-ui-mockup]`.
+- `[L-grid-selection-plate]` Promoted to `[D-grid-selection-look]`
+  (2026-11-28). Record: `[X-grid-selection-plate]`.
 - `[L-settings-popup-look]` Promoted to `[Q-settings-popup-look]`
   (2026-11-26). Record: `[X-settings-popup-look]`.
 - `[L-menu-label-dead-zones]` **A SwiftUI `Menu` drawn as a custom

@@ -287,6 +287,10 @@ private struct ThumbnailCell: View {
   var isSelected: Bool
   /// Whether the grid's keyboard cursor is on this image.
   var showsCursor: Bool
+  /// How far the selection plate reaches outside the cell.
+  private static let plateReach: CGFloat = 5
+  /// How far every image sits inside its cell, selected or not.
+  private static let imageInset: CGFloat = 4
   @State private var image: NSImage?
   @Environment(\.displayScale) private var displayScale
 
@@ -307,14 +311,7 @@ private struct ThumbnailCell: View {
         .clipShape(.rect(cornerRadius: 6))
         .overlay {
           RoundedRectangle(cornerRadius: 6)
-            .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.separator), lineWidth: isSelected ? 3 : 1)
-        }
-        .overlay {
-          if showsCursor {
-            RoundedRectangle(cornerRadius: 9)
-              .strokeBorder(Color(nsColor: .keyboardFocusIndicatorColor), lineWidth: 3)
-              .padding(-4)
-          }
+            .strokeBorder(.separator, lineWidth: 1)
         }
         .overlay(alignment: .topTrailing) {
           if isSelected {
@@ -331,6 +328,25 @@ private struct ThumbnailCell: View {
         .lineLimit(1)
         .truncationMode(.middle)
         .foregroundStyle(isSelected ? .primary : .secondary)
+    }
+    // [D-grid-selection-look] Every image, selected or not, sits
+    // `imageInset` inside its cell, so the plate shows a wider margin; the
+    // plate and cursor ring also reach into the grid's 12 pt gaps. Nothing
+    // in the grid moves or resizes when the selection changes.
+    .padding(Self.imageInset)
+    .background {
+      if isSelected {
+        RoundedRectangle(cornerRadius: 6 + Self.plateReach)
+          .fill(.tint.opacity(0.35))
+          .padding(-Self.plateReach)
+      }
+    }
+    .overlay {
+      if showsCursor {
+        RoundedRectangle(cornerRadius: 6 + Self.plateReach)
+          .strokeBorder(Color(nsColor: .keyboardFocusIndicatorColor), lineWidth: 3)
+          .padding(-Self.plateReach)
+      }
     }
     .contentShape(.rect)
     .task(id: name) {

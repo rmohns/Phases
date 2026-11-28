@@ -108,6 +108,12 @@ scheduler made read-only so it could run beside a real Phases.
 |---|---|---|---|
 | [`[X-ui-mockup]` Interface mockup](experiments/X-ui-mockup.md) | 2026-11-08 to 2026-11-09, macOS 27.2. | do older Mac layout conventions, a split phase editor, and per-display tabs make the window better? (Issues #2, #3, #26, #27.) | the old-style layout was dropped; streamlining continues with modern macOS conventions (author, 2026-11-09). |
 
+## Grid selection look (issue #3)
+
+| Record | When | Question | Outcome |
+|---|---|---|---|
+| [`[X-grid-selection-plate]` A tinted plate behind selected grid images](experiments/X-grid-selection-plate.md) | 2026-11-28, macOS 27.2. | does a tinted plate behind selected images show the selection more clearly than a 3 pt border, with nothing in the grid moving? | build 2 approved (author, 2026-11-28); became draft 68's `[D-grid-selection-look]`. |
+
 ## Other investigations
 
 Until 2026-11-09 this section was called "Open questions"; most of what
