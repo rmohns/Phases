@@ -61,3 +61,15 @@ experiments.
   between image and plate.
 - The plate stays colored when the window isn't in front: the selection
   is the phase's saved image list, not a passing Finder-style selection.
+
+## Build 2 (2026-11-28, Claude)
+
+- The author, looking at build 1: "Maybe we should crop the thumbnails a
+  little to make that plate visually larger."
+- Read as a constant inset, so the no-jiggle rule holds: every image,
+  selected or not, now sits 4 pt inside its cell (image and file name
+  together). The plate still reaches 5 pt outside the cell, so it shows
+  9 pt around a selected image instead of 5. Every thumbnail is 8 pt
+  narrower and, at 16:10, 5 pt shorter; nothing changes size when the
+  selection changes. Cell sizes, grid spacing, and column count are
+  unchanged.

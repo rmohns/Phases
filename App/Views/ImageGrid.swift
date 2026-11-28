@@ -289,6 +289,8 @@ private struct ThumbnailCell: View {
   var showsCursor: Bool
   /// How far the selection plate reaches outside the cell.
   private static let plateReach: CGFloat = 5
+  /// How far every image sits inside its cell, selected or not.
+  private static let imageInset: CGFloat = 4
   @State private var image: NSImage?
   @Environment(\.displayScale) private var displayScale
 
@@ -327,9 +329,11 @@ private struct ThumbnailCell: View {
         .truncationMode(.middle)
         .foregroundStyle(isSelected ? .primary : .secondary)
     }
-    // [X-grid-selection-plate] The plate and cursor ring reach into the
-    // grid's 12 pt gaps instead of taking layout space, so nothing in the
-    // grid moves or resizes when the selection changes.
+    // [X-grid-selection-plate] Every image, selected or not, sits
+    // `imageInset` inside its cell, so the plate shows a wider margin; the
+    // plate and cursor ring also reach into the grid's 12 pt gaps. Nothing
+    // in the grid moves or resizes when the selection changes.
+    .padding(Self.imageInset)
     .background {
       if isSelected {
         RoundedRectangle(cornerRadius: 6 + Self.plateReach)
