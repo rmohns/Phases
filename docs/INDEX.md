@@ -230,7 +230,7 @@ tests"). Line numbers are as of the last run.
 | `[L-closed-menu-stale]` | LEARNINGS.md:402 "Image sources (issue #33, merge 1)"<br>experiments/X-33-image-sources.md:30 "`[X-33-image-sources]` Image sources: findings from merge 1 of issue #33" | A closed menu's items, read through AX, keep the title and enabled state from when the menu last opened |  |
 | `[L-convert-xcode-project]` | LEARNINGS.md:240 "Other investigations" | `bitrig convert-to-xcode-project` carried every Project.json setting over, added two sandbox build settings, and lost team signing |  |
 | `[L-cover-all-spaces]` | LEARNINGS.md:31 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:46 "`[X-persistent-cover]` Keeping a cover up between changes" | A cover that joins all Spaces shows on every Space and in Mission Control, and slides with each Space like a real wallpaper |  |
-| `[L-cover-alpha-later]` | EXPERIMENTS.md:131 "Still open"<br>LEARNINGS.md:410 "Open questions" | Could the 99% cover go to 100% once the menu bar has restyled, and does it matter? |  |
+| `[L-cover-alpha-later]` | EXPERIMENTS.md:137 "Still open"<br>LEARNINGS.md:410 "Open questions" | Could the 99% cover go to 100% once the menu bar has restyled, and does it matter? |  |
 | `[L-cover-check-driving]` | TEST-TOOLS.md:550 "Driving and measuring the Mac in tests" | What the 2026-11-03 cover checks needed |  |
 | `[L-cover-memory]` | LEARNINGS.md:47 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:80 "`[X-persistent-cover]` Keeping a cover up between changes" | One full-screen cover image cost about 23 MB, held about three times over, and the spike leaked on every change |  |
 | `[L-cover-own-space]` | LEARNINGS.md:58 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:138 "`[X-persistent-cover]` Keeping a cover up between changes" | A cover that stays on its own Space can be removed unseen when you leave it |  |
@@ -343,6 +343,7 @@ tests"). Line numbers are as of the last run.
 | `[X-convert-xcode-project]` | experiments/X-convert-xcode-project.md:1 | What `bitrig convert-to-xcode-project` did to Phases |  |
 | `[X-cover-settle]` | experiments/X-cover-settle.md:1 | Crossfade settle timing (drafts 5–32) |  |
 | `[X-first-launch-activation]` | experiments/X-first-launch-activation.md:1 | First-launch window staying behind |  |
+| `[X-grid-selection-plate]` | experiments/X-grid-selection-plate.md:1 | A tinted plate behind selected grid images | ImageGrid.swift |
 | `[X-hdr-wallpaper]` | experiments/X-hdr-wallpaper.md:1 | HDR photos as wallpaper |  |
 | `[X-memory]` | experiments/X-memory.md:1 | Where Phases' memory goes |  |
 | `[X-menubar-launcher-setting]` | experiments/X-menubar-launcher-setting.md:1 | Missing menu bar icon under Bitrig |  |
