@@ -206,7 +206,48 @@ in detail: [photos.md](photos.md).
   sources there are. Click toggles an image in or out
   of the selection, ⇧-click selects a range, plus Select All / Select None buttons
   (in the pinned image header from draft 63, `[D-image-header]`). Every
-  heading can collapse `[D-grid-collapse]` (draft 64).
+  heading can collapse `[D-grid-collapse]` (draft 64). A selected image
+  sits on a tinted plate `[D-grid-selection-look]` (draft 68).
+- `[D-grid-selection-look]` **A selected image sits on a tinted plate,
+  and nothing in the grid moves when the selection changes** (GitHub
+  issue #3; the author's answers of 2026-11-28).
+  - **The plate:** a rounded rectangle in the accent color at 35%
+    opacity, behind the image and its file name together, with corners
+    concentric with the image's. It reaches 5 pt outside the image's
+    cell, into the grid's 12 pt gaps, so two selected neighbours' plates
+    sit 2 pt apart.
+  - **Every image is inset 4 pt in its cell,** selected or not, so the
+    plate shows about 9 pt around a selected image. The inset is the
+    same for every image all the time: selecting never shrinks, crops,
+    or moves anything.
+  - **The checkmark stays,** a white-on-accent `checkmark.circle.fill`
+    in the image's top-right corner, always shown, not only with
+    Differentiate Without Color. The file name stays too, primary when
+    selected and secondary otherwise. Images keep a 1 pt separator edge;
+    there's no selection border.
+  - **The plate stays colored when the window isn't in front,** unlike
+    Finder's selection, which turns gray.
+  - **The keyboard cursor ring** `[D-grid-one-tab-stop]` follows the
+    plate's outer edge, around image and name, so it surrounds a
+    selected image's plate instead of sitting between image and plate.
+  - *Why the plate:* until draft 68 a selected image had a 3 pt accent
+    border, which is easy to miss against a busy photo (*hypothesis*,
+    not measured); a solid patch of color around the image reads at a
+    glance whatever the image holds. The checkmark says "this phase uses
+    it", which a plate alone doesn't, and covers anyone who can't tell
+    the tint apart.
+  - *Why it stays colored:* this selection isn't a passing Finder-style
+    selection; it's the phase's saved list of images. Going gray in the
+    background would make a phase look as if it had lost them.
+  - *Why nothing moves:* shrinking selected images to make room for a
+    ring was considered and turned down; the grid would jiggle as you
+    click, and the plate does the job without resizing (author,
+    2026-11-28).
+  - *Observed* 2026-11-28 by the author, on the experiment's second
+    build (macOS 27.2), and approved: "this is good." Record:
+    `[X-grid-selection-plate]`. An earlier try, the UI mockup's plate
+    (`[X-ui-mockup]`), had no file names and showed the checkmark only
+    with Differentiate Without Color.
 - `[D-grid-collapse]` **Every heading in the grid can collapse,** source
   headings and subheadings (subfolders, "Top Level", and the albums of a
   Photos folder) alike, the way Finder's list view folds folders (GitHub
