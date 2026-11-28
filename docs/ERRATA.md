@@ -606,6 +606,25 @@ once run.
     was drawn on a SwiftUI `Menu` label. That version had dead zones and
     opened like a pull-down, and was replaced the same day; see the
     record.
+- `[Q-one-key-per-button]` **An alert button answers one key, so a
+  default Cancel loses Escape and ⌘. (SwiftUI and AppKit, macOS 27.2).**
+  *Verified* 2026-11-28 by Claude with `CancelKeysTests`
+  (`[X-cancel-keys]` runs 1–5):
+  - SwiftUI: `.keyboardShortcut(.defaultAction)` on a `.cancel` button
+    gives it Return in place of Escape; the alert then has no cancel
+    button, and Escape and ⌘. beep (found by the author on draft 65's
+    Clear…). Without that shortcut, a `.destructive` Clear isn't the
+    default, but nothing is: Return does nothing.
+  - AppKit: `NSAlert` gives a button titled "Cancel" Escape even when
+    it's the first button, in place of Return.
+  - ⌘. follows whatever button holds Escape.
+  - *How Phases routes around it* `[D-cancel-keys]`: the Clear…
+    confirmation is an `NSAlert` sheet whose Cancel takes Return
+    (`keyEquivalent = "\r"`), plus a local key monitor, scoped to the
+    alert's window and removed when it ends, that clicks Cancel on
+    Escape or ⌘. (`ClearCacheConfirmation`). Without the monitor, Escape
+    and ⌘. fail again (run 5). Dialogs whose Cancel isn't the default
+    keep the plain `.cancel` role, which answers both.
 
 ### Build (Xcode)
 

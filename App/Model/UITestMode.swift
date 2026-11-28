@@ -33,6 +33,13 @@ enum UITestMode {
     return gigabytes > 0 ? UInt64(gigabytes) * 1024 * 1024 * 1024 : nil
   }()
 
+  /// [D-test-photo-cache-files] `-PhasesUITestPhotoCacheFiles <n>` starts
+  /// test mode's photo cache with `n` placeholder files of 1 MB each, after
+  /// the launch cleanup, so About's Photos Cache line and Clear… have
+  /// something to show and delete [D-cache-in-about]. Zero unless test mode
+  /// is on.
+  static let photoCacheFiles: Int = isOn ? max(0, UserDefaults.standard.integer(forKey: "PhasesUITestPhotoCacheFiles")) : 0
+
   /// The harness's image folders, from `-PhasesUITestImages <path>` or a
   /// list, `-PhasesUITestImages '("<path 1>", "<path 2>")'`, in that order
   /// [D-image-sources].

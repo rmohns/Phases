@@ -214,6 +214,8 @@ final class WallpaperScheduler {
     // (the library reads them as it's made; rule 1 waits while any Photos
     // source can't be opened).
     cleanUpPhotoCache()
+    // [D-test-photo-cache-files] After the cleanup, so it keeps them.
+    if UITestMode.photoCacheFiles > 0 { library.photoCache.seedForUITests(UITestMode.photoCacheFiles) }
   }
 
   // MARK: - Derived state

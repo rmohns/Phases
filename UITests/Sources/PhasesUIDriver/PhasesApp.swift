@@ -31,7 +31,9 @@ public final class PhasesApp {
   /// [D-fake-photos]; both are off unless a test asks. `memoryGB` makes
   /// the low-memory note act as if the Mac had that much memory
   /// (`-PhasesUITestMemoryGB`) [D-test-memory-size]; without it the Mac's
-  /// real size applies.
+  /// real size applies. `photoCacheFiles` starts the test photo cache with
+  /// that many 1 MB placeholders (`-PhasesUITestPhotoCacheFiles`)
+  /// [D-test-photo-cache-files].
   public static func launch(
     imageFolders: [URL] = [TestImages.folder],
     opensWindow: Bool = true,
@@ -39,7 +41,8 @@ public final class PhasesApp {
     windowSize: CGSize? = nil,
     photosLibrary: URL? = nil,
     photosDenied: Bool = false,
-    memoryGB: Int? = nil
+    memoryGB: Int? = nil,
+    photoCacheFiles: Int? = nil
   ) async throws -> PhasesApp {
     guard AXIsProcessTrusted() else {
       throw UITestFailure("The app running these tests needs Accessibility permission (System Settings › Privacy & Security › Accessibility).")
@@ -57,6 +60,9 @@ public final class PhasesApp {
     }
     if let memoryGB {
       configuration.arguments += ["-PhasesUITestMemoryGB", "\(memoryGB)"]
+    }
+    if let photoCacheFiles {
+      configuration.arguments += ["-PhasesUITestPhotoCacheFiles", "\(photoCacheFiles)"]
     }
     if let photosLibrary {
       configuration.arguments += ["-PhasesUITestPhotos", photosLibrary.path(percentEncoded: false)]

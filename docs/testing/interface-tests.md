@@ -291,6 +291,34 @@ first run the same day (see Runs, at the end of this section). A heading is one 
   "Functionally, all that seems to work" (*observed*, per-check results
   not recorded). The tightened spacing looked right ("Beautiful").
 
+### Cancel keys tests (draft 66)
+
+`CancelKeysTests` `[D-cancel-keys]`: every dialog with Cancel closes on
+Escape and on ⌘., and does nothing else.
+
+- **Clear…** `[D-cache-in-about]` (`clearConfirmationCancels`, Escape,
+  ⌘., and Return): launched with three 1 MB placeholders in the test
+  photo cache `[D-test-photo-cache-files]`; after each key the About
+  line still reads "3 MB · 3 photos". `clearConfirmationClearsOnClear`
+  is the other side: Clear changes the line, so a kept line means the key
+  cancelled.
+- **Remove a source** (`removeSourceConfirmationCancels`): Select All
+  first, since only a source a phase uses asks; the row stays.
+- **Launch at Login** (`launchAtLoginConfirmationCancels`): the switch
+  stays off. Skipped, with a printed note, if Launch at Login is already
+  on for the Mac, since a click would then turn it off with no question.
+- **Quit Phases** (`quitConfirmationCancels`): Phases keeps running,
+  window open.
+- **Add Photos Album** (`addPhotosAlbumSheetCancels`): the sheet closes.
+- *How:* settings below the window's edge are reached with the wheel;
+  `AXScrollToVisible` didn't scroll the form. A SwiftUI alert is an
+  `AXSheet` whose buttons are named by AX description; the quit
+  confirmation is a dialog window of its own (*observed* 2026-11-28).
+- *Verified* 2026-11-28 by Claude: draft 65's Clear… failed Escape and
+  ⌘. (passed Return and Clear) before the fix, and every case passed
+  after it (`[X-cancel-keys]` runs 1 and 4; the other dialogs passed
+  unchanged).
+
 ### Not covered here
 
 - Crossfade timing (the twitch) and the persistent cover's Space behavior

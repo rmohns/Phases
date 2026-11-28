@@ -528,8 +528,11 @@ and to Settings, not to the phase editor.
       unit-tested.
     - **Clear…** asks first: "Clear the Photos cache?", with "Phases
       will download photos again as it needs them. Photos in use as a
-      wallpaper are kept." and the buttons **Clear** and **Cancel**
-      (Cancel the default). Clear deletes every file the cleanup rules
+      wallpaper are kept." and the buttons **Cancel** and **Clear**
+      (Cancel the default; Return, Escape, and ⌘. all cancel
+      `[D-cancel-keys]`, which is why this is AppKit's alert, not
+      SwiftUI's; macOS fights this, see `[Q-one-key-per-button]`). Clear
+      is marked destructive. Clear deletes every file the cleanup rules
       may delete; the files they never delete stay
       `[D-photos-cache-cleanup]`. The line then shows what's left.
     - *Why in About:* it's information, like Memory. The button makes it

@@ -201,6 +201,21 @@ final class PhotoCache {
     saveIndex()
   }
 
+  /// [D-test-photo-cache-files] Test mode only: replaces the test cache's
+  /// files with `count` placeholders of 1 MB, as if just fetched.
+  func seedForUITests(_ count: Int) {
+    guard UITestMode.isOn else { return }
+    try? FileManager.default.removeItem(at: folder)
+    try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    index = Index()
+    for number in 1...max(1, count) {
+      let name = "uitest-\(number).jpeg"
+      try? Data(count: 1_000_000).write(to: folder.appending(path: name))
+      index.files[name] = .init(photoID: "uitest/\(number)", lastShown: Date())
+    }
+    saveIndex()
+  }
+
   // MARK: Index
 
   private func loadIndex() {
