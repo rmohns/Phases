@@ -145,6 +145,21 @@ the index of experiments.
   chevron `[L-menubar-overflow]`, a click on the tip's close button
   (any click closes it, so it's expected to), and macOS 26.
 
+### Run 7, 2026-11-29 15:02 (Claude)
+
+- Meant as the two-display check: the author turned on a BetterDisplay
+  virtual screen and set the built-in (with the camera housing) back to
+  its default resolution. Build of 15:01 (with the navy brand panel).
+- **Only one display was online:** `system_profiler` listed just
+  "Virtual Display", 3840 × 2160 at a 1920 × 1080 layout, main display;
+  the built-in wasn't listed, and `screencapture` returned one image
+  (*verified*). So this was a one-display run on a different screen.
+- One `NSStatusBarWindow` on screen at `{{1556, 1044}, {36, 42}}`, 1 of
+  9, the rest parked at (0, −42) as before (*measured*).
+- The tip appeared under the test copy's icon on the virtual display's
+  menu bar (*verified*, screenshot `r7-a`).
+- Still not checked: two displays at once.
+
 ## Outcome
 
 - The icon's window is an `NSStatusBarWindow` in `NSApp.windows`, among

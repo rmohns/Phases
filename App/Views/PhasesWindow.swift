@@ -284,12 +284,15 @@ private struct SidebarBranding: View {
               )
             }
         } else {
+          // [D-brand-layout] The Luna app icon's navy field (its Icon
+          // Composer fill, sRGB 0.020, 0.118, 0.243), lighter at the top as
+          // Icon Composer's automatic gradient draws it. Through draft 68, a
+          // blue-to-indigo gradient from the old icon.
           LinearGradient(
-            colors: [Color(red: 0.19, green: 0.53, blue: 0.94), Color(red: 0.29, green: 0.25, blue: 0.88)],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
+            colors: [Color(red: 0.075, green: 0.215, blue: 0.392), Color(red: 0.020, green: 0.118, blue: 0.243)],
+            startPoint: .top,
+            endPoint: .bottom
           )
-          .opacity(0.85)
         }
       }
       .overlay {

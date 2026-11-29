@@ -55,9 +55,14 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
        a fixed-shape decorative graphic with no room for text to grow; the
        rest of the window scales normally. VoiceOver reads the name and
        tagline from the panel's accessibility label.
-     - **Background:** a soft blue-to-indigo gradient taken from the app icon
-       until Phases has applied a wallpaper; after that, the wallpaper
+     - **Background:** a navy gradient taken from the app icon until
+       Phases has applied a wallpaper; after that, the wallpaper
        currently on the main display. It updates when the wallpaper changes.
+       - From draft 69 the navy is the Luna icon's field (sRGB 0.020,
+         0.118, 0.243 at the bottom, a lighter navy at the top, as Icon
+         Composer's automatic gradient draws it), opaque. Through draft
+         68 it was a blue-to-indigo gradient from the old icon, at 85%
+         opacity (author, 2026-11-29).
      - `[D-brand-legibility]` **Legibility:** the wallpaper is not dimmed overall. A soft black
        gradient rises from the bottom edge, behind the name and tagline only;
        the top of the image keeps its full brightness. The icon needs no help
