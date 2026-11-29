@@ -228,6 +228,8 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
   icon behind a chevron, still reachable; macOS 26 untested.** Observed.
   The harness's refusals were timing, fixed with a 2 s recheck. Record:
   `[X-menubar-overflow]`.
+- `[L-status-window-spares]` Promoted to `[Q-status-window-spares]` (2026-11-29).
+- `[L-status-window-anchor]` Promoted to `[Q-status-window-anchor]` (2026-11-29).
 - `[L-hdr-wallpaper]` **macOS shows an HDR photo as wallpaper in SDR.**
   Observed by the author against a known-HDR control; no tool here
   measures HDR on screen. Record: `[X-hdr-wallpaper]`.

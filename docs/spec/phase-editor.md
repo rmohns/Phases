@@ -270,6 +270,9 @@ branch) supplied the display tabs and pinned header.
     folder picker), and the user stays in the phase editor. The new
     source's images then fill the grid, none selected yet.
   - Neither is the default button; there's no reason to prefer one.
+  - With no Photos library to offer (UI test mode without the fake one
+    `[D-fake-photos]`), only Add Folder… shows, as the + in Settings
+    then offers only folders.
   - The ellipses follow the Mac rule for a command that asks for more
     before acting (*recalled*, Apple HIG), and match the + menu.
   - Only with no sources at all. With sources but no images in them, the

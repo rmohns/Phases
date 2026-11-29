@@ -40,11 +40,15 @@ Dock icon and app menu. The window: [window.md](window.md) and
     well.
 
 ### Icons
-- **App icon:** the supplied artwork (landscape in a circle between two lunar
-  crescents, blue gradient), as a layered Icon Composer icon
+- **App icon:** the supplied artwork, as a layered Icon Composer icon
   (`App/AppIcon.icon`), so macOS draws it with Liquid Glass and its
   default, dark, and tinted appearances. It replaces the earlier flat PNG
   (author, 2026-11-14).
+  - From draft 69, the author's "Luna" artwork: a full moon between two
+    lunar crescents on a deep navy field (layers `luna`, `crescents`,
+    `bg oval`). It replaces the landscape-in-a-circle artwork on a blue
+    gradient (author, 2026-11-29). The menu bar icon `[D-menubar-icon]`
+    still draws the old landscape for now.
 - `[D-menubar-icon]` **Menu bar icon:** a simplified version of the app icon, drawn for legibility
   at menu bar size: a bold photo circle (about two-thirds of the width) with a
   filled sun and filled mountains clipped inside, flanked by two solid
@@ -231,7 +235,8 @@ extras don't show them. No global hotkey.
     and so on). The app must behave like a well-mannered Mac app (author,
     2026-10-29).
   - **Help:** no "Phases Help" item; there's no help book. The menu stays
-    for its search field.
+    for its search field. From draft 69 it holds **Welcome to Phases**
+    `[D-welcome-help-item]`.
   - *Why:* Quit belongs in the app menu, like every Mac app (author,
     2026-10-29). Replaces `[D-quit-in-window]` (draft 24 and earlier: a
     hidden ⌘Q button in the window plus a Quit Phases button in Settings,

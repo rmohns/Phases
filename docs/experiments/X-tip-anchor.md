@@ -1,0 +1,155 @@
+# `[X-tip-anchor]` Anchoring the first-close tip to the menu bar icon
+
+Part of "Other investigations" in [EXPERIMENTS.md](../EXPERIMENTS.md),
+the index of experiments.
+
+- **Question:** can Phases find its menu bar icon's window, so the
+  first-close tip `[D-first-close-tip]` can point a popover at it, and
+  can it tell when that icon can't be seen? SwiftUI's `MenuBarExtra`
+  offers no anchor of its own.
+- **When, on what:** from 2026-11-29, macOS 27.2 (the author's Mac),
+  Debug builds of `feature/first-run-onboarding`, launched by Claude in
+  UI test mode with diagnostics on. Approved by the author
+  (2026-11-29: "Set up and run any experiments needed to find the icon
+  location"), announcing each run with `say`, as he asked.
+- **Branch:** `feature/first-run-onboarding` (the feature branch itself;
+  the probe is the tip's own diagnostics, category `onboarding`).
+- **Outcome:** works on macOS 27.2 with one display: the icon's window
+  is found among off-screen spares, and the tip anchors to a stand-in
+  window over it so the icon's menu still opens. Promoted to
+  `[Q-status-window-spares]` and `[Q-status-window-anchor]`.
+- **Findings:** `[L-status-window-spares]`, `[L-status-window-anchor]`
+  (both promoted).
+
+## Setup
+
+- *Hypothesis* (Claude, *recalled*, not tested here): `MenuBarExtra`
+  puts its icon in an `NSStatusItem`, whose button sits in a window of
+  class `NSStatusBarWindow` that's listed in `NSApp.windows`.
+- The tip's code (`App/Views/FirstCloseTip.swift`) logs, when it runs,
+  every window in `NSApp.windows` (class, frame, visible, occlusion
+  state, level), then the icon window it picked and whether
+  `Onboarding.iconIsVisible` judged it visible.
+- A run: launch the Debug build with `open` (not as a child of Bitrig's
+  shell, so the icon isn't subject to `[L-menubar-launcher-setting]`),
+  with `-PhasesUITestMode YES -PhasesUITestFirstLaunch YES
+  -PhasesDiagnostics YES`. Test mode touches no real wallpaper
+  `[D-ui-test-mode]`. Close the welcome sheet with Escape, then the
+  window with ⌘W, both through `phases-drive` `[D-input-driver]`; read
+  the log; screenshot the menu bar.
+
+## Runs
+
+### Run 1, 2026-11-29 14:35 (Claude)
+
+- Debug build of 14:34, one display (the built-in, 1300 pt wide by the
+  screenshots), the author's installed Phases (`/Applications`, pid
+  50432) also running, so two Phases icons were in the menu bar.
+- The welcome sheet appeared on the window at launch (*verified*,
+  screenshot). Its Launch at Login checkbox started ticked: the test
+  copy shares the installed Phases' bundle ID, and macOS reported the
+  Login Item as already enabled (*inferred* from the code path,
+  `LaunchAtLogin.isEnabled`; not checked separately). Escape closed the
+  sheet (*verified*, driver plus screenshot).
+- ⌘W closed the window; 0.4 s later the tip appeared, arrow pointing
+  at the test copy's icon (the second of the two moon icons), and
+  focus had gone to Safari, the frontmost app with a window on that
+  Space (*verified*, screenshot `3-after-close`).
+- **The log listed ten `NSStatusBarWindow`s in `NSApp.windows`**
+  (*measured*): one at `{{955, 809}, {36, 42}}`, occlusion 8194
+  (visible bit set), and nine parked at `{{0, -42}, {36, 42}}`,
+  occlusion 8192 (not visible). All ten said `isVisible = true`, level
+  25. The code took the first, which happened to be the real one.
+  *Hypothesis*, untested: the parked ones are spares or per-Space
+  copies `MenuBarExtra` or AppKit keeps; their number may vary. So
+  `isVisible` can't tell them apart; only the occlusion state and the
+  frame can.
+- A click on an empty part of the menu bar (715, 14) closed the tip:
+  the log said "tip closed by a click" at 14:36:13 (*verified*).
+- Afterward the installed Phases came forward with its window open.
+  That was the author, who opened it and then quit it at 14:36:20
+  (*verified*: the system log's `QUITTING: pid=50432`, and the
+  author's word). Not caused by the click. Claude then stopped the
+  test copy with `kill`.
+- **Result:** the hypothesis holds on macOS 27.2: the icon's window can
+  be found in `NSApp.windows` and anchors the popover. But "the first
+  `NSStatusBarWindow`" isn't safe; the code must pick the one on screen.
+
+### Run 2, 2026-11-29 14:38 (Claude)
+
+- Same setup; the installed Phases had been quit, so one Phases icon.
+  The code now picked the first status bar window that's on screen
+  (`Onboarding.visibleIcon`), and the tip had a close button (added at
+  the author's request mid-run).
+- **Nine** `NSStatusBarWindow`s this time, the real one first
+  (*measured*). The count varies between launches.
+- The tip appeared with its close button, arrow on the icon
+  (*verified*, screenshot `r2-tip`).
+- A click on the icon's center (973, 14) closed the tip ("tip closed by
+  a click") **but didn't open the menu** (*verified*, screenshot
+  `r2-icon-click`).
+- Control: a second click at the same point, with no tip up, opened the
+  menu (*verified*, screenshot `r2-control-click`).
+- *Hypothesis:* closing the popover during the click on the icon
+  interrupts the icon's own click handling. Next: close the tip after
+  the click is handled, not during it.
+
+### Run 3, 2026-11-29 14:39 (Claude): invalid for the icon click
+
+- Close moved to `DispatchQueue.main.async` in the local monitor. Two
+  trials.
+- The icon sat at x 936–972 this time (it had been 955–991 with the
+  installed Phases' icon beside it). The click reused 973 and hit the
+  next item, Little Snitch, whose menu opened; Claude's Escape closed it
+  (*verified*, screenshot `r3-1-click`, and the author, watching: "the
+  floating window was lined up but your click missed and opened the
+  next item over").
+- What it did show: a click on another app's menu bar item closed the
+  tip, through the global monitor (*verified*, log).
+- Fix to the procedure: read the icon's frame from the log on each
+  launch and click its center.
+
+### Run 4, 2026-11-29 14:40 (Claude)
+
+- Same build as run 3; two trials, each clicking the center read from
+  the log (954, 14).
+- Both: the tip closed, the menu didn't open (*verified*, screenshots
+  `r4-1-click`, `r4-2-click`). Closing after the click didn't help, so
+  run 2's hypothesis is wrong.
+
+### Run 5, 2026-11-29 14:41 (Claude)
+
+- Added a log line to the local monitor naming the window each click
+  lands in. One trial.
+- **No line was logged**: the click on Phases' own icon never reached
+  Phases as an ordinary event; only the global monitor (clicks sent to
+  other processes) saw it and closed the tip (*verified*, log).
+- *Inferred*, not proven: on macOS 27.2 a click on a menu bar item goes
+  to another process first (run 1's system log shows `MenuBarAgent`
+  tracking Phases' process), which then tells the app to open its
+  menu. With the popover attached to the icon's own window, that
+  didn't open the menu.
+- Next: anchor the popover to a stand-in window instead, the same size
+  and place as the icon, transparent and ignoring the mouse.
+
+### Run 6, 2026-11-29 14:42 (Claude)
+
+- Popover anchored to the stand-in (borderless, clear,
+  `ignoresMouseEvents`, status bar level). Two trials.
+- Both: the tip appeared pointing at the icon (*verified*, screenshot
+  `r6-1-tip`); a click on the icon closed the tip **and opened Phases'
+  menu** (*verified*, screenshots `r6-1-click`, `r6-2-click`).
+- **Result:** the stand-in works on macOS 27.2, one display. Not
+  checked: more than one display (which menu bar gets the tip), a
+  hidden menu bar, an icon behind the camera housing or in the overflow
+  chevron `[L-menubar-overflow]`, a click on the tip's close button
+  (any click closes it, so it's expected to), and macOS 26.
+
+## Outcome
+
+- The icon's window is an `NSStatusBarWindow` in `NSApp.windows`, among
+  spares parked off screen; the code picks the one on screen. Promoted
+  to `[Q-status-window-spares]` (2026-11-29).
+- Attached to the icon's own window, the tip blocks the icon's menu;
+  attached to a stand-in window over the icon, it doesn't. Promoted to
+  `[Q-status-window-anchor]` (2026-11-29).

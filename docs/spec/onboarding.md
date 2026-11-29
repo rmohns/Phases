@@ -32,8 +32,8 @@ Draft 69 (author, 2026-11-29, branch `feature/first-run-onboarding`).
   - It's a sheet on the one window `[D-one-window]`, not a window of its
     own.
   - Mock-up: `docs/images/mockups/welcome-sheet-v2.png` (from its
-    script beside it; the app icon in it is a placeholder until the new
-    artwork arrives).
+    script beside it; the app icon in it is the old artwork, and its
+    menu bar slice is taller than the one specified below).
   - **Top to bottom, centered:**
     1. The close button `[D-welcome-close]`, in the sheet's top-left
        corner (not centered).
@@ -49,7 +49,11 @@ Draft 69 (author, 2026-11-29, branch `feature/first-run-onboarding`).
          Photos album or a folder of files on your Mac, then pick images
          for each phase. Your wallpaper won't change until you do."
        - Phases' menu bar icon `[D-menubar-icon]` between two thin
-         horizontal lines, like a slice of the menu bar · **Lives in the
+         horizontal lines, like a slice of the menu bar. The lines sit
+         close to the icon, about 1 pt away, so the slice is about as
+         tall as the other two symbols and has the real menu bar's
+         wide, short proportions (author, 2026-11-29, after the v2
+         mock-up's slice felt too tall) · **Lives in the
          menu bar** · "Close this window and Phases keeps working. Find
          it in the menu bar, or open Phases from Finder or Spotlight."
     6. A divider, then one line: the **Launch at Login** checkbox
@@ -71,8 +75,9 @@ Draft 69 (author, 2026-11-29, branch `feature/first-run-onboarding`).
     bar icon". Initial focus is on Open Settings; with Full Keyboard
     Access, Tab reaches the checkbox and the close button.
   - **Text sizes:** the sheet uses system text styles and grows with
-    them; at the largest sizes the rows scroll rather
-    than push the buttons off the sheet.
+    them, taller, never wider (500 pt). No scrolling: macOS's text size
+    settings change app text little (*recalled*, not checked here), so
+    the sheet is expected to fit.
 - `[D-welcome-close]` **The sheet also closes with a close button,
   Escape, or ⌘. (Command-period),** leaving the selection where it was
   (the first phase). The close button is the SF Symbol
@@ -100,8 +105,15 @@ Draft 69 (author, 2026-11-29, branch `feature/first-run-onboarding`).
   - If macOS needs approval or registration fails, Settings shows the
     usual approval or error line `[D-login-consent]`; Open Settings
     takes the user straight there.
-- **Showing it again:** not in this draft (open question for the
-  author: a Help menu item "Welcome to Phases"?).
+- `[D-welcome-help-item]` **Help › Welcome to Phases shows the sheet
+  again,** opening the window first if it's closed (as "Open Phases…"
+  does `[D-reopen-shows-window]`). It's the Help menu's only item,
+  above the search field macOS puts there `[D-app-menu]`. The sheet
+  behaves the same as on a first launch, and its checkbox starts
+  ticked if Launch at Login is already on; unticking it there doesn't
+  turn Launch at Login off (that's done in Settings).
+  - *Why:* someone who closed the sheet too fast can read it again, and
+    the Help menu is where people look (author, 2026-11-29).
 
 ### First close: the menu bar tip
 
@@ -109,9 +121,17 @@ Draft 69 (author, 2026-11-29, branch `feature/first-run-onboarding`).
   a first launch, a popover points at Phases' menu bar icon:**
   - **Text:** **Phases is still running** (bold), then "Click here to
     open Phases, change your wallpaper now, or pause it."
+  - A close button, `xmark.circle.fill` in secondary color, at its
+    leading edge beside the title, labeled "Close" for VoiceOver. It
+    does nothing any other click doesn't; it's there because it's an
+    obvious way out (author, 2026-11-29). Matches the welcome sheet's
+    `[D-welcome-close]`.
   - It's anchored to the menu bar icon, arrow pointing up at it.
   - It goes away on the next click anywhere, including on the icon
-    (which then opens the menu as usual), or after 15 seconds.
+    (which then opens the menu as usual). No timer (author,
+    2026-11-29; the first draft of this rule also closed it after 15
+    seconds).
+  - VoiceOver announces it when it appears.
   - **Once per user, ever.** Phases records that it was shown. Only a
     user whose first launch was on draft 69 or later sees it: someone
     updating Phases already knows where it lives.
@@ -122,14 +142,21 @@ Draft 69 (author, 2026-11-29, branch `feature/first-run-onboarding`).
     that opens the window.
   - **When the icon can't be seen** (the menu bar is hidden, or the icon
     is hidden behind the camera housing or by the user), the tip is
-    skipped and counts as shown. *Hypothesis:* Phases can tell whether
-    its icon is on screen; to check when it's built.
+    skipped and counts as shown. Phases judges this by whether macOS
+    says the icon's window is on screen and whether it lies on a
+    display. That it picks the right window among spares is *verified*
+    (`[X-tip-anchor]`); that a hidden icon reads as hidden is not yet
+    checked (a hidden menu bar, the camera housing, the overflow
+    chevron `[L-menubar-overflow]`).
   - It doesn't take focus: closing the window still hands focus to the
     current Space's app `[D-close-stays-here]`.
   - *Why:* a menu bar app that vanishes when its window closes looks like
     it quit, and the menu bar icon is easy to miss (author, 2026-11-29;
     the same worry as GitHub issue #14 `[D-first-launch-shows-window]`).
   - *How:* the menu bar icon is a SwiftUI `MenuBarExtra`, which offers
-    no way to anchor a popover to it. *Hypothesis:* the icon's own
-    window can be found through AppKit and used as the anchor; if
-    macOS fights it, the workaround goes in ERRATA.md.
+    no way to anchor a popover to it. Phases finds the icon's window
+    through AppKit and puts a click-through stand-in window over it for
+    the popover to hang from. macOS fights this; see
+    `[Q-status-window-spares]` and `[Q-status-window-anchor]`
+    (*verified* on macOS 27.2 with one display, `[X-tip-anchor]`; more
+    displays and macOS 26 not yet checked).

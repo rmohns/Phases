@@ -122,6 +122,10 @@ struct PhasesWindow: View {
     }
     // [D-brand-egg] Whatever changes the panel's thumbnail also clears the meme.
     .onChange(of: scheduler.currentImageName) { showsMeme = false }
+    // [D-welcome-sheet] On a first launch and from Help › Welcome to Phases.
+    .sheet(isPresented: showsWelcome) {
+      WelcomeSheet(scheduler: scheduler) { selection = .settings }
+    }
     .onAppear {
       windowOpened()
       scheduler.library.reload()
@@ -151,6 +155,10 @@ struct PhasesWindow: View {
     }
   }
 
+  private var showsWelcome: Binding<Bool> {
+    Binding { scheduler.showsWelcome } set: { scheduler.showsWelcome = $0 }
+  }
+
   private func windowOpened() {
     isOpen = true
     holdsDetail = true
@@ -162,6 +170,8 @@ struct PhasesWindow: View {
     isOpen = false
     // [D-brand-egg] The window's state outlives a close, so reset explicitly.
     showsMeme = false
+    // [D-first-close-tip]
+    FirstCloseTip.windowClosed()
     DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
       if !isOpen { holdsDetail = false }
     }

@@ -10,7 +10,7 @@ import PhasesUIDriver
 //   swift run phases-drive where            pointer position
 //   swift run phases-drive move <x> <y>     global points, top-left origin
 //   swift run phases-drive click <x> <y>
-//   swift run phases-drive key tab|down|right|x|escape|return|period [shift] [cmd] [opt] [ctrl]
+//   swift run phases-drive key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl]
 //   swift run phases-drive flags            modifiers the system reads as held
 //                                           (sends no input)
 
@@ -30,7 +30,7 @@ func describe(_ modifiers: [SyntheticInput.Modifier]) -> String {
   modifiers.isEmpty ? "none" : modifiers.map(\.description).joined(separator: ", ")
 }
 
-let usage = "usage: phases-drive where | move <x> <y> | click <x> <y> | wheel <x> <y> <lines> | swipe <x> <y> <pixels> | key tab|down|right|x|escape|return|period [shift] [cmd] [opt] [ctrl] | flags"
+let usage = "usage: phases-drive where | move <x> <y> | click <x> <y> | wheel <x> <y> <lines> | swipe <x> <y> <pixels> | key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl] | flags"
 let modifierNames: [String: SyntheticInput.Modifier] = ["shift": .shift, "cmd": .command, "opt": .option, "ctrl": .control]
 
 let args = CommandLine.arguments.dropFirst()
@@ -49,7 +49,7 @@ case "click":
 case "key":
   let keys: [String: SyntheticInput.Key] = [
     "tab": .tab, "down": .downArrow, "right": .rightArrow, "x": .x,
-    "escape": .escape, "return": .returnKey, "period": .period,
+    "escape": .escape, "return": .returnKey, "period": .period, "w": .w,
   ]
   guard let name = args.dropFirst().first, let key = keys[name] else { fail(usage) }
   var modifiers = Set<SyntheticInput.Modifier>()

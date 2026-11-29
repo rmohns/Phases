@@ -104,6 +104,31 @@ extension PhasesUITests {
       #expect(Self.isOn(try #require(Self.launchAtLoginSwitch(app))) == false, "\(key.name) turned Launch at Login on")
     }
 
+    /// [D-welcome-close] The welcome sheet has no Cancel button, but
+    /// Escape and ⌘. close it, leaving the window open on the phase it
+    /// showed. Its Launch at Login checkbox is never touched here.
+    @Test(arguments: [CancelKey.escape, .commandPeriod])
+    func welcomeSheetCloses(on key: CancelKey) async throws {
+      let app = try await PhasesApp.launch(firstLaunch: true)
+      defer { app.quit() }
+      _ = try await waitFor("the welcome sheet") { Self.dialogButton(app, "Open Settings") }
+      try await app.press(key.key, modifiers: key.modifiers)
+      try await waitUntil("\(key.name) to close the welcome sheet") { Self.dialogButton(app, "Open Settings") == nil }
+      #expect((try? app.window()) != nil, "\(key.name) closed the window too")
+      #expect((try? app.element("imageSources")) == nil, "\(key.name) opened Settings, which only Open Settings should")
+    }
+
+    /// [D-welcome-open-settings] The other side: Return is Open Settings,
+    /// which closes the sheet and shows Settings.
+    @Test func welcomeSheetReturnOpensSettings() async throws {
+      let app = try await PhasesApp.launch(firstLaunch: true)
+      defer { app.quit() }
+      _ = try await waitFor("the welcome sheet") { Self.dialogButton(app, "Open Settings") }
+      try await app.press(CancelKey.returnKey.key)
+      try await waitUntil("Return to close the welcome sheet") { Self.dialogButton(app, "Open Settings") == nil }
+      _ = try await waitFor("Settings to appear") { try? app.element("imageSources") }
+    }
+
     /// [D-quit-confirm] Quit Phases asks first (AppKit's alert, app-modal).
     @Test(arguments: [CancelKey.escape, .commandPeriod])
     func quitConfirmationCancels(on key: CancelKey) async throws {

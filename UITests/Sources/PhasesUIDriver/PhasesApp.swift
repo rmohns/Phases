@@ -42,7 +42,8 @@ public final class PhasesApp {
     photosLibrary: URL? = nil,
     photosDenied: Bool = false,
     memoryGB: Int? = nil,
-    photoCacheFiles: Int? = nil
+    photoCacheFiles: Int? = nil,
+    firstLaunch: Bool = false
   ) async throws -> PhasesApp {
     guard AXIsProcessTrusted() else {
       throw UITestFailure("The app running these tests needs Accessibility permission (System Settings › Privacy & Security › Accessibility).")
@@ -57,6 +58,11 @@ public final class PhasesApp {
     ]
     if pausedByOutsideChange {
       configuration.arguments += ["-PhasesUITestPausedByOutsideChange", "YES"]
+    }
+    // [D-first-launch-shows-window] [D-welcome-sheet] The window opens on
+    // its own, with the welcome sheet on it.
+    if firstLaunch {
+      configuration.arguments += ["-PhasesUITestFirstLaunch", "YES"]
     }
     if let memoryGB {
       configuration.arguments += ["-PhasesUITestMemoryGB", "\(memoryGB)"]
@@ -85,7 +91,7 @@ public final class PhasesApp {
     let phases = PhasesApp(running: running, savedLayout: savedLayout)
     guard opensWindow else { return phases }
     do {
-      try await phases.openWindowFromMenuBar()
+      if !firstLaunch { try await phases.openWindowFromMenuBar() }
       _ = try await waitFor("the Phases window", timeout: .seconds(15)) { phases.windowIfOpen }
       try await phases.bringToFront()
       // Let the deferred initial focus [D-initial-focus-sidebar] and the
