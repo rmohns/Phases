@@ -32,6 +32,26 @@ can and can't do, the single timer, persistence, and memory.
     reference, so `bitrig test -package UnitTests` runs it; nothing in
     the app links it (2026-11-24, GitHub issue #42; TEST-TOOLS.md
     `[Q-bitrig-test-targets]`).
+- `[D-hardened-runtime]` **Phases is built with the Hardened Runtime**
+  (draft 69): `ENABLE_HARDENED_RUNTIME = YES` on the Phases target, in
+  both configurations, set with `xcrun xcodeproj`. No Hardened Runtime
+  exception entitlements (JIT, unsigned memory, library validation off,
+  DYLD variables, and so on); the Photos and location entitlements
+  Phases already has `[D-sandbox-entitlements]` are the ones the
+  Hardened Runtime asks for too (*recalled*).
+  - *Why:* the author plans to notarize Phases and post a runnable copy
+    on GitHub (author, 2026-11-29). Notarization requires the Hardened
+    Runtime (*recalled*). Phases is still not meant for the App Store
+    (see the opening).
+  - *Debug too,* so the builds tested day to day run the same way as the
+    ones that ship. Debug keeps `get-task-allow`, which Xcode adds for
+    debugging, so the debugger still attaches (*recalled*).
+  - *Verified* 2026-11-29 by Claude: Release and Debug builds from
+    `bitrig build` both show `flags=0x10000(runtime)` in `codesign -dv`
+    (before: `flags=0x0(none)`); unit tests pass. Not yet launched with
+    the flag: whether Photos, location, folder bookmarks, and the
+    wallpaper store still work is *untested* until the author runs a
+    build.
 - `[D-bundle-id]` **The bundle ID is `com.robertmohns.phases`** (draft
   59), all lowercase, and permanent: preferences, the sandbox container,
   and privacy grants are all keyed to it.
