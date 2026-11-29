@@ -259,3 +259,23 @@ branch) supplied the display tabs and pinned header.
   - Source headings and subheadings in the grid collapse
     `[D-grid-collapse]` (draft 64, GitHub issue #37). Select All, Select
     None, and the count include collapsed images.
+- `[D-empty-grid-add]` **With no image sources, the grid offers to add
+  one** (draft 69, `[D-onboarding-light]`). In place of the grid, centered
+  in the space below the header:
+  - A `photo.on.rectangle.angled` symbol, **No Images Yet**, and "Add a
+    Photos album or a folder of images to choose from."
+  - Two buttons side by side, the same size: **Add Photos Album…** and
+    **Add Folder…**. They do exactly what the same items in Settings'
+    Image Sources + menu do `[D-photos-sources]` (the album sheet, the
+    folder picker), and the user stays in the phase editor. The new
+    source's images then fill the grid, none selected yet.
+  - Neither is the default button; there's no reason to prefer one.
+  - The ellipses follow the Mac rule for a command that asks for more
+    before acting (*recalled*, Apple HIG), and match the + menu.
+  - Only with no sources at all. With sources but no images in them, the
+    grid keeps its existing message.
+  - *Why:* a new user's first phase is empty `[D-starter-phases]`, and
+    this is where they look for images. Through draft 68 the grid said
+    "Add an image folder or Photos album in Settings." and left them to
+    find Settings (an undocumented placeholder, found in the code by
+    Claude, 2026-11-29).

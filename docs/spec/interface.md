@@ -35,6 +35,9 @@ Dock icon and app menu. The window: [window.md](window.md) and
     source `[D-undo-remove-source]`, Launch at Login `[D-login-consent]`,
     Quit Phases `[D-quit-confirm]`, and the Add Photos Album sheet
     `[D-photos-sources]`. A new dialog gets a case there.
+  - The welcome sheet `[D-welcome-close]` has no Cancel button but
+    closes on Escape and ⌘. too (draft 69); it gets a case there as
+    well.
 
 ### Icons
 - **App icon:** the supplied artwork (landscape in a circle between two lunar
@@ -200,6 +203,8 @@ extras don't show them. No global hotkey.
     settings straight away instead of a menu bar icon they may not
     notice (GitHub issue #14, author). An onboarding screen may come
     later.
+  - From draft 69 the window opens with the welcome sheet on it
+    `[D-welcome-sheet]`.
   - The window comes to the front, like any app the user just opened.
     macOS fights this; see `[Q-launch-activate-refused]` (*How* in
     ERRATA.md "First launch comes to the front").

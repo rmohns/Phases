@@ -1,4 +1,4 @@
-# Phases — Specification (draft 68)
+# Phases — Specification (draft 69)
 
 A personal macOS menu bar app that changes the desktop wallpaper on a schedule.
 Not intended for the App Store.
@@ -68,6 +68,7 @@ them: search `docs/` for a tag to find its decision, or look it up in
 | [spec/interface.md](spec/interface.md) | Interface; Icons; Menu bar menu; Dock icon and app menu |
 | [spec/window.md](spec/window.md) | Phases window: sidebar, toolbar, pause banner, Settings |
 | [spec/phase-editor.md](spec/phase-editor.md) | Phase editor |
+| [spec/onboarding.md](spec/onboarding.md) | Onboarding: the welcome sheet; the menu bar tip on first close |
 | [spec/launch-and-quit.md](spec/launch-and-quit.md) | Launch at login: explicit consent only; Restore original wallpaper on quit |
 | [spec/sandbox.md](spec/sandbox.md) | Sandbox: entitlements, what changes, settings move, hands-on checks |
 | [spec/project.md](spec/project.md) | Project and bundle ID; Platform notes and limitations; Persistence; Memory |
