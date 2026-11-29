@@ -35,25 +35,55 @@ Dock icon and app menu. The window: [window.md](window.md) and
     source `[D-undo-remove-source]`, Launch at Login `[D-login-consent]`,
     Quit Phases `[D-quit-confirm]`, and the Add Photos Album sheet
     `[D-photos-sources]`. A new dialog gets a case there.
+  - The welcome sheet `[D-welcome-close]` has no Cancel button but
+    closes on Escape and ⌘. too (draft 70); it gets a case there as
+    well.
 
 ### Icons
-- **App icon:** the supplied artwork (landscape in a circle between two lunar
-  crescents, blue gradient), as a layered Icon Composer icon
+- **App icon:** the supplied artwork, as a layered Icon Composer icon
   (`App/AppIcon.icon`), so macOS draws it with Liquid Glass and its
   default, dark, and tinted appearances. It replaces the earlier flat PNG
   (author, 2026-11-14).
-- `[D-menubar-icon]` **Menu bar icon:** a simplified version of the app icon, drawn for legibility
-  at menu bar size: a bold photo circle (about two-thirds of the width) with a
-  filled sun and filled mountains clipped inside, flanked by two solid
-  crescents set close to the ring. Rendered as a template image so macOS colors
-  it for light and dark menu bars, drawn at 20 pt.
-  - *Why:* the first version (draft 7) used thin outlines throughout; at 20 pt
-    the inner landscape became a squiggle and the outlined crescents blurred.
-    Solid shapes and a larger central circle fixed it, checked by rendering
-    both at actual menu bar pixel sizes.
+  - From draft 70, the author's "Luna" artwork: a full moon between two
+    lunar crescents on a deep navy field. It replaces the
+    landscape-in-a-circle artwork on a blue gradient (author, 2026-11-29).
+    The author's second revision (IC2, 2026-11-29) adds higher-contrast
+    moon layers; the layer files are whatever Icon Composer saved, dropped
+    in unchanged.
+- `[D-menubar-icon]` **Menu bar icon:** the Luna artwork drawn by the author
+  for menu bar size (`MenuBarIconLuna`, a 48 × 48 px PNG at 2×): a full moon
+  between two solid crescents. The moon's surface detail is carried in the
+  PNG's partial transparency, not its color. Rendered as a template image,
+  which macOS draws from transparency alone, so the detail survives in light
+  and dark menu bars. Drawn at 24 pt (the PNG's own size at 2×), so the moon
+  is about 15 pt tall.
+  - *Why the transparency:* a template image keeps only the alpha channel;
+    the author's idea (2026-11-29) was to use that to get shading into a
+    one-color icon. *Verified* by Claude, 2026-11-29: in the menu bar on
+    the built-in display, light and dark, the maria show as darker patches.
+    An export whose moon was opaque grey (the detail in color) drew as a
+    plain white disc on the dark bar (*verified*, same day); the PNG's
+    transparency is what matters.
+  - *Why 24 pt, not 20:* the icon is wide (crescents on both sides), so in
+    a square canvas the moon fills only about 60% of the height. Shrunk to
+    20 pt, the first 24 px export came out with a moon about 12 pt tall and
+    soft at 2× (*observed* by the author and Claude, 2026-11-29). Drawn at
+    its own 24 pt from 48 px, it's sharp and about as tall as neighboring
+    menu bar icons (*observed*, screenshots).
+  - *History:* drafts 7 to 69 drew a simplified landscape icon
+    (`MenuBarIcon.svg`, still in the asset catalog, unused): a bold photo
+    circle with a filled sun and mountains, flanked by solid crescents, at
+    20 pt. Its own first version (draft 7) used thin outlines; at 20 pt the
+    landscape became a squiggle and the crescents blurred, so it went solid
+    with a larger circle, checked by rendering at actual menu bar pixel
+    sizes. Claude's SVG redraws of Luna (candidates A–F) were set aside for
+    the author's transparency-shaded PNG, and their files deleted at his
+    request (2026-11-29); their side-by-side renders remain in
+    `docs/images/mockups/menubar-luna/comparison-v1.png` to `-v3.png`.
   - `[D-menubar-icon-paused]` **While paused, for any reason, the icon
     shows a small pause badge** (two bars) at its lower right, still a
-    template image.
+    template image. Badge checked on the Luna icon by the author,
+    2026-11-29 (*observed*).
     - *Why:* a pause caused by an outside change `[D-outside-change-pauses]`
       happens without the person choosing Pause, so they need a sign that
       lasts without opening anything. Manual pause gets the same badge so
@@ -200,6 +230,8 @@ extras don't show them. No global hotkey.
     settings straight away instead of a menu bar icon they may not
     notice (GitHub issue #14, author). An onboarding screen may come
     later.
+  - From draft 70 the window opens with the welcome sheet on it
+    `[D-welcome-sheet]`.
   - The window comes to the front, like any app the user just opened.
     macOS fights this; see `[Q-launch-activate-refused]` (*How* in
     ERRATA.md "First launch comes to the front").
@@ -226,7 +258,8 @@ extras don't show them. No global hotkey.
     and so on). The app must behave like a well-mannered Mac app (author,
     2026-10-29).
   - **Help:** no "Phases Help" item; there's no help book. The menu stays
-    for its search field.
+    for its search field. From draft 70 it holds **Welcome to Phases**
+    `[D-welcome-help-item]`.
   - *Why:* Quit belongs in the app menu, like every Mac app (author,
     2026-10-29). Replaces `[D-quit-in-window]` (draft 24 and earlier: a
     hidden ⌘Q button in the window plus a Quit Phases button in Settings,

@@ -27,7 +27,7 @@ Used by both groups. Reference, not steps.
   it to `SyntheticInput` and `phases-drive`.
   - From `UITests/`: `swift run phases-drive where`,
     `… move <x> <y>`, `… click <x> <y>`,
-    `… key tab|down|right|x|escape|return|period [shift] [cmd] [opt] [ctrl]` (period and the Escape and Return keys from 2026-11-28, for `[D-cancel-keys]`; modifiers are pressed
+    `… key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl]` (period and the Escape and Return keys from 2026-11-28, for `[D-cancel-keys]`; W from 2026-11-29, so ⌘W can close the window for `[D-first-close-tip]`; modifiers are pressed
     around the key `[D-input-modifier-keys]`), and `… flags`, which sends
     no input and prints the modifiers the system reads as held.
   - From 2026-11-25 (Phase editor checks): `… wheel <x> <y> <lines>`, a

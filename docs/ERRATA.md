@@ -330,6 +330,30 @@ would stop being true if a future macOS fixed the underlying behavior.
     or a profile change (Night Shift isn't one, *recalled*), would need a
     redraw (*inference*). A first Cinema HD run was invalid (the window
     was wider than the display, so panes didn't line up) and was redone.
+- `[Q-status-window-spares]` **A `MenuBarExtra` app has several
+  `NSStatusBarWindow`s in `NSApp.windows`, only one of them the icon
+  (macOS 27.2).** The rest are parked off screen at (0, −42), 36 × 42
+  pt, and their occlusion state says not visible; all of them report
+  `isVisible = true`. Ten were listed on one launch, nine on later ones
+  (*measured* 2026-11-29 by Claude, `[X-tip-anchor]` runs 1–6). So the
+  first one isn't safe to use, and `isVisible` can't tell them apart.
+  Shapes `[D-first-close-tip]`: `Onboarding.visibleIcon` picks the
+  first that's on screen by occlusion state and lies on a display.
+  Why the spares exist is a *hypothesis*, untested (copies AppKit or
+  SwiftUI keeps, perhaps per Space).
+- `[Q-status-window-anchor]` **A popover attached to the menu bar icon's
+  own window stops a click on the icon from opening its menu (macOS
+  27.2).** The click closed the popover (through a global event
+  monitor; it never reached Phases as an ordinary event) and the menu
+  didn't open: 3 of 3 trials, against 1 of 1 opening with no popover
+  up (*verified* 2026-11-29 by Claude, `[X-tip-anchor]` runs 2, 4, 5).
+  Closing the popover after the click was handled didn't help (run 4).
+  Shapes `[D-first-close-tip]`: the tip anchors to a stand-in window
+  instead, the icon's size and place, borderless, clear, ignoring the
+  mouse, at status bar level; with it the menu opened 2 of 2 times
+  (run 6). *Inferred*: the click goes to another process first
+  (`MenuBarAgent` tracks Phases in the system log) and the app opens
+  its menu on its say-so; why the popover blocks that is unknown.
 
 ### Sandbox (macOS)
 

@@ -54,7 +54,8 @@ and has a normal menu bar with Quit.
   - Phases uses Apple's Location Services to privately request this. 
 - **No screen recording.** Crossfades are drawn from the image files, not
   creepy background screenshots of your desktop.
-- **Launch at Login is off** until you turn it on, and asks before
+- **Launch at Login is off** until you turn it on, either with the
+  checkbox on the welcome screen or in Settings, which asks before
   registering. It uses a standard Login Item; Phases installs no launch
   agents, daemons, or helpers.
 
@@ -62,6 +63,27 @@ and has a normal menu bar with Quit.
 
 - macOS 26 or later
 - A folder of images (JPEG, PNG, HEIC, or TIFF) or an Apple Photos album.
+
+### Getting started
+
+1. **Install.** Download the latest Phases from
+   [Releases](https://github.com/rmohns/Phases/releases) and move it to
+   your Applications folder. It's notarized by Apple, so it opens like
+   any other app.
+2. **Open it.** A welcome screen explains the basics. Tick **Launch at
+   Login** there if you want Phases to start with your Mac, then click
+   **Open Settings**.
+3. **Add your images.** Under Image Sources, add a folder or a Photos
+   album. Your wallpaper doesn't change until a phase has images.
+4. **Pick images for each phase.** Phases starts with Morning, Afternoon,
+   and Evening. Select a phase in the sidebar and choose its images. Rename
+   phases, change when they start (a clock time, or dawn or dusk), or add
+   and remove them.
+5. **Close the window.** Phases keeps working in the menu bar. Click its
+   moon icon to see what's showing, pause, or open the window again. You
+   can also open Phases from Finder or Spotlight.
+
+The welcome screen is always available under **Help › Welcome to Phases**.
 
 ---
 

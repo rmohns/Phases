@@ -34,8 +34,14 @@ struct PhasesCommands: Commands {
     // [Q-view-menu-fullscreen].
     CommandGroup(replacing: .sidebar) {}
     CommandGroup(replacing: .toolbar) {}
-    // No help book, so no "Phases Help".
-    CommandGroup(replacing: .help) {}
+    // No help book, so no "Phases Help". [D-welcome-help-item] The welcome
+    // sheet instead.
+    CommandGroup(replacing: .help) {
+      Button("Welcome to Phases") {
+        openWindow.showPhasesWindow()
+        scheduler.showsWelcome = true
+      }
+    }
   }
 }
 

@@ -12,6 +12,9 @@ final class WallpaperScheduler {
   let launchAtLogin = LaunchAtLogin()
   /// [D-first-launch-shows-window] True when this launch opens the window.
   let isFirstLaunch: Bool
+  /// [D-welcome-sheet] Whether the welcome sheet is on the window: set on a
+  /// first launch and by Help › Welcome to Phases [D-welcome-help-item].
+  var showsWelcome = false
 
   var phases: [Phase] {
     didSet {
@@ -167,6 +170,12 @@ final class WallpaperScheduler {
       testForcesFirstLaunch: UITestMode.forcesFirstLaunch
     )
     defaults.set(true, forKey: FirstLaunch.recordKey)
+    // [D-welcome-sheet] [D-first-close-tip] Only someone whose first launch
+    // is this one gets the sheet and, later, the tip.
+    if isFirstLaunch {
+      showsWelcome = true
+      defaults.set(true, forKey: Onboarding.tipPendingKey)
+    }
     // [D-ui-test-mode] Test mode's store starts empty, so it gets the fixtures.
     // [D-sharing-per-phase] Phases saved before draft 63 take the old
     // app-wide display sharing preference, which is no longer read after.

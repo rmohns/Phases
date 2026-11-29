@@ -27,10 +27,9 @@ struct ImageGrid: View {
   var body: some View {
     // Missing images, the count, and Select All / Select None are in the
     // pinned image header [D-image-header].
-    if library.sources.isEmpty {
-      Text("Add an image folder or Photos album in Settings.")
-        .foregroundStyle(.secondary)
-    } else if library.names.isEmpty {
+    // With no sources at all, the editor shows EmptyLibraryPrompt instead
+    // [D-empty-grid-add].
+    if library.names.isEmpty {
       Text(emptyMessage)
         .foregroundStyle(.secondary)
     } else {

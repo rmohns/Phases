@@ -173,7 +173,10 @@ struct PhaseEditor: View {
     VStack(alignment: .leading, spacing: 0) {
       Divider()
       Group {
-        if let selection = header.selectionBinding {
+        if scheduler.library.sources.isEmpty {
+          // [D-empty-grid-add]
+          EmptyLibraryPrompt(scheduler: scheduler)
+        } else if let selection = header.selectionBinding {
           ImageGrid(library: scheduler.library, selection: selection, scrollProxy: scrollProxy)
             .id(header.display ?? "shared")
         } else {
