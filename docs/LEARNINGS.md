@@ -239,6 +239,11 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
   macOS icon cache is a hypothesis, not proven. Updating the `.app`
   folder's date and re-registering it with LaunchServices, then
   relaunching, fixed it. Not a Phases bug. Record: `[X-stale-app-icon]`.
+  - 2026-11-29 (draft 70, Luna icon): the Dock, About, and the brand
+    panel all showed the old icon, and `touch Phases.app` alone, then a
+    relaunch, fixed it (*observed* by the author). **Next time, try
+    `touch` alone first**; re-register with `lsregister -f` only if that
+    doesn't work (author, 2026-11-29).
 - `[L-first-launch-activation]` Promoted to `[Q-launch-activate-refused]`
   (2026-11-06). Record: `[X-first-launch-activation]`.
 - `[L-convert-xcode-project]` **`bitrig convert-to-xcode-project` carried

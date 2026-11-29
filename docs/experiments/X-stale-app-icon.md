@@ -20,6 +20,8 @@ here so the record reads on its own:
   `archive/feature/icon-composer-icon`).
 - **Outcome:** a stale icon cache outside Phases (hypothesis); fixed by
   refreshing the bundle's date and registration. No code change.
+  Run 2 (2026-11-29): refreshing the date alone (`touch`) was enough;
+  try that first.
 - **Findings:** `[L-stale-app-icon]`.
 
 - **What was seen:** the brand panel (`PhasesWindow.swift`,
@@ -44,3 +46,18 @@ here so the record reads on its own:
   `lsregister -f Phases.app`, then a relaunch from Bitrig. The author
   confirmed the brand panel then showed the new icon (2026-11-14).
   Only one run, so which of the two steps mattered isn't known.
+
+## Run 2, 2026-11-29 (the author)
+
+- After the switch to the Luna icon (draft 70, `71a08b0`), Phases
+  launched with the old icon in the Dock, the About panel, and the
+  sidebar brand panel. This time About was stale too, unlike run 1
+  (*observed* by the author).
+- **`touch Phases.app` alone fixed it**, with no `lsregister`, then a
+  relaunch (*observed* by the author, 2026-11-29). So in run 1 the
+  `touch` was probably the step that mattered; that fits the folder-date
+  hypothesis above, still not proven.
+- Which copy was launched (Bitrig's build folder or another) wasn't
+  recorded.
+- **Next time:** try `touch Phases.app` and a relaunch first; add
+  `lsregister -f` only if that doesn't do it (author, 2026-11-29).
