@@ -14,6 +14,8 @@ the index of experiments.
   location"), announcing each run with `say`, as he asked.
 - **Branch:** `feature/first-run-onboarding` (the feature branch itself;
   the probe is the tip's own diagnostics, category `onboarding`).
+  Squash-merged into `main` as `71a08b0` and archived as the tag
+  `archive/feature/first-run-onboarding` (2026-11-29).
 - **Outcome:** works on macOS 27.2 with one display: the icon's window
   is found among off-screen spares, and the tip anchors to a stand-in
   window over it so the icon's menu still opens. Promoted to
@@ -158,7 +160,8 @@ the index of experiments.
   9, the rest parked at (0, −42) as before (*measured*).
 - The tip appeared under the test copy's icon on the virtual display's
   menu bar (*verified*, screenshot `r7-a`).
-- Still not checked: two displays at once.
+- Still not checked: two displays at once. Tracked as GitHub issue #53
+  (opened 2026-11-29).
 
 ## Outcome
 

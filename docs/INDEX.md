@@ -53,7 +53,7 @@ tests"). Line numbers are as of the last run.
 | `[D-empty-grid-add]` | spec/phase-editor.md:262 "Phase editor" | With no image sources, the grid offers to add one | EmptyGridTests.swift, EmptyLibraryPrompt.swift, ImageGrid.swift, PhaseEditor.swift |
 | `[D-fade-in]` | spec/transitions.md:77 "Transitions" | fading the new image in over the old one | CrossfadeController.swift |
 | `[D-fake-photos]` | TEST-TOOLS.md:241 "Launch arguments" | never touch the Photos library (draft 54) | EmptyGridTests.swift, EmptyLibraryPrompt.swift, FakePhotosProvider.swift, ImageLibrary.swift, ImageSourcesSection.swift, PhasesApp.swift, PhasesUITests.swift, PhotosProvider.swift, PhotosSourcesTests.swift, TestImages.swift, UITestMode.swift |
-| `[D-first-close-tip]` | spec/onboarding.md:120 "First close: the menu bar tip" | The first time the Phases window closes after a first launch, a popover points at Phases' menu bar icon | FirstCloseTip.swift, Onboarding.swift, OnboardingTests.swift, PhasesWindow.swift, SyntheticInput.swift, WallpaperScheduler.swift |
+| `[D-first-close-tip]` | spec/onboarding.md:121 "First close: the menu bar tip" | The first time the Phases window closes after a first launch, a popover points at Phases' menu bar icon | FirstCloseTip.swift, Onboarding.swift, OnboardingTests.swift, PhasesWindow.swift, SyntheticInput.swift, WallpaperScheduler.swift |
 | `[D-first-launch-shows-window]` | spec/interface.md:217 "Dock icon and app menu" | The first launch opens the window | FirstLaunch.swift, FirstLaunchTests.swift, FirstLaunchWindow.swift, MenuBarLabel.swift, PhasesApp.swift, ReopenHandler.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-follow-links]` | spec/image-library.md:101 "Image library" | Symlinks and Finder aliases count as what they point to | FolderScan.swift, FolderScanTests.swift, ImageLibrary.swift, LibraryListing.swift |
 | `[D-footer-ax-labels]` | spec/window.md:196 "Phases window (one window for everything)" | + and − carry explicit accessibility labels | ImageSourcesSection.swift, PhasesWindow.swift |
@@ -94,7 +94,7 @@ tests"). Line numbers are as of the last run.
 | `[D-no-screenshots]` | spec/transitions.md:330 "A change, step by step" | The cover is drawn from the image file | CrossfadeController.swift |
 | `[D-no-shape-matching]` | spec/displays.md:166 "Not included" | Automatic matching of images to each display's shape (portrait, ultrawide, standard) |  |
 | `[D-notice-opens-window]` | spec/outside-change.md:69 "Wallpaper changed outside Phases" | Clicking the notification opens the Phases window | FirstLaunchWindow.swift, MenuBarLabel.swift, OpenPhasesWindow.swift, PauseNotifier.swift, WindowRequest.swift |
-| `[D-onboarding-light]` | spec/onboarding.md:16 "Onboarding" | Onboarding is light: one sheet, one tip, and empty states that do the work | Onboarding.swift |
+| `[D-onboarding-light]` | spec/onboarding.md:17 "Onboarding" | Onboarding is light: one sheet, one tip, and empty states that do the work | Onboarding.swift |
 | `[D-one-window]` | spec/window.md:12 "Phases window (one window for everything)" | A single resizable window with a sidebar | App.swift, PhasesCommands.swift, PhasesWindow.swift |
 | `[D-open-here]` | spec/interface.md:175 "Dock icon and app menu" | "Open Phases…" brings the window to the Space you're on; the Dock and ⌘Tab take you to the window | OpenPhasesWindow.swift, WindowSpaceMover.swift |
 | `[D-order-row]` | spec/phase-editor.md:169 "Phase editor" | Show images | Phase.swift |
@@ -167,11 +167,11 @@ tests"). Line numbers are as of the last run.
 | `[D-ui-test-runner]` | testing/interface-tests.md:55 "How the tests work" | The UI tests drive Phases through the Accessibility API, not XCUITest | Package.swift, PhasesApp.swift, PhasesUITests.swift, SyntheticInput.swift |
 | `[D-undo-remove-source]` | spec/image-library.md:77 "Image library" | Removing a source can be undone | CancelKeysTests.swift, ImageLibrary.swift, ImageSourcesSection.swift, ImageSourcesTests.swift |
 | `[D-version-in-settings]` | spec/window.md:481 "Pause banner and Settings" | About section | AppVersion.swift, AppVersionTests.swift, SettingsView.swift |
-| `[D-welcome-close]` | spec/onboarding.md:81 "Welcome sheet" | The sheet also closes with a close button, Escape, or ⌘. (Command-period) | CancelKeysTests.swift, WelcomeSheet.swift |
-| `[D-welcome-help-item]` | spec/onboarding.md:108 "Welcome sheet" | Help › Welcome to Phases shows the sheet again | OnboardingTests.swift, PhasesCommands.swift, WallpaperScheduler.swift, WelcomeSheet.swift |
-| `[D-welcome-login]` | spec/onboarding.md:92 "Welcome sheet" | The Launch at Login checkbox, off by default. Ticking it is consent | Onboarding.swift, OnboardingTests.swift, WelcomeSheet.swift |
-| `[D-welcome-open-settings]` | spec/onboarding.md:66 "Welcome sheet" | Open Settings is the default button | CancelKeysTests.swift, WelcomeSheet.swift |
-| `[D-welcome-sheet]` | spec/onboarding.md:28 "Welcome sheet" | The first launch shows a welcome sheet on the Phases window | Onboarding.swift, PhasesApp.swift, PhasesWindow.swift, WallpaperScheduler.swift, WelcomeSheet.swift |
+| `[D-welcome-close]` | spec/onboarding.md:82 "Welcome sheet" | The sheet also closes with a close button, Escape, or ⌘. (Command-period) | CancelKeysTests.swift, WelcomeSheet.swift |
+| `[D-welcome-help-item]` | spec/onboarding.md:109 "Welcome sheet" | Help › Welcome to Phases shows the sheet again | OnboardingTests.swift, PhasesCommands.swift, WallpaperScheduler.swift, WelcomeSheet.swift |
+| `[D-welcome-login]` | spec/onboarding.md:93 "Welcome sheet" | The Launch at Login checkbox, off by default. Ticking it is consent | Onboarding.swift, OnboardingTests.swift, WelcomeSheet.swift |
+| `[D-welcome-open-settings]` | spec/onboarding.md:67 "Welcome sheet" | Open Settings is the default button | CancelKeysTests.swift, WelcomeSheet.swift |
+| `[D-welcome-sheet]` | spec/onboarding.md:29 "Welcome sheet" | The first launch shows a welcome sheet on the Phases window | Onboarding.swift, PhasesApp.swift, PhasesWindow.swift, WallpaperScheduler.swift, WelcomeSheet.swift |
 | `[D-window-helper-order]` | spec/window.md:345 "Phases window (one window for everything)" | One AppKit helper, in a fixed order | PhasesWindow.swift, SidebarTests.swift, WindowLayoutConfigurator.swift |
 | `[D-window-min-size]` | spec/window.md:268 "Phases window (one window for everything)" | Minimum window size | App.swift, EditorRow.swift, PauseBannerTests.swift, PhasesUITests.swift, PhasesWindow.swift |
 | `[D-window-pause-banner]` | spec/window.md:385 "Pause banner and Settings" | While Phases has paused itself for an outside change `[D-outside-change-pauses]`, a pause banner sits at the top of the detail pane | PauseBanner.swift, PauseBannerTests.swift, PauseReason.swift, PauseReasonTests.swift, PhasesWindow.swift, SettingsView.swift, WallpaperScheduler.swift, WindowLayoutConfigurator.swift |

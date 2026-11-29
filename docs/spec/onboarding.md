@@ -11,7 +11,8 @@ are in [phase-editor.md](phase-editor.md) `[D-empty-grid-add]`.
 
 ## Onboarding
 
-Draft 70 (author, 2026-11-29, branch `feature/first-run-onboarding`).
+Draft 70 (author, 2026-11-29; branch archived as the tag
+`archive/feature/first-run-onboarding`).
 
 - `[D-onboarding-light]` **Onboarding is light: one sheet, one tip,
   and empty states that do the work.** No multi-page tours, no coach
