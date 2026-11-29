@@ -19,8 +19,8 @@ tests"). Line numbers are as of the last run.
 | `[D-brand-layout]` | spec/window.md:47 "Phases window (one window for everything)" | *Why:* the first tagline ("Wallpaper sets for every phase of your day", 10 pt) wrapped awkwardly and was hard to read; with a 64 pt icon … | AppearanceTests.swift, PhasesWindow.swift |
 | `[D-brand-legibility]` | spec/window.md:61 "Phases window (one window for everything)" | Legibility | PhasesWindow.swift |
 | `[D-brand-scrolls]` | spec/window.md:69 "Phases window (one window for everything)" | It's the first item in the sidebar list, so it **scrolls away** when there are enough phases to scroll; it's never pinned | PhasesWindow.swift |
-| `[D-bundle-id-settings-move]` | spec/project.md:48 "Project and bundle ID" | Settings move to the new ID once, by hand, from the shell |  |
-| `[D-bundle-id]` | spec/project.md:35 "Project and bundle ID" | The bundle ID is `com.robertmohns.phases` |  |
+| `[D-bundle-id-settings-move]` | spec/project.md:68 "Project and bundle ID" | Settings move to the new ID once, by hand, from the shell |  |
+| `[D-bundle-id]` | spec/project.md:55 "Project and bundle ID" | The bundle ID is `com.robertmohns.phases` |  |
 | `[D-cache-in-about]` | spec/window.md:510 "Pause banner and Settings" | Photos Cache | CancelKeysTests.swift, ClearCacheConfirmation.swift, PhotoCache.swift, PhotoCacheRules.swift, PhotoCacheRulesTests.swift, SettingsView.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-cancel-keys]` | spec/interface.md:20 "Interface" | Every dialog or sheet with a Cancel button cancels on Escape and on ⌘. (Command-period) | CancelKeysTests.swift, ClearCacheConfirmation.swift, SettingsView.swift, SyntheticInput.swift |
 | `[D-change-stays-on-its-space]` | spec/transitions.md:145 "The persistent cover" | A change belongs to the Space it was made on, even if you leave mid-fade | CrossfadeController.swift, WallpaperScheduler.swift |
@@ -61,6 +61,7 @@ tests"). Line numbers are as of the last run.
 | `[D-grid-release-on-close]` | spec/image-library.md:377 "Image library" | Closing the Phases window releases the grid's thumbnails | FocusTests.swift, PhasesWindow.swift, WindowLayoutConfigurator.swift |
 | `[D-grid-selection-look]` | spec/image-library.md:211 "Image library" | A selected image sits on a tinted plate, and nothing in the grid moves when the selection changes | ImageGrid.swift |
 | `[D-hands-on-checks]` | TESTING.md:252 "Hands-on checks" | Every check that drives the mouse and keyboard or touches the real wallpaper is a hands-on check, and any one of them can run on its own | main.swift |
+| `[D-hardened-runtime]` | spec/project.md:35 "Project and bundle ID" | Phases is built with the Hardened Runtime |  |
 | `[D-image-header]` | spec/phase-editor.md:238 "Phase editor" | The image header pins to the top of the editor while the grid scrolls | ImageGrid.swift, ImageHeader.swift, PhaseEditor.swift, PhaseEditorTests.swift |
 | `[D-image-sources]` | spec/image-library.md:13 "Image library" | The library is a list of image sources | FolderScan.swift, GridOutline.swift, ImageGrid.swift, ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, ImageSourcesSection.swift, ImageSourcesTests.swift, LibraryListing.swift, ListFooter.swift, TestImages.swift, UITestMode.swift |
 | `[D-in-order-remembers]` | spec/schedule.md:62 "Core model: phases plus rotation" | In order remembers the last image it showed and moves to the next one | AppliedState.swift, FetchAhead.swift, FetchAheadTests.swift, InOrderPicker.swift, InOrderPickerTests.swift, WallpaperCheck.swift, WallpaperScheduler.swift |
@@ -75,7 +76,7 @@ tests"). Line numbers are as of the last run.
 | `[D-location-privacy-note]` | spec/schedule.md:152 "Location" | The Location section always carries a note | SettingsView.swift |
 | `[D-login-consent]` | spec/launch-and-quit.md:12 "Launch at login: explicit consent only" |  | CancelKeysTests.swift, LaunchAtLogin.swift, SettingsView.swift |
 | `[D-low-memory-note]` | spec/transitions.md:46 "Transitions" | On a Mac with less than 16 GB of memory, Settings suggests turning transitions off | LowMemoryNote.swift, LowMemoryNoteTests.swift, MemoryUse.swift, SettingsView.swift, UITestMode.swift |
-| `[D-memory-flat]` | spec/project.md:126 "Memory" | Memory doesn't build up with wallpaper changes |  |
+| `[D-memory-flat]` | spec/project.md:146 "Memory" | Memory doesn't build up with wallpaper changes |  |
 | `[D-memory-in-about]` | spec/window.md:482 "Pause banner and Settings" | Memory | LowMemoryNote.swift, LowMemoryNoteTests.swift, MemoryUse.swift, SettingsView.swift |
 | `[D-memory-protocol]` | testing/memory-checks.md:11 "Memory checks (draft 32; covers, draft 33)" | Memory is checked by hand, ten changes per run, at least two runs before a change and two after |  |
 | `[D-menu-no-shortcuts]` | spec/interface.md:101 "Menu bar menu" | The current image's filename is not shown in the menu | MenuContent.swift |
@@ -141,7 +142,7 @@ tests"). Line numbers are as of the last run.
 | `[D-sidebar-footer-view]` | spec/window.md:232 "Phases window (one window for everything)" | The + / − buttons are their own view, bound to the sidebar selection, not inline in the window's body | PhaseListTests.swift, PhasesWindow.swift |
 | `[D-sidebar-limits-watch]` | spec/window.md:365 "Phases window (one window for everything)" | The limits are watched and put back whenever SwiftUI changes them | PhasesUITests.swift, SidebarTests.swift, WindowLayoutConfigurator.swift |
 | `[D-sidebar-width]` | spec/window.md:248 "Phases window (one window for everything)" | Sidebar width | PhasesApp.swift, PhasesUITests.swift, PhasesWindow.swift, WindowLayoutConfigurator.swift |
-| `[D-single-timer]` | spec/project.md:109 "Platform notes and limitations" | Scheduling uses a single timer aimed at the next event (a change, or from draft 54 a photo fetch ahead of one `[D-photos-fetch-ahead]`), … | WallpaperScheduler.swift |
+| `[D-single-timer]` | spec/project.md:129 "Platform notes and limitations" | Scheduling uses a single timer aimed at the next event (a change, or from draft 54 a photo fetch ahead of one `[D-photos-fetch-ahead]`), … | WallpaperScheduler.swift |
 | `[D-source-location]` | spec/image-library.md:166 "Image library" | Each source remembers where its folder is in two ways | ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, SourceLocation.swift |
 | `[D-source-names]` | spec/image-library.md:144 "Image library" | A saved image is named by its source and its path within that source | FolderScan.swift, ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, ImageSourcesTests.swift, LibraryListing.swift |
 | `[D-start-readout]` | spec/phase-editor.md:141 "Phase editor" | A dawn or dusk phase says when it starts today | PhaseEditor.swift, PhaseEditorRulesTests.swift, StartReadout.swift |
