@@ -34,12 +34,12 @@ struct MenuBarLabel: View {
       }
   }
 
-  private static let size = NSSize(width: 20, height: 20)
+  private static let size = NSSize(width: 24, height: 24)
 
-  /// [D-menubar-icon] Solid shapes, drawn at 20 pt as a template so macOS
+  /// [D-menubar-icon] Shaded by transparency, drawn at 24 pt as a template so macOS
   /// colors it for light and dark menu bars.
   private static let icon: NSImage = {
-    let image = NSImage(named: "MenuBarIcon") ?? NSImage()
+    let image = NSImage(named: "MenuBarIconLuna") ?? NSImage()
     image.size = size
     image.isTemplate = true
     return image
@@ -50,7 +50,7 @@ struct MenuBarLabel: View {
   private static let pausedIcon: NSImage = {
     let image = NSImage(size: size, flipped: false) { rect in
       icon.draw(in: rect)
-      let badge = NSRect(x: 11, y: 0, width: 9, height: 9)
+      let badge = NSRect(x: 15, y: 2, width: 9, height: 9)
       NSGraphicsContext.current?.compositingOperation = .clear
       NSBezierPath(ovalIn: badge.insetBy(dx: -1.5, dy: -1.5)).fill()
       NSGraphicsContext.current?.compositingOperation = .sourceOver

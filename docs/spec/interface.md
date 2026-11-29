@@ -45,22 +45,44 @@ Dock icon and app menu. The window: [window.md](window.md) and
   default, dark, and tinted appearances. It replaces the earlier flat PNG
   (author, 2026-11-14).
   - From draft 69, the author's "Luna" artwork: a full moon between two
-    lunar crescents on a deep navy field (layers `luna`, `crescents`,
-    `bg oval`). It replaces the landscape-in-a-circle artwork on a blue
-    gradient (author, 2026-11-29). The menu bar icon `[D-menubar-icon]`
-    still draws the old landscape for now.
-- `[D-menubar-icon]` **Menu bar icon:** a simplified version of the app icon, drawn for legibility
-  at menu bar size: a bold photo circle (about two-thirds of the width) with a
-  filled sun and filled mountains clipped inside, flanked by two solid
-  crescents set close to the ring. Rendered as a template image so macOS colors
-  it for light and dark menu bars, drawn at 20 pt.
-  - *Why:* the first version (draft 7) used thin outlines throughout; at 20 pt
-    the inner landscape became a squiggle and the outlined crescents blurred.
-    Solid shapes and a larger central circle fixed it, checked by rendering
-    both at actual menu bar pixel sizes.
+    lunar crescents on a deep navy field. It replaces the
+    landscape-in-a-circle artwork on a blue gradient (author, 2026-11-29).
+    The author's second revision (IC2, 2026-11-29) adds higher-contrast
+    moon layers; the layer files are whatever Icon Composer saved, dropped
+    in unchanged.
+- `[D-menubar-icon]` **Menu bar icon:** the Luna artwork drawn by the author
+  for menu bar size (`MenuBarIconLuna`, a 48 × 48 px PNG at 2×): a full moon
+  between two solid crescents. The moon's surface detail is carried in the
+  PNG's partial transparency, not its color. Rendered as a template image,
+  which macOS draws from transparency alone, so the detail survives in light
+  and dark menu bars. Drawn at 24 pt (the PNG's own size at 2×), so the moon
+  is about 15 pt tall.
+  - *Why the transparency:* a template image keeps only the alpha channel;
+    the author's idea (2026-11-29) was to use that to get shading into a
+    one-color icon. *Verified* by Claude, 2026-11-29: in the menu bar on
+    the built-in display, light and dark, the maria show as darker patches.
+    An export whose moon was opaque grey (the detail in color) drew as a
+    plain white disc on the dark bar (*verified*, same day); the PNG's
+    transparency is what matters.
+  - *Why 24 pt, not 20:* the icon is wide (crescents on both sides), so in
+    a square canvas the moon fills only about 60% of the height. Shrunk to
+    20 pt, the first 24 px export came out with a moon about 12 pt tall and
+    soft at 2× (*observed* by the author and Claude, 2026-11-29). Drawn at
+    its own 24 pt from 48 px, it's sharp and about as tall as neighboring
+    menu bar icons (*observed*, screenshots).
+  - *History:* drafts 7 to 68 drew a simplified landscape icon
+    (`MenuBarIcon.svg`, still in the asset catalog, unused): a bold photo
+    circle with a filled sun and mountains, flanked by solid crescents, at
+    20 pt. Its own first version (draft 7) used thin outlines; at 20 pt the
+    landscape became a squiggle and the crescents blurred, so it went solid
+    with a larger circle, checked by rendering at actual menu bar pixel
+    sizes. Claude's SVG redraws of Luna (candidates A–F,
+    `docs/images/mockups/menubar-luna/`) were set aside for the author's
+    transparency-shaded PNG.
   - `[D-menubar-icon-paused]` **While paused, for any reason, the icon
     shows a small pause badge** (two bars) at its lower right, still a
-    template image.
+    template image. Badge checked on the Luna icon by the author,
+    2026-11-29 (*observed*).
     - *Why:* a pause caused by an outside change `[D-outside-change-pauses]`
       happens without the person choosing Pause, so they need a sign that
       lasts without opening anything. Manual pause gets the same badge so

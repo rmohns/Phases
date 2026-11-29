@@ -172,7 +172,7 @@ private struct WelcomeSymbol: View {
 /// lines set close to it, like a slice of the menu bar.
 private struct MenuBarSlice: View {
   private static let icon: NSImage = {
-    let image = NSImage(named: "MenuBarIcon") ?? NSImage()
+    let image = NSImage(named: "MenuBarIconLuna") ?? NSImage()
     image.isTemplate = true
     return image
   }()
@@ -183,7 +183,7 @@ private struct MenuBarSlice: View {
       Image(nsImage: Self.icon)
         .renderingMode(.template)
         .resizable()
-        .frame(width: 20, height: 20)
+        .frame(width: 24, height: 24)
         .foregroundStyle(.tint)
       Rectangle().fill(.tint).frame(height: 1)
     }
