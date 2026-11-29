@@ -20,7 +20,7 @@ public enum SyntheticInput {
     case leftArrow = 123
     // Draft 66: ⌘. cancels a dialog [D-cancel-keys].
     case period = 47
-    // Draft 69: ⌘W closes the window, for the first-close tip [D-first-close-tip].
+    // Draft 70: ⌘W closes the window, for the first-close tip [D-first-close-tip].
     case w = 13
   }
 

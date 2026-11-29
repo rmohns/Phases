@@ -260,7 +260,7 @@ branch) supplied the display tabs and pinned header.
     `[D-grid-collapse]` (draft 64, GitHub issue #37). Select All, Select
     None, and the count include collapsed images.
 - `[D-empty-grid-add]` **With no image sources, the grid offers to add
-  one** (draft 69, `[D-onboarding-light]`). In place of the grid, centered
+  one** (draft 70, `[D-onboarding-light]`). In place of the grid, centered
   in the space below the header:
   - A `photo.on.rectangle.angled` symbol, **No Images Yet**, and "Add a
     Photos album or a folder of images to choose from."

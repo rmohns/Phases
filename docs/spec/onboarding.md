@@ -11,7 +11,7 @@ are in [phase-editor.md](phase-editor.md) `[D-empty-grid-add]`.
 
 ## Onboarding
 
-Draft 69 (author, 2026-11-29, branch `feature/first-run-onboarding`).
+Draft 70 (author, 2026-11-29, branch `feature/first-run-onboarding`).
 
 - `[D-onboarding-light]` **Onboarding is light: one sheet, one tip,
   and empty states that do the work.** No multi-page tours, no coach
@@ -133,7 +133,7 @@ Draft 69 (author, 2026-11-29, branch `feature/first-run-onboarding`).
     seconds).
   - VoiceOver announces it when it appears.
   - **Once per user, ever.** Phases records that it was shown. Only a
-    user whose first launch was on draft 69 or later sees it: someone
+    user whose first launch was on draft 70 or later sees it: someone
     updating Phases already knows where it lives.
   - "Closes" means the window closing by any route: the close button,
     ⌘W, or **Keep in Menu Bar** in the quit alert `[D-quit-confirm]`.

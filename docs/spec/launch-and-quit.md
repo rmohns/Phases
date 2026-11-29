@@ -15,7 +15,7 @@ on quit.
 - The app never turns it on by itself. Turning it on shows a confirmation that
   explains what it does ("Adds Phases to System Settings › General ›
   Login Items") before anything is registered.
-  - **Except in the welcome sheet** (draft 69): ticking its Launch at
+  - **Except in the welcome sheet** (draft 70): ticking its Launch at
     Login checkbox is the user's consent, and registers Phases when the
     sheet closes, with no second confirmation `[D-welcome-login]`. The
     rule protects the user's choice; a checkbox that starts unticked,

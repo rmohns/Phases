@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-// Mock-up renderer for the Phases welcome sheet, v2 (spec draft 69,
+// Mock-up renderer for the Phases welcome sheet, v2 (spec draft 70,
 // [D-welcome-sheet]). Not app code.
 // Usage: swift welcome-sheet-mockup-v2.swift <AppIcon.icns> <MenuBarIcon.svg> <output.png>
 
