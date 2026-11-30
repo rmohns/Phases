@@ -13,6 +13,13 @@ import PhasesUIDriver
 //   swift run phases-drive key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl]
 //   swift run phases-drive flags            modifiers the system reads as held
 //                                           (sends no input)
+//
+// [D-review-launch] Not input: a test-mode copy of Phases to look at.
+//   swift run phases-drive photos-library   make the fake Photos library
+//                                           afresh, print its path
+//   swift run phases-drive launch [--new-user] [--first-launch] [--no-images]
+//                                 [--photos] [--app <path>]
+//                                           waits until the copy quits
 
 func pointer() -> CGPoint { CGEvent(source: nil)?.location ?? .zero }
 
@@ -30,7 +37,7 @@ func describe(_ modifiers: [SyntheticInput.Modifier]) -> String {
   modifiers.isEmpty ? "none" : modifiers.map(\.description).joined(separator: ", ")
 }
 
-let usage = "usage: phases-drive where | move <x> <y> | click <x> <y> | wheel <x> <y> <lines> | swipe <x> <y> <pixels> | key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl] | flags"
+let usage = "usage: phases-drive where | move <x> <y> | click <x> <y> | wheel <x> <y> <lines> | swipe <x> <y> <pixels> | key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl] | flags | photos-library | launch [--new-user] [--first-launch] [--no-images] [--photos] [--app <path>]"
 let modifierNames: [String: SyntheticInput.Modifier] = ["shift": .shift, "cmd": .command, "opt": .option, "ctrl": .control]
 
 let args = CommandLine.arguments.dropFirst()
@@ -76,6 +83,32 @@ case "swipe":
   print("swipe at \(Int(target.x)),\(Int(target.y)), \(pixels) px sideways")
 case "flags":
   print("held: \(describe(SyntheticInput.heldModifiers()))")
+case "photos-library":
+  // Touching it makes it afresh [D-fake-photos].
+  print(TestImages.Photos.library.path(percentEncoded: false))
+case "launch":
+  var options = ReviewLaunch.Options()
+  var app: URL?
+  var rest = Array(args.dropFirst())[...]
+  while let word = rest.popFirst() {
+    switch word {
+    case "--new-user": options = .newUser
+    case "--first-launch": options.firstLaunch = true
+    case "--no-images": options.imageFolders = []
+    case "--photos": options.photosLibrary = TestImages.Photos.library
+    case "--app":
+      guard let path = rest.popFirst() else { fail("usage: launch … --app <path>") }
+      app = URL(filePath: path, directoryHint: .isDirectory)
+    default: fail("unknown option \(word); \(usage)")
+    }
+  }
+  let url: URL
+  do { url = try app ?? PhasesApp.appURL() } catch { fail("\(error)") }
+  try await ReviewLaunch.launchAndWait(url, options: options) { running in
+    print("launched pid \(running.processIdentifier) with \(ReviewLaunch.arguments(options).joined(separator: " "))")
+    print("waiting for it to quit, then restoring the saved window layout keys, as the UI tests do")
+  }
+  print("quit; layout keys restored")
 default:
   fail(usage)
 }
