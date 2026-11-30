@@ -35,12 +35,14 @@ struct PhasesCommands: Commands {
     CommandGroup(replacing: .sidebar) {}
     CommandGroup(replacing: .toolbar) {}
     // No help book, so no "Phases Help". [D-welcome-help-item] The welcome
-    // sheet instead.
+    // sheet instead, then the GitHub page.
     CommandGroup(replacing: .help) {
       Button("Welcome to Phases") {
         openWindow.showPhasesWindow()
         scheduler.showsWelcome = true
       }
+      // [D-github-help-item]
+      Link("Phases on GitHub", destination: URL(string: "https://github.com/rmohns/Phases")!)
     }
   }
 }

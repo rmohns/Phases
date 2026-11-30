@@ -263,17 +263,17 @@ extras don't show them. No global hotkey.
   - **Window:** kept as macOS provides it (Minimize, Zoom, the window list,
     and so on). The app must behave like a well-mannered Mac app (author,
     2026-10-29).
-  - **Help:** no "Phases Help" item; there's no help book. The menu stays
-    for its search field. From draft 70 it holds **Welcome to Phases**
-    `[D-welcome-help-item]`. From draft 73, **Phases on GitHub** below
-    it `[D-github-help-item]`.
-- `[D-github-help-item]` **Help › Phases on GitHub opens
-  https://github.com/rmohns/Phases** in the default browser. It sits
-  below Welcome to Phases, with no separator and no keyboard shortcut,
-  and leaves the Phases window as it is.
-  - *Why:* the project's home page (README, issues) is one click from
-    the app, in the menu where people look for help (author,
-    2026-11-30).
+  - **Help:** kept, but there is no "Phases Help" item; there's no help book.
+    The menu stays for its search field, and holds **Welcome to Phases**
+    `[D-welcome-help-item]` (since draft 70), and **Phases on GitHub**
+    below it `[D-github-help-item]` (draft 73).
+    - `[D-github-help-item]` **Help › Phases on GitHub opens
+      https://github.com/rmohns/Phases** in the default browser. It sits
+      below Welcome to Phases, with no separator and no keyboard shortcut,
+      and leaves the Phases window as it is.
+      - *Why:* the project's home page (README, issues) is one click from
+        the app, in the menu where people look for help (author,
+        2026-11-30).
 - `[D-quit-confirm]` **Quit Phases (⌘Q) asks first,** because with a Dock
   icon, ⌘Q looks like "close this app", and it's easy to forget that
   Phases keeps working from the menu bar. An alert:
