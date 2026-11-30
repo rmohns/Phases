@@ -272,11 +272,20 @@ branch) supplied the display tabs and pinned header.
   show `[D-image-header]`, from draft 72):
   - A `photo.on.rectangle.angled` symbol, **No Images Yet**, and "Add a
     Photos album or a folder of images to choose from."
+    - The symbol sits 2 pt left of center (draft 72): its weight is
+      right of its frame's center, where the angled photo behind sticks
+      out, so centered on its frame it looked too far right. It's
+      centered by eye, on its mass, not its outline (author,
+      2026-11-30).
   - Two buttons side by side, the same size: **Add Photos Album…** and
     **Add Folder…**. They do exactly what the same items in Settings'
     Image Sources + menu do `[D-photos-sources]` (the album sheet, the
     folder picker), and the user stays in the phase editor. The new
     source's images then fill the grid, none selected yet.
+    Both take the wider one's width, whatever their titles' lengths.
+    Through draft 71 each was as wide as its own title, despite this
+    rule, which left the pair off center (*observed* by the author,
+    2026-11-30).
   - Neither is the default button; there's no reason to prefer one.
   - With no Photos library to offer (UI test mode without the fake one
     `[D-fake-photos]`), only Add Folder… shows, as the + in Settings

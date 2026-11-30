@@ -22,13 +22,18 @@ struct EmptyLibraryPrompt: View {
         .font(.system(size: 32))
         .foregroundStyle(.secondary)
         .accessibilityHidden(true)
+        // The symbol's weight sits right of its frame's center (the angled
+        // photo behind sticks out to the right); centered on its frame it
+        // looks too far right (author, 2026-11-30).
+        .offset(x: -2)
         .padding(.bottom, 4)
       Text("No Images Yet")
         .font(.headline)
       Text("Add a Photos album or a folder of images to choose from.")
         .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
-      HStack(spacing: 12) {
+      // The same size, whatever their titles' lengths.
+      EqualWidthHStack(spacing: 12) {
         // With no Photos library to offer (test mode without the fake one
         // [D-fake-photos]), only folders, as in Settings.
         if library.photos != nil {

@@ -51,7 +51,7 @@ tests"). Line numbers are as of the last run.
 | `[D-editor-labels]` | spec/phase-editor.md:43 "Phase editor" | Row labels are plain words with no trailing "…" | EditorRow.swift |
 | `[D-editor-layout]` | spec/phase-editor.md:17 "Phase editor" | The phase editor is a name row, one block of settings, then the images | EditorBox.swift, EditorRow.swift, PhaseEditor.swift |
 | `[D-editor-popups]` | spec/phase-editor.md:176 "Phase editor" | The settings block's pop-up menus look like System Settings' own | PhaseEditor.swift, SettingsPopUp.swift, StartsRow.swift |
-| `[D-empty-grid-add]` | spec/phase-editor.md:269 "Phase editor" | With no image sources, the grid offers to add one | EmptyGridTests.swift, EmptyLibraryPrompt.swift, ImageGrid.swift, PhaseEditor.swift |
+| `[D-empty-grid-add]` | spec/phase-editor.md:269 "Phase editor" | With no image sources, the grid offers to add one | EmptyGridTests.swift, EmptyLibraryPrompt.swift, EqualWidthHStack.swift, ImageGrid.swift, PhaseEditor.swift |
 | `[D-empty-sources-add]` | spec/image-library.md:50 "Image library" | With no sources, the Image Sources box offers to add one | EmptyGridTests.swift, EmptyLibraryPrompt.swift, ImageSourcesSection.swift |
 | `[D-fade-in]` | spec/transitions.md:77 "Transitions" | fading the new image in over the old one | CrossfadeController.swift |
 | `[D-fake-photos]` | TEST-TOOLS.md:241 "Launch arguments" | never touch the Photos library (draft 54) | EmptyGridTests.swift, EmptyLibraryPrompt.swift, FakePhotosProvider.swift, ImageLibrary.swift, ImageSourcesSection.swift, PhasesApp.swift, PhasesUITests.swift, PhotosProvider.swift, PhotosSourcesTests.swift, TestImages.swift, UITestMode.swift |
