@@ -54,10 +54,14 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
          dark or tinted variants; both places draw it at a fixed look
          anyway.
      - `[D-brand-spacing]` **Spacing is measured from the icon's visible
-       tile, not its 68 pt frame**, and the icon and tagline plate are
-       spaced as one group: 7 pt between the tile's bottom and the
-       plate's top, and the group centered, which leaves about 12 pt
-       above the tile and below the plate.
+       tile, not its 68 pt frame**, and the icon and tagline are spaced
+       as one group: 7 pt between the tile's bottom and the tagline's
+       top, and the group centered, which leaves about 17 pt above the
+       tile and below the tagline.
+       - While the tagline sat on a plate (see `[D-brand-layout]`'s
+         design history), the same rule gave about 12 pt, measured to
+         the plate's edges; the plate's padding made the group 10 pt
+         taller.
        - The icon image has a transparent margin from the macOS icon
          grid, about 6.6 pt above the tile and 5.6 pt below it at 68 pt
          (*verified* by Claude, measuring the built `AppIcon.icns`,
@@ -71,11 +75,9 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
          author picked the grouping.
      - below it, the tagline in two balanced lines, 12 pt Regular
        with 0.3 pt tracking, white, with a deliberate break: "Wallpaper
-       for every / phase of your day". It sits on a **Liquid Glass plate**
-       (`.glassEffect(.regular)`), a rounded rectangle with 7 pt corners
-       and 12 pt padding at the sides, 5 pt above and below. The plate is
-       drawn in its dark appearance in Light Mode too, so the white text
-       always reads.
+       for every / phase of your day", with a soft dark shadow. It sits
+       straight on the wallpaper, with no plate behind it
+       `[D-brand-legibility]`.
      - No app name: the window's title bar already says "Phases"
        (draft 71).
      - `[D-brand-layout]` *Why:* the first tagline ("Wallpaper sets for every phase of your
@@ -92,25 +94,22 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
          icon. Picked by the author from mockups at the panel's real
          size: Medium looked like a headline, and tracking alone didn't
          add enough weight.
-       - *Why a plate, behind the tagline only:* a frosted backing
-         behind icon and tagline together covered nearly the whole
-         panel, since they take about 106 of its 126 pt, so it hid the
-         wallpaper (mockups, 2026-11-29). The plate behind the tagline
-         alone keeps the wallpaper sharp everywhere else.
-       - *Why Liquid Glass:* compared in the real panel with
-         `.ultraThinMaterial`, `.thinMaterial`, and Liquid Glass clear
-         `[X-brand-plate-material]`. The classic materials came out as
-         near-opaque dark plates that hid the wallpaper; Liquid Glass
-         showed its color through (*observed* by the author,
-         2026-11-29, who chose regular).
-       - **Supporting macOS 15 would need a fallback.** Liquid Glass
-         (`.glassEffect`) is macOS 26 and later; the classic materials
-         go back to macOS 12 (both *recalled*, not checked here).
-         Phases requires macOS 26 today, so it needs no availability
-         check. If Phases ever supports macOS 15, the plate must check
-         availability and use a classic material there, probably
-         `.ultraThinMaterial` (author, 2026-11-29: supporting macOS 15
-         is under consideration, not critical).
+       - *Why no plate:* draft 71 was first written and built with the
+         tagline on a Liquid Glass plate (`.glassEffect(.regular)`, 7 pt
+         corners, 12 pt by 5 pt padding, forced dark), chosen over the
+         classic materials in `[X-brand-plate-material]`. A frosted
+         backing behind icon and tagline together had covered nearly
+         the whole panel, so the plate sat behind the tagline only.
+         After seeing it in the real app, the author was "still mulling
+         that brand pane" and asked for a mockup with the old bottom
+         gradient and no plate; compared at the panel's real size, the
+         author chose no plate (2026-11-29). That version never reached `main`; the plate
+         build is commit `7689f81` on `brand-panel-update`.
+         - If a plate comes back and Phases supports macOS 15 by then:
+           Liquid Glass is macOS 26 and later, the classic materials
+           macOS 12 and later (both *recalled*), so the plate would need
+           an availability check falling back to `.ultraThinMaterial`
+           (author, 2026-11-29).
      - `[D-brand-fixed-text]` **Fixed text sizes:** the tagline (12 pt
        Regular, 0.3 pt tracking) uses a fixed point size, not a system text
        style, so the panel
@@ -129,18 +128,20 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
          Composer's automatic gradient draws it), opaque. Through draft
          68 it was a blue-to-indigo gradient from the old icon, at 85%
          opacity (author, 2026-11-29).
-     - `[D-brand-legibility]` **Legibility:** the wallpaper is not dimmed
-       at all. The tagline's Liquid Glass plate `[D-brand-layout]` is all
-       the help the text gets; the rest of the image keeps its full
-       brightness. The icon needs no help (it has its own solid tile).
+     - `[D-brand-legibility]` **Legibility:** the wallpaper is not dimmed overall. A soft black
+       gradient rises from the bottom edge (55% black at the edge, clear
+       by 55% of the way up), behind the tagline only; the top of the
+       image keeps its full brightness. The tagline also carries a soft
+       dark shadow. The icon needs no help (it has its own solid tile).
        - *Why:* draft 8 dimmed the whole image by 35%, which turned light
          wallpapers grey and lifeless. A brightness-adaptive gradient was
          considered and deferred; add it only if light images prove hard to
          read.
-       - Through draft 70 a soft black gradient rose from the bottom
-         edge, behind the name and tagline. Draft 71's plate replaced
-         it: the plate keeps the tagline readable by itself, and the
-         gradient dimmed the bottom half of every wallpaper.
+       - Draft 71 briefly replaced the gradient with a Liquid Glass plate
+         behind the tagline, then brought it back when the plate was
+         dropped `[D-brand-layout]`. In mockups (2026-11-29) the gradient
+         was weakest on a bright yellow wallpaper, where it muddies the
+         bottom toward brown; still readable.
      - `[D-brand-scrolls]` It's the first item in the sidebar list, so it
        **scrolls away** when
        there are enough phases to scroll; it's never pinned.
@@ -148,8 +149,8 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
        meme.** Clicking anywhere on the panel replaces it with the "Get in
        loser, we're going vibe coding" meme (Mean Girls convertible still,
        632 × 396 px, bundled with the app). The meme fills the panel alone:
-       no icon, tagline, or plate `[D-brand-layout]` (through draft 70:
-       no icon, name, tagline, or bottom gradient).
+       no icon, tagline, or bottom gradient `[D-brand-legibility]`
+       (through draft 70 there was a name too).
        It crossfades in with the panel's existing smooth animation.
        - **It goes back to the normal panel on its own** (draft 57,
          issue #23), whichever of these comes first:

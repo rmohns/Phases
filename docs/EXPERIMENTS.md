@@ -118,7 +118,7 @@ scheduler made read-only so it could run beside a real Phases.
 
 | Record | When | Question | Outcome |
 |---|---|---|---|
-| [`[X-brand-plate-material]` Which Apple material for the brand panel's tagline plate?](experiments/X-brand-plate-material.md) | 2026-11-29, macOS 27.2. | how do the classic SwiftUI materials and Liquid Glass look as the frosted plate behind the brand panel's tagline, side by side? | Liquid Glass (regular) chosen by the author (2026-11-29); goes into draft 71's `[D-brand-layout]`. |
+| [`[X-brand-plate-material]` Which Apple material for the brand panel's tagline plate?](experiments/X-brand-plate-material.md) | 2026-11-29, macOS 27.2. | how do the classic SwiftUI materials and Liquid Glass look as the frosted plate behind the brand panel's tagline, side by side? | Liquid Glass (regular) chosen by the author (2026-11-29); later the plate was dropped for no plate and the bottom gradient, before merging (`[D-brand-layout]`). |
 
 ## Other investigations
 

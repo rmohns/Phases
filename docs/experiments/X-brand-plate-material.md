@@ -28,6 +28,11 @@ the index of experiments.
   (2026-11-29: "I think Liquid Glass regular is a fine choice"); it goes
   into the spec change on `brand-panel-update` as draft 71's
   `[D-brand-layout]`.
+  - *Later (2026-11-29):* the plate was built (commit `7689f81` on
+    `brand-panel-update`), then dropped before merging: after a mockup
+    with no plate and draft 70's bottom gradient, the author chose that
+    instead. Draft 71 as merged has no plate; `[D-brand-layout]` keeps
+    the history.
 - **Findings:** `[L-brand-plate-material]`.
 
 ## Runs

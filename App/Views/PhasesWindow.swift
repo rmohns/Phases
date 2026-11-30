@@ -271,12 +271,18 @@ private struct SidebarBranding: View {
             .resizable()
             .scaledToFill()
         } else if let wallpaper {
-          // [D-brand-legibility] No dimming at all; the tagline's plate
-          // [D-brand-layout] keeps it readable. Through draft 70, a bottom
-          // gradient.
+          // [D-brand-legibility] No overall dimming; a gradient behind the
+          // tagline only.
           Image(nsImage: wallpaper)
             .resizable()
             .scaledToFill()
+            .overlay {
+              LinearGradient(
+                stops: [.init(color: .black.opacity(0.55), location: 0), .init(color: .clear, location: 0.55)],
+                startPoint: .bottom,
+                endPoint: .top
+              )
+            }
         } else {
           // [D-brand-layout] The Luna app icon's navy field (its Icon
           // Composer fill, sRGB 0.020, 0.118, 0.243), lighter at the top as
@@ -322,8 +328,8 @@ private struct SidebarBranding: View {
 
   private var brandText: some View {
     // [D-brand-layout] No name (the title bar has it), a 68 pt icon, and the
-    // two-line tagline with a chosen break on a Liquid Glass plate.
-    // [D-brand-spacing] Icon and plate spaced as one centered group, 7 pt
+    // two-line tagline with a chosen break, straight on the wallpaper.
+    // [D-brand-spacing] Icon and tagline spaced as one centered group, 7 pt
     // apart, measured from the icon's visible tile: the icon's layout box
     // is trimmed by its transparent margin.
     let iconSize: CGFloat = 68
@@ -345,13 +351,8 @@ private struct SidebarBranding: View {
         .multilineTextAlignment(.center)
         .fixedSize()
         .foregroundStyle(.white)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 5)
-        // Liquid Glass is macOS 26+; supporting macOS 15 would need an
-        // availability check falling back to .ultraThinMaterial.
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 7))
-        // Dark in Light Mode too, so the white tagline always reads.
-        .environment(\.colorScheme, .dark)
+        // [D-brand-legibility] With the bottom gradient, keeps it readable.
+        .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
     }
     .padding(.horizontal, 10)
   }
