@@ -488,7 +488,8 @@ neither can leak into normal use.
     not tested). If so, a test-mode copy's window frame can land in the
     author's real settings. Not checked; the 2026-10-29 sidebar incident
     the keys guard against was before the sandbox. `[D-review-launch]`
-    uses the same `SavedLayout`, so it's no better or worse.
+    uses the same `SavedLayout`, so it's no better or worse. GitHub
+    issue #54.
 
 - `[Q-launch-activate-refused]` **A menu bar app launched in the
   background can't bring itself to the front with `NSApp.activate()`
