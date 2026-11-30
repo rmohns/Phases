@@ -251,8 +251,8 @@ private struct SidebarFooter: View {
   }
 }
 
-/// Decorative "mini screen" at the top of the sidebar: the app icon and name
-/// over the current wallpaper, or the icon's gradient before any is applied.
+/// Decorative "mini screen" at the top of the sidebar: the app icon and
+/// tagline over the current wallpaper, or the icon's gradient before any is applied.
 private struct SidebarBranding: View {
   var scheduler: WallpaperScheduler
   @Binding var showsMeme: Bool
@@ -271,18 +271,12 @@ private struct SidebarBranding: View {
             .resizable()
             .scaledToFill()
         } else if let wallpaper {
-          // [D-brand-legibility] No overall dimming; a gradient behind the
-          // text only.
+          // [D-brand-legibility] No dimming at all; the tagline's plate
+          // [D-brand-layout] keeps it readable. Through draft 70, a bottom
+          // gradient.
           Image(nsImage: wallpaper)
             .resizable()
             .scaledToFill()
-            .overlay {
-              LinearGradient(
-                stops: [.init(color: .black.opacity(0.55), location: 0), .init(color: .clear, location: 0.55)],
-                startPoint: .bottom,
-                endPoint: .top
-              )
-            }
         } else {
           // [D-brand-layout] The Luna app icon's navy field (its Icon
           // Composer fill, sRGB 0.020, 0.118, 0.243), lighter at the top as
@@ -327,25 +321,31 @@ private struct SidebarBranding: View {
   }
 
   private var brandText: some View {
-    // [D-brand-layout] 52 pt icon, two-line tagline with a chosen break.
-    VStack(spacing: 4) {
+    // [D-brand-layout] No name (the title bar has it), a 68 pt icon, and the
+    // two-line tagline with a chosen break on a Liquid Glass plate.
+    VStack(spacing: 6) {
       Image(nsImage: NSApp.applicationIconImage)
         .resizable()
-        .frame(width: 52, height: 52)
+        .frame(width: 68, height: 68)
         .shadow(color: .black.opacity(0.3), radius: 4, y: 2)
       // [D-brand-fixed-text] Fixed sizes: a decorative, fixed-shape panel.
-      Text("Phases")
-        .font(.system(size: 15, weight: .semibold))
       // Sidebar list rows default to one line, which would cut this off
       // at the line break; allow both lines explicitly.
       Text("Wallpaper for every\nphase of your day")
-        .font(.system(size: 12, weight: .light))
+        .font(.system(size: 12, weight: .regular))
+        .tracking(0.3)
         .lineLimit(2)
         .multilineTextAlignment(.center)
         .fixedSize()
+        .foregroundStyle(.white)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 5)
+        // Liquid Glass is macOS 26+; supporting macOS 15 would need an
+        // availability check falling back to .ultraThinMaterial.
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 7))
+        // Dark in Light Mode too, so the white tagline always reads.
+        .environment(\.colorScheme, .dark)
     }
-    .foregroundStyle(.white)
-    .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
     .padding(.horizontal, 10)
   }
 }

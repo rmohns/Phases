@@ -78,6 +78,14 @@ here so the record reads on its own:
 - Claude then touched the real bundle,
   `Apps/Debug/Phases.app/<newest build>/Phases.app`. Whether that fixed
   the icon after a relaunch: *pending* (author to report).
+  - *Result:* it didn't. The relaunched build still showed the old icon
+    (*observed* by the author, 2026-11-29): "touch alone isn't enough
+    for the one launched from Bitrig."
+- For the next build (draft 71's brand panel, build folder
+  `1796010319743-230CCC5A`), Claude touched the bundle inside it and ran
+  `lsregister -f` on it, both after the build and before the author's
+  launch (exit 0, *verified* by Claude, 2026-11-29). Result: *pending*
+  (author to report).
 - **Next time:** touch the bundle inside the newest build subfolder
   (`ls -t Apps/Debug/Phases.app | head -1`), after the build that will
   be launched, not before it.

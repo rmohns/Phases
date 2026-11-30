@@ -258,6 +258,9 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
     `Phases.app` inside each; touching the outer folder does nothing
     (*verified* by Claude with `ls`). Touch the newest build's bundle,
     after the build. Whether that alone fixed it: pending.
+    *Result:* it didn't, for the build launched from Bitrig (*observed*
+    by the author, 2026-11-29). Next try: `touch` plus `lsregister -f`
+    on that bundle; result pending.
 - `[L-first-launch-activation]` Promoted to `[Q-launch-activate-refused]`
   (2026-11-06). Record: `[X-first-launch-activation]`.
 - `[L-convert-xcode-project]` **`bitrig convert-to-xcode-project` carried
