@@ -55,10 +55,11 @@ tests"). Line numbers are as of the last run.
 | `[D-empty-sources-add]` | spec/image-library.md:50 "Image library" | With no sources, the Image Sources box offers to add one | EmptyGridTests.swift, EmptyLibraryPrompt.swift, ImageSourcesSection.swift |
 | `[D-fade-in]` | spec/transitions.md:77 "Transitions" | fading the new image in over the old one | CrossfadeController.swift |
 | `[D-fake-photos]` | TEST-TOOLS.md:243 "Launch arguments" | never touch the Photos library (draft 54) | EmptyGridTests.swift, EmptyLibraryPrompt.swift, FakePhotosProvider.swift, ImageLibrary.swift, ImageSourcesSection.swift, PhasesApp.swift, PhasesUITests.swift, PhotosProvider.swift, PhotosSourcesTests.swift, ReviewLaunch.swift, TestImages.swift, UITestMode.swift, main.swift |
-| `[D-first-close-tip]` | spec/onboarding.md:122 "First close: the menu bar tip" | The first time the Phases window closes after a first launch, a popover points at Phases' menu bar icon | FirstCloseTip.swift, Onboarding.swift, OnboardingTests.swift, PhasesWindow.swift, SyntheticInput.swift, WallpaperScheduler.swift |
+| `[D-first-close-tip]` | spec/onboarding.md:124 "First close: the menu bar tip" | The first time the Phases window closes after a first launch, a popover points at Phases' menu bar icon | FirstCloseTip.swift, Onboarding.swift, OnboardingTests.swift, PhasesWindow.swift, SyntheticInput.swift, WallpaperScheduler.swift |
 | `[D-first-launch-shows-window]` | spec/interface.md:217 "Dock icon and app menu" | The first launch opens the window | FirstLaunch.swift, FirstLaunchTests.swift, FirstLaunchWindow.swift, MenuBarLabel.swift, PhasesApp.swift, ReopenHandler.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-follow-links]` | spec/image-library.md:123 "Image library" | Symlinks and Finder aliases count as what they point to | FolderScan.swift, FolderScanTests.swift, ImageLibrary.swift, LibraryListing.swift |
 | `[D-footer-ax-labels]` | spec/window.md:269 "Phases window (one window for everything)" | + and − carry explicit accessibility labels | ImageSourcesSection.swift, PhasesWindow.swift |
+| `[D-github-help-item]` | spec/interface.md:270 "Dock icon and app menu" | Help › Phases on GitHub opens https://github.com/rmohns/Phases | PhasesCommands.swift |
 | `[D-grid-collapse-saved]` | spec/image-library.md:347 "Image library" | The collapsed headings are saved | GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageLibrary.swift |
 | `[D-grid-collapse]` | spec/image-library.md:273 "Image library" | Every heading in the grid can collapse | GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageLibrary.swift, ImageSourcesTests.swift, PhasesApp.swift, SyntheticInput.swift |
 | `[D-grid-one-tab-stop]` | spec/image-library.md:354 "Image library" | Keyboard: the thumbnail grid is one Tab stop | FocusTests.swift, GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageSourcesTests.swift, PhotosProvider.swift, PhotosSourcesTests.swift |
@@ -123,7 +124,7 @@ tests"). Line numbers are as of the last run.
 | `[D-photos-permission]` | spec/photos.md:274 "33)", unless noted." | Phases asks for Photos access the first time it's needed | ImageLibrary.swift, PhotoKitProvider.swift, PhotosAlbumSheet.swift, PhotosProvider.swift, PhotosSourcesTests.swift |
 | `[D-photos-sources]` | spec/photos.md:16 "33)", unless noted." | A Photos album, or a folder of albums, can be an image source | CancelKeysTests.swift, EmptyLibraryPrompt.swift, ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, ImageSourcesSection.swift, PhotoKitProvider.swift, PhotosAlbumSheet.swift, PhotosProvider.swift, PhotosSourcesTests.swift |
 | `[D-photos-version]` | spec/photos.md:73 "33)", unless noted." | The wallpaper is the photo as it looks in Photos | ImageLibrary.swift, PhotoCache.swift, PhotoCacheRules.swift, PhotoCacheRulesTests.swift, PhotoKitProvider.swift, PhotosProvider.swift |
-| `[D-quit-confirm]` | spec/interface.md:269 "Dock icon and app menu" | Quit Phases (⌘Q) asks first | CancelKeysTests.swift, PhasesCommands.swift, QuitConfirmation.swift, SettingsView.swift, WallpaperScheduler.swift |
+| `[D-quit-confirm]` | spec/interface.md:277 "Dock icon and app menu" | Quit Phases (⌘Q) asks first | CancelKeysTests.swift, PhasesCommands.swift, QuitConfirmation.swift, SettingsView.swift, WallpaperScheduler.swift |
 | `[D-record-after-wait]` | spec/photos.md:121 "33)", unless noted." | A change is saved only once it shows | ChangeRecord.swift, ChangeRecordTests.swift, WallpaperScheduler.swift |
 | `[D-reduce-motion-note]` | spec/transitions.md:15 "Transitions" | Settings says when Reduce Motion turns transitions off | CrossfadeController.swift, ReduceMotionNote.swift, ReduceMotionNoteTests.swift, SettingsView.swift, WallpaperScheduler.swift |
 | `[D-refs-by-id]` | SPEC.md:32 "Design decisions" | Cross-references use a `[D-…]` or `[Q-…]` tag or a section title, never a section number | DocIndex.swift |
@@ -389,7 +390,7 @@ No longer defined; mentioned as replaced or retired. The mention says what repla
 | Tag | Mentioned in |
 |---|---|
 | `[D-cover-settle]` | experiments/X-cover-settle.md:17, spec/transitions.md:323, spec/transitions.md:99 |
-| `[D-quit-in-window]` | spec/interface.md:264 |
+| `[D-quit-in-window]` | spec/interface.md:244 |
 | `[D-relative-paths]` | spec/image-library.md:177 |
 | `[D-settings-schedule-switch]` | spec/window.md:521 |
 | `[D-sharing-no-interface]` | spec/displays.md:154, spec/window.md:546 |
