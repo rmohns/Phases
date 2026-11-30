@@ -251,8 +251,8 @@ private struct SidebarFooter: View {
   }
 }
 
-/// Decorative "mini screen" at the top of the sidebar: the app icon and name
-/// over the current wallpaper, or the icon's gradient before any is applied.
+/// Decorative "mini screen" at the top of the sidebar: the app icon and
+/// tagline over the current wallpaper, or the icon's gradient before any is applied.
 private struct SidebarBranding: View {
   var scheduler: WallpaperScheduler
   @Binding var showsMeme: Bool
@@ -272,7 +272,7 @@ private struct SidebarBranding: View {
             .scaledToFill()
         } else if let wallpaper {
           // [D-brand-legibility] No overall dimming; a gradient behind the
-          // text only.
+          // tagline only.
           Image(nsImage: wallpaper)
             .resizable()
             .scaledToFill()
@@ -327,25 +327,33 @@ private struct SidebarBranding: View {
   }
 
   private var brandText: some View {
-    // [D-brand-layout] 52 pt icon, two-line tagline with a chosen break.
-    VStack(spacing: 4) {
-      Image(nsImage: NSApp.applicationIconImage)
+    // [D-brand-layout] No name (the title bar has it), a 68 pt icon, and the
+    // two-line tagline with a chosen break, straight on the wallpaper.
+    // [D-brand-spacing] Icon and tagline spaced as one centered group, 7 pt
+    // apart, measured from the icon's visible tile: the icon's layout box
+    // is trimmed by its transparent margin.
+    let iconSize: CGFloat = 68
+    return VStack(spacing: 7) {
+      // [D-icon-from-bundle]
+      Image(nsImage: BundleAppIcon.image)
         .resizable()
-        .frame(width: 52, height: 52)
+        .frame(width: iconSize, height: iconSize)
         .shadow(color: .black.opacity(0.3), radius: 4, y: 2)
+        .padding(.top, -iconSize * BundleAppIcon.marginTopFraction)
+        .padding(.bottom, -iconSize * BundleAppIcon.marginBottomFraction)
       // [D-brand-fixed-text] Fixed sizes: a decorative, fixed-shape panel.
-      Text("Phases")
-        .font(.system(size: 15, weight: .semibold))
       // Sidebar list rows default to one line, which would cut this off
       // at the line break; allow both lines explicitly.
       Text("Wallpaper for every\nphase of your day")
-        .font(.system(size: 12, weight: .light))
+        .font(.system(size: 12, weight: .regular))
+        .tracking(0.3)
         .lineLimit(2)
         .multilineTextAlignment(.center)
         .fixedSize()
+        .foregroundStyle(.white)
+        // [D-brand-legibility] With the bottom gradient, keeps it readable.
+        .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
     }
-    .foregroundStyle(.white)
-    .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
     .padding(.horizontal, 10)
   }
 }

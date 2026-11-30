@@ -45,7 +45,8 @@ struct WelcomeSheet: View {
 
   private var header: some View {
     VStack(spacing: 0) {
-      Image(nsImage: NSApp.applicationIconImage)
+      // [D-icon-from-bundle]
+      Image(nsImage: BundleAppIcon.image)
         .resizable()
         .frame(width: 80, height: 80)
         .accessibilityHidden(true)

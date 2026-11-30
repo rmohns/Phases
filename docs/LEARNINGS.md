@@ -198,6 +198,15 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
   hypothesis. A real `NSPopUpButton` has neither problem. Record:
   `[X-settings-popup-look]`.
 
+## Brand panel plate material
+
+- `[L-brand-plate-material]` **As the small plate behind the brand
+  panel's tagline, the classic SwiftUI materials (forced dark) came out
+  as near-opaque dark plates that hid the wallpaper, while Liquid Glass
+  showed its color through.** *Observed* by the author in one build,
+  over one dark red wallpaper (2026-11-29); the author chose Liquid
+  Glass (regular). Record: `[X-brand-plate-material]`.
+
 ## Other investigations
 
 - `[L-one-key-per-button]` **An alert button holds one key, so a default
@@ -244,6 +253,14 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
     relaunch, fixed it (*observed* by the author). **Next time, try
     `touch` alone first**; re-register with `lsregister -f` only if that
     doesn't work (author, 2026-11-29).
+  - 2026-11-29 (Luna & Stars icon): touch the right folder. Bitrig's
+    `Apps/Debug/Phases.app` holds one subfolder per build, with the real
+    `Phases.app` inside each; touching the outer folder does nothing
+    (*verified* by Claude with `ls`). Touch the newest build's bundle,
+    after the build. Whether that alone fixed it: pending.
+    *Result:* it didn't, for the build launched from Bitrig (*observed*
+    by the author, 2026-11-29). Next try: `touch` plus `lsregister -f`
+    on that bundle; result pending.
 - `[L-first-launch-activation]` Promoted to `[Q-launch-activate-refused]`
   (2026-11-06). Record: `[X-first-launch-activation]`.
 - `[L-convert-xcode-project]` **`bitrig convert-to-xcode-project` carried

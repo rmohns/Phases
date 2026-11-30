@@ -61,3 +61,46 @@ here so the record reads on its own:
   recorded.
 - **Next time:** try `touch Phases.app` and a relaunch first; add
   `lsregister -f` only if that doesn't do it (author, 2026-11-29).
+
+## Run 3, 2026-11-29 (Claude and the author)
+
+- After the Luna & Stars icon (`e696d19`, branch `brand-panel-update`,
+  tag `archive/brand-panel-update`),
+  Claude ran `touch` before the author launched, to head off the stale
+  icon. The experiment build `[X-brand-plate-material]` still showed an
+  old icon in the brand panel (*observed* by the author, by screenshot).
+- **Claude touched the wrong folder.** In Bitrig's build folder,
+  `Apps/Debug/Phases.app` is not the app: it's a folder holding one
+  subfolder per build (named like `1796008891349-F02F415A`), each with
+  the real `Phases.app` inside (*verified* by Claude with `ls`,
+  2026-11-29). Touching the outer folder changes nothing macOS reads.
+  The experiment's build was also a new subfolder made after that
+  touch.
+- Claude then touched the real bundle,
+  `Apps/Debug/Phases.app/<newest build>/Phases.app`. Whether that fixed
+  the icon after a relaunch: *pending* (author to report).
+  - *Result:* it didn't. The relaunched build still showed the old icon
+    (*observed* by the author, 2026-11-29): "touch alone isn't enough
+    for the one launched from Bitrig."
+- For the next build (draft 71's brand panel, build folder
+  `1796010319743-230CCC5A`), Claude touched the bundle inside it and ran
+  `lsregister -f` on it, both after the build and before the author's
+  launch (exit 0, *verified* by Claude, 2026-11-29). Result: *pending*
+  (author to report).
+  - *Result:* the Bitrig-launched build was still stale (*observed* by
+    the author, 2026-11-29). The author then installed the build in
+    `/Applications` and touched it there to get the right icon for
+    reviewing the panel.
+  - *Correction (Claude, 2026-11-29):* Claude, measuring the author's
+    screenshots by eye, took the panel's icon to be a stale image
+    filling its 68 pt frame and blamed it for the panel's uneven
+    spacing. The author's screenshots were of the `/Applications` copy,
+    which showed the right icon; the spacing was the layout's own
+    fault, fixed by `[D-brand-spacing]`.
+- **What landed:** from draft 71 Phases reads its own icon from
+  `AppIcon.icns` in the bundle `[D-icon-from-bundle]`, so the brand
+  panel and welcome sheet no longer depend on macOS's icon cache. The
+  Dock and About still do.
+- **Next time:** touch the bundle inside the newest build subfolder
+  (`ls -t Apps/Debug/Phases.app | head -1`), after the build that will
+  be launched, not before it.

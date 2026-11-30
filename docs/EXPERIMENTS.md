@@ -114,6 +114,12 @@ scheduler made read-only so it could run beside a real Phases.
 |---|---|---|---|
 | [`[X-grid-selection-plate]` A tinted plate behind selected grid images](experiments/X-grid-selection-plate.md) | 2026-11-28, macOS 27.2. | does a tinted plate behind selected images show the selection more clearly than a 3 pt border, with nothing in the grid moving? | build 2 approved (author, 2026-11-28); became draft 68's `[D-grid-selection-look]`. |
 
+## Brand panel plate material
+
+| Record | When | Question | Outcome |
+|---|---|---|---|
+| [`[X-brand-plate-material]` Which Apple material for the brand panel's tagline plate?](experiments/X-brand-plate-material.md) | 2026-11-29, macOS 27.2. | how do the classic SwiftUI materials and Liquid Glass look as the frosted plate behind the brand panel's tagline, side by side? | Liquid Glass (regular) chosen by the author (2026-11-29); later the plate was dropped for no plate and the bottom gradient, before merging (`[D-brand-layout]`). |
+
 ## Other investigations
 
 Until 2026-11-09 this section was called "Open questions"; most of what
