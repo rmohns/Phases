@@ -24,8 +24,11 @@ the index of experiments.
   one only. The plate's color scheme is forced dark so the white tagline
   stays readable in Light Mode too (a choice for this test, not yet a
   decision).
-- **Outcome:** pending.
-- **Findings:** none yet.
+- **Outcome:** Liquid Glass (regular) chosen by the author
+  (2026-11-29: "I think Liquid Glass regular is a fine choice"); it goes
+  into the spec change on `brand-panel-update` as draft 71's
+  `[D-brand-layout]`.
+- **Findings:** `[L-brand-plate-material]`.
 
 ## Runs
 
@@ -34,3 +37,12 @@ the index of experiments.
    rounded rectangle, forced dark. The bottom gradient
    `[D-brand-legibility]` is removed. Built cleanly with `bitrig preview`
    (*verified* by Claude, 2026-11-29); the look is not yet seen.
+   - Seen by the author in a window screenshot (*observed*, 2026-11-29),
+     over a dark red stage-photo wallpaper: both classic materials,
+     forced dark, came out as near-opaque dark brown plates, little of
+     the wallpaper showing through; the two looked almost the same. Both
+     Liquid Glass plates were lighter and showed the wallpaper's color,
+     with a bright rim; clear was a little more see-through than
+     regular. The tagline read well on all four.
+   - The panels showed an old app icon, not Luna & Stars: the stale icon
+     cache again `[L-stale-app-icon]`, not this experiment's doing.

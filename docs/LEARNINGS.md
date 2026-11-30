@@ -198,6 +198,15 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
   hypothesis. A real `NSPopUpButton` has neither problem. Record:
   `[X-settings-popup-look]`.
 
+## Brand panel plate material
+
+- `[L-brand-plate-material]` **As the small plate behind the brand
+  panel's tagline, the classic SwiftUI materials (forced dark) came out
+  as near-opaque dark plates that hid the wallpaper, while Liquid Glass
+  showed its color through.** *Observed* by the author in one build,
+  over one dark red wallpaper (2026-11-29); the author chose Liquid
+  Glass (regular). Record: `[X-brand-plate-material]`.
+
 ## Other investigations
 
 - `[L-one-key-per-button]` **An alert button holds one key, so a default
