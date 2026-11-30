@@ -334,8 +334,10 @@ with one `[D-image-header]`.
 - The buttons' equal width and the symbol's offset are looks, checked
   by eye, not here.
 - 2026-11-30, first run of the draft 72 set (Claude, with the author's
-  yes; branch `feature/empty-sources-prompt` at `a58a5ea`, Debug build
-  72, one display): 6 of 6 passed in 47 s (*verified*). Not yet run
+  yes; branch `feature/empty-sources-prompt` at `a58a5ea`, archived as
+  the tag `archive/feature/empty-sources-prompt` and squash-merged as
+  `63f4fee`; Debug build 72, one display): 6 of 6 passed in 47 s
+  (*verified*). Not yet run
   against the code without the fix to show the header test fails there.
 
 ### Not covered here
