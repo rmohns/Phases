@@ -47,6 +47,28 @@ in detail: [photos.md](photos.md).
       `[D-photos-sources]`. Remove asks first, as − does. Control-click and
       right-click work on any row, selected or not, as they do in the
       phase list `[D-phase-actions]` (author, 2026-11-12).
+  - `[D-empty-sources-add]` **With no sources, the Image Sources box
+    offers to add one** (draft 72, `[D-onboarding-light]`). In place of
+    the empty list and its + / − bar, the box holds the same prompt as
+    the empty grid `[D-empty-grid-add]`: the symbol, **No Images Yet**,
+    "Add a Photos album or a folder of images to choose from.", and
+    **Add Photos Album…** and **Add Folder…** side by side, then "Or drag
+    folders here." in small secondary text under the buttons.
+    - The buttons do what the + menu's items do `[D-photos-sources]`.
+      The box then shows the list with the new source selected, and the
+      + / − bar under it, as usual.
+    - Dropping folders on the box adds them, as dropping them on the
+      list does.
+    - Without a Photos library (UI test mode without the fake one
+      `[D-fake-photos]`), only Add Folder… shows, as in the grid.
+    - **One view draws the prompt in both places,** the grid and
+      Settings, so the two can't drift apart (author, 2026-11-30). Only
+      the drag line is Settings' own: the grid takes no drops.
+    - *Why:* Open Settings on the welcome sheet `[D-welcome-open-settings]`
+      lands just above this box, and adding a source is the one step a
+      new user needs. The line of secondary text it replaces, "No image
+      sources. Add one with +, or drag folders here." (drafts up to 71),
+      was easy to miss (author, 2026-11-30).
   - **The list is one Tab stop,** like the image grid
     `[D-grid-one-tab-stop]`: Tab moves into it and the next Tab moves
     past it. Up and down arrows move the selection, and ⌫ removes the

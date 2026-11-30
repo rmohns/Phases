@@ -250,6 +250,13 @@ branch) supplied the display tabs and pinned header.
      on a display that uses the Shared images, where there's no grid to
      select in.
   5. A divider, then the grid.
+  - **When the header has nothing to show,** neither it nor the divider
+    does: with one display (no tabs) and no images to select (no
+    sources, or sources with no images in them), the grid's box starts
+    at its own rounded top (draft 72).
+    - *Why:* the empty header left a blank strip with a stray line under
+      it, above the empty grid's prompt (*observed* by the author,
+      2026-11-30).
   - The header has an opaque background, so thumbnails never show
     through it `[D-content-vs-tools]`.
   - *Why:* scrolled down a long grid, the user still has to see which
@@ -261,7 +268,8 @@ branch) supplied the display tabs and pinned header.
     None, and the count include collapsed images.
 - `[D-empty-grid-add]` **With no image sources, the grid offers to add
   one** (draft 70, `[D-onboarding-light]`). In place of the grid, centered
-  in the space below the header:
+  in its box (below the header only when the header has something to
+  show `[D-image-header]`, from draft 72):
   - A `photo.on.rectangle.angled` symbol, **No Images Yet**, and "Add a
     Photos album or a folder of images to choose from."
   - Two buttons side by side, the same size: **Add Photos Album…** and
@@ -277,6 +285,8 @@ branch) supplied the display tabs and pinned header.
     before acting (*recalled*, Apple HIG), and match the + menu.
   - Only with no sources at all. With sources but no images in them, the
     grid keeps its existing message.
+  - The same prompt, drawn by the same view, fills Settings' empty Image
+    Sources box `[D-empty-sources-add]` (draft 72).
   - *Why:* a new user's first phase is empty `[D-starter-phases]`, and
     this is where they look for images. Through draft 68 the grid said
     "Add an image folder or Photos album in Settings." and left them to

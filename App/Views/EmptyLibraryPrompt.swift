@@ -1,11 +1,16 @@
 import SwiftUI
 
-/// [D-empty-grid-add] Shown in the phase editor in place of the grid while
-/// the library has no image sources: the same Add Photos Album… and Add
-/// Folder… as Settings' + menu [D-photos-sources], without leaving the
-/// editor.
+/// [D-empty-grid-add] [D-empty-sources-add] Shown while the library has no
+/// image sources: in the phase editor in place of the grid, and in Settings
+/// in place of the Image Sources list. The same Add Photos Album… and Add
+/// Folder… as Settings' + menu [D-photos-sources]. One view for both places,
+/// so they can't drift apart.
 struct EmptyLibraryPrompt: View {
   var scheduler: WallpaperScheduler
+  /// Settings' box takes dropped folders; the grid doesn't.
+  var showsDropHint = false
+  /// The new source's ID, so Settings can select its row.
+  var onAdded: (String) -> Void = { _ in }
   @State private var isPicking = false
   @State private var isChoosingAlbum = false
 
@@ -40,6 +45,12 @@ struct EmptyLibraryPrompt: View {
       .controlSize(.large)
       .fixedSize()
       .padding(.top, 12)
+      if showsDropHint {
+        Text("Or drag folders here.")
+          .font(.caption)
+          .foregroundStyle(.secondary)
+          .padding(.top, 4)
+      }
     }
     .frame(maxWidth: .infinity)
     .padding(.vertical, 40)
@@ -48,14 +59,20 @@ struct EmptyLibraryPrompt: View {
       guard case .success(let url) = result else { return }
       let started = url.startAccessingSecurityScopedResource()
       defer { if started { url.stopAccessingSecurityScopedResource() } }
-      _ = library.addFolder(url)
-      scheduler.evaluate(reloadingLibrary: false)
+      added(library.addFolder(url))
     }
     .sheet(isPresented: $isChoosingAlbum) {
       PhotosAlbumSheet(library: library) { collection in
-        _ = library.addPhotos(collection)
-        scheduler.evaluate(reloadingLibrary: false)
+        added(library.addPhotos(collection))
       }
     }
+  }
+
+  private func added(_ result: ImageLibrary.AddResult) {
+    switch result {
+    case .added(let id), .existing(let id):
+      onAdded(id)
+    }
+    scheduler.evaluate(reloadingLibrary: false)
   }
 }

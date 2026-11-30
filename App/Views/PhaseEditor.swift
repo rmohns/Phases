@@ -25,16 +25,14 @@ struct PhaseEditor: View {
           settings(phase, availability: availability)
             .padding(.bottom, 20)
 
+          let header = imageHeader(phase)
           Section {
-            images(phase, scrollProxy: scrollProxy)
+            images(phase, header: header, scrollProxy: scrollProxy)
           } header: {
-            ImageHeader(
-              library: scheduler.library,
-              phase: phase,
-              connected: scheduler.connectedDisplays,
-              display: displayBinding(for: phase.wrappedValue)
-            )
-            .editorBox(.top)
+            // [D-image-header] No empty strip when there's nothing to show.
+            if header.hasContent {
+              header.editorBox(.top)
+            }
           }
         }
         .padding(.horizontal, 20)
@@ -164,14 +162,21 @@ struct PhaseEditor: View {
     }
   }
 
-  @ViewBuilder
-  private func images(_ phase: Binding<Phase>, scrollProxy: ScrollViewProxy) -> some View {
-    let header = ImageHeader(
+  private func imageHeader(_ phase: Binding<Phase>) -> ImageHeader {
+    ImageHeader(
       library: scheduler.library, phase: phase, connected: scheduler.connectedDisplays,
       display: displayBinding(for: phase.wrappedValue)
     )
+  }
+
+  @ViewBuilder
+  private func images(_ phase: Binding<Phase>, header: ImageHeader, scrollProxy: ScrollViewProxy) -> some View {
     VStack(alignment: .leading, spacing: 0) {
-      Divider()
+      // [D-image-header] The divider goes with the header: with no header,
+      // the box starts at its own rounded top.
+      if header.hasContent {
+        Divider()
+      }
       Group {
         if scheduler.library.sources.isEmpty {
           // [D-empty-grid-add]
@@ -194,7 +199,7 @@ struct PhaseEditor: View {
       }
       .padding(10)
     }
-    .editorBox(.bottom)
+    .editorBox(header.hasContent ? .bottom : .all)
   }
 
   /// [D-display-tabs] The chosen tab while it's still shown; Shared otherwise.
