@@ -38,7 +38,8 @@ Draft 70 (author, 2026-11-29; branch archived as the tag
   - **Top to bottom, centered:**
     1. The close button `[D-welcome-close]`, in the sheet's top-left
        corner (not centered).
-    2. The app icon, about 80 pt.
+    2. The app icon, about 80 pt, from the app's own icon file
+       `[D-icon-from-bundle]` (from draft 71).
     3. **Welcome to Phases**, bold, about 22 pt.
     4. The tagline, "Wallpaper for every phase of your day", secondary.
     5. Three rows, each a symbol in the accent color on the left and a

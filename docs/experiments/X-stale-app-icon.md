@@ -86,6 +86,20 @@ here so the record reads on its own:
   `lsregister -f` on it, both after the build and before the author's
   launch (exit 0, *verified* by Claude, 2026-11-29). Result: *pending*
   (author to report).
+  - *Result:* the Bitrig-launched build was still stale (*observed* by
+    the author, 2026-11-29). The author then installed the build in
+    `/Applications` and touched it there to get the right icon for
+    reviewing the panel.
+  - *Correction (Claude, 2026-11-29):* Claude, measuring the author's
+    screenshots by eye, took the panel's icon to be a stale image
+    filling its 68 pt frame and blamed it for the panel's uneven
+    spacing. The author's screenshots were of the `/Applications` copy,
+    which showed the right icon; the spacing was the layout's own
+    fault, fixed by `[D-brand-spacing]`.
+- **What landed:** from draft 71 Phases reads its own icon from
+  `AppIcon.icns` in the bundle `[D-icon-from-bundle]`, so the brand
+  panel and welcome sheet no longer depend on macOS's icon cache. The
+  Dock and About still do.
 - **Next time:** touch the bundle inside the newest build subfolder
   (`ls -t Apps/Debug/Phases.app | head -1`), after the build that will
   be launched, not before it.

@@ -323,11 +323,18 @@ private struct SidebarBranding: View {
   private var brandText: some View {
     // [D-brand-layout] No name (the title bar has it), a 68 pt icon, and the
     // two-line tagline with a chosen break on a Liquid Glass plate.
-    VStack(spacing: 6) {
-      Image(nsImage: NSApp.applicationIconImage)
+    // [D-brand-spacing] Icon and plate spaced as one centered group, 7 pt
+    // apart, measured from the icon's visible tile: the icon's layout box
+    // is trimmed by its transparent margin.
+    let iconSize: CGFloat = 68
+    return VStack(spacing: 7) {
+      // [D-icon-from-bundle]
+      Image(nsImage: BundleAppIcon.image)
         .resizable()
-        .frame(width: 68, height: 68)
+        .frame(width: iconSize, height: iconSize)
         .shadow(color: .black.opacity(0.3), radius: 4, y: 2)
+        .padding(.top, -iconSize * BundleAppIcon.marginTopFraction)
+        .padding(.bottom, -iconSize * BundleAppIcon.marginBottomFraction)
       // [D-brand-fixed-text] Fixed sizes: a decorative, fixed-shape panel.
       // Sidebar list rows default to one line, which would cut this off
       // at the line break; allow both lines explicitly.

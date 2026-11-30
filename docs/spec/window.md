@@ -40,8 +40,36 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
            question and Claude's answer, 2026-11-25).
        - The insets that achieve this depend on macOS's own list padding;
          see `[Q-list-row-padding]` and ERRATA.md "Branding panel insets".
-     - the app icon, 68 pt, with a soft drop shadow
-     - 6 pt below it, the tagline in two balanced lines, 12 pt Regular
+     - the app icon, 68 pt, with a soft drop shadow `[D-icon-from-bundle]`
+     - `[D-icon-from-bundle]` **Phases draws its own icon from the file in
+       its app bundle** (`AppIcon.icns`), here and in the welcome sheet,
+       not from `NSApp.applicationIconImage`, which asks macOS for the
+       app's icon. Falls back to asking macOS only if the file is
+       missing.
+       - *Why:* the icon is already in the bundle; asking macOS goes
+         through its icon cache, which has served an old icon after icon
+         changes `[L-stale-app-icon]` (author, 2026-11-29: "Why does the
+         code ask macOS for an asset it already has?"). The `.icns` is
+         the icon's single default rendering, without Icon Composer's
+         dark or tinted variants; both places draw it at a fixed look
+         anyway.
+     - `[D-brand-spacing]` **Spacing is measured from the icon's visible
+       tile, not its 68 pt frame**, and the icon and tagline plate are
+       spaced as one group: 7 pt between the tile's bottom and the
+       plate's top, and the group centered, which leaves about 12 pt
+       above the tile and below the plate.
+       - The icon image has a transparent margin from the macOS icon
+         grid, about 6.6 pt above the tile and 5.6 pt below it at 68 pt
+         (*verified* by Claude, measuring the built `AppIcon.icns`,
+         2026-11-29). The layout subtracts it, so the gaps are the ones
+         you see.
+       - *Why:* draft 71's first build put 6 pt between the frames and
+         centered them, which left the plate close to the panel's bottom
+         edge and the gaps uneven; it looked off (author, 2026-11-29,
+         from screenshots). Mockups at the panel's real size compared
+         that, equal gaps (about 10 pt each), and this grouping; the
+         author picked the grouping.
+     - below it, the tagline in two balanced lines, 12 pt Regular
        with 0.3 pt tracking, white, with a deliberate break: "Wallpaper
        for every / phase of your day". It sits on a **Liquid Glass plate**
        (`.glassEffect(.regular)`), a rounded rectangle with 7 pt corners
