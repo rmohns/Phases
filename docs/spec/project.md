@@ -69,6 +69,10 @@ can and can't do, the single timer, persistence, and memory.
     (build 73) was again "Accepted" (submission
     `4adfc4cb-ab79-40bb-874d-033b591722e5`), and the folder and zip
     entry are dated 2026-11-30.
+  - *Verified* 2026-11-30 by the author: the notarized copy from that
+    second run launches, and Photos, location, folder sources, and
+    changing the wallpaper all work. This settles the two *untested*
+    notes above.
 - `[D-bundle-id]` **The bundle ID is `com.robertmohns.phases`** (draft
   59), all lowercase, and permanent: preferences, the sandbox container,
   and privacy grants are all keyed to it.
