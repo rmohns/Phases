@@ -62,6 +62,13 @@ can and can't do, the single timer, persistence, and memory.
     again with the entitlements file drops it, and the script checks for
     that. The app is arm64 only. Launching the notarized copy is still
     *untested*.
+  - *Verified* 2026-11-30 by Claude: the `Phases.app` folder kept the
+    date it was first built, 2026-11-22, because builds update its
+    contents in place, and Finder and the zip showed that date. The
+    script now `touch`es the folder before signing. Run again, 0.1
+    (build 73) was again "Accepted" (submission
+    `4adfc4cb-ab79-40bb-874d-033b591722e5`), and the folder and zip
+    entry are dated 2026-11-30.
 - `[D-bundle-id]` **The bundle ID is `com.robertmohns.phases`** (draft
   59), all lowercase, and permanent: preferences, the sandbox container,
   and privacy grants are all keyed to it.

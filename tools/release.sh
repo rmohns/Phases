@@ -68,6 +68,10 @@ rm -rf "$OUT_DIR"
 mkdir -p "$OUT_DIR"
 APP="$OUT_DIR/Phases.app"
 ditto "$BUILT_APP" "$APP"
+# Builds update the bundle's contents in place, so the Phases.app folder
+# keeps the date it was first made (2026-11-22), which Finder and the zip
+# show. Date it now. The signature covers the contents, not this date.
+touch "$APP"
 
 # 2. Sign again with Developer ID. Phases has no nested code (frameworks,
 # helpers, extensions); if it ever gets some, it has to be signed first.
