@@ -240,6 +240,12 @@ extras don't show them. No global hotkey.
   - **Phases** (app menu): About Phases, **Settings… ⌘,** (opens the window
     with Settings selected in the sidebar `[D-one-window]`), Hide, Hide
     Others, Show All, **Quit Phases ⌘Q**.
+    - *Why:* Quit belongs in the app menu, like every Mac app (author,
+      2026-10-29). Replaces `[D-quit-in-window]` (draft 24 and earlier: a
+      hidden ⌘Q button in the window plus a Quit Phases button in Settings,
+      because an accessory app has no app menu).
+    - With the window closed there's no menu bar of Phases' own, so quitting
+      means opening the window first, as before.
   - **File:** none. Phases has no documents, so nothing to put in it.
     Close ⌘W is in the Window menu, where SwiftUI puts it for a
     single-window app (verified 2026-10-29). System Settings has no File
@@ -261,12 +267,6 @@ extras don't show them. No global hotkey.
     for its search field. From draft 70 it holds **Welcome to Phases**
     `[D-welcome-help-item]`. From draft 73, **Phases on GitHub** below
     it `[D-github-help-item]`.
-  - *Why:* Quit belongs in the app menu, like every Mac app (author,
-    2026-10-29). Replaces `[D-quit-in-window]` (draft 24 and earlier: a
-    hidden ⌘Q button in the window plus a Quit Phases button in Settings,
-    because an accessory app has no app menu).
-  - With the window closed there's no menu bar of Phases' own, so quitting
-    means opening the window first, as before.
 - `[D-github-help-item]` **Help › Phases on GitHub opens
   https://github.com/rmohns/Phases** in the default browser. It sits
   below Welcome to Phases, with no separator and no keyboard shortcut,
