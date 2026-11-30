@@ -18,6 +18,9 @@ the index of experiments.
 - **Branch:** `experiment/brand-plate-material`, cut from
   `brand-panel-update` at `e696d19` (the new icon). Not to be merged; the
   chosen material goes into the spec change on `brand-panel-update`.
+  Archived as tag `archive/experiment/brand-plate-material`; the
+  redesign branch as tag `archive/brand-panel-update` (both 2026-11-29,
+  after draft 71's squash merge).
 - **Setup:** the sidebar shows several brand panels stacked, one per
   plate, each with a small caption naming it, all over the same current
   wallpaper (or the navy default). The meme click works on the first

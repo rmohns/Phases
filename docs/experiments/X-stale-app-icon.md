@@ -64,7 +64,8 @@ here so the record reads on its own:
 
 ## Run 3, 2026-11-29 (Claude and the author)
 
-- After the Luna & Stars icon (`e696d19`, branch `brand-panel-update`),
+- After the Luna & Stars icon (`e696d19`, branch `brand-panel-update`,
+  tag `archive/brand-panel-update`),
   Claude ran `touch` before the author launched, to head off the stale
   icon. The experiment build `[X-brand-plate-material]` still showed an
   old icon in the brand panel (*observed* by the author, by screenshot).

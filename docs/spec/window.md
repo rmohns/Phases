@@ -104,7 +104,8 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
          that brand pane" and asked for a mockup with the old bottom
          gradient and no plate; compared at the panel's real size, the
          author chose no plate (2026-11-29). That version never reached `main`; the plate
-         build is commit `7689f81` on `brand-panel-update`.
+         build is commit `7689f81` on `brand-panel-update` (tag
+         `archive/brand-panel-update`).
          - If a plate comes back and Phases supports macOS 15 by then:
            Liquid Glass is macOS 26 and later, the classic materials
            macOS 12 and later (both *recalled*), so the plate would need
