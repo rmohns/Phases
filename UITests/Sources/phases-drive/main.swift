@@ -21,6 +21,10 @@ import PhasesUIDriver
 //                                 [--photos] [--app <path>]
 //                                           waits until the copy quits
 
+// One line at a time, even into a file or pipe, so `launch`'s pid shows
+// while it waits.
+setvbuf(stdout, nil, _IOLBF, 0)
+
 func pointer() -> CGPoint { CGEvent(source: nil)?.location ?? .zero }
 
 func point(_ args: ArraySlice<String>) -> CGPoint? {
