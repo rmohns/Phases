@@ -1,6 +1,11 @@
-# Phases
+<div style="margin: 0 auto 0 auto; max-height: 96px; max-width:96px;">
 
-Wallpaper for every phase of your day.
+![](docs/images/phases-app-icon.png)
+
+</div>
+
+# Phases
+_Wallpaper for every phase of your day._
 
 Phases is a macOS menu bar app that changes your desktop wallpaper on a
 schedule. You split the day into phases, such as "Morning", "Dusk", and
