@@ -272,7 +272,7 @@ branch) supplied the display tabs and pinned header.
   show `[D-image-header]`, from draft 72):
   - A `photo.on.rectangle.angled` symbol, **No Images Yet**, and "Add a
     Photos album or a folder of images to choose from."
-    - The symbol sits 2 pt left of center (draft 72): its weight is
+    - The symbol sits 3 pt left of center (draft 72): its weight is
       right of its frame's center, where the angled photo behind sticks
       out, so centered on its frame it looked too far right. It's
       centered by eye, on its mass, not its outline (author,

@@ -25,7 +25,7 @@ struct EmptyLibraryPrompt: View {
         // The symbol's weight sits right of its frame's center (the angled
         // photo behind sticks out to the right); centered on its frame it
         // looks too far right (author, 2026-11-30).
-        .offset(x: -2)
+        .offset(x: -3)
         .padding(.bottom, 4)
       Text("No Images Yet")
         .font(.headline)
