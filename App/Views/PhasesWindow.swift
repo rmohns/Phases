@@ -28,12 +28,21 @@ struct PhasesWindow: View {
       List(selection: $selection) {
         // [D-brand-scrolls] First list item, so it scrolls away with long
         // phase lists; never pinned.
-        SidebarBranding(scheduler: scheduler, showsMeme: $showsMeme)
+        // [X-brand-plate-material] Experiment: one panel per plate material,
+        // stacked, each captioned. The meme works on the first only.
+        ForEach(PlateMaterial.allCases) { plate in
+          VStack(spacing: 4) {
+            SidebarBranding(scheduler: scheduler, showsMeme: plate == .ultraThin ? $showsMeme : .constant(false), plate: plate)
+            Text(plate.caption)
+              .font(.caption)
+              .foregroundStyle(.secondary)
+          }
           .selectionDisabled()
           .listRowSeparator(.hidden)
           // [D-brand-inset] [Q-list-row-padding] Sides line up with the traffic lights and row
           // icons; top lines up with the detail form's first row.
-          .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: 8, trailing: 3))
+          .listRowInsets(EdgeInsets(top: plate == .ultraThin ? 20 : 6, leading: 3, bottom: 8, trailing: 3))
+        }
 
         // [D-settings-at-top] Above the phases, so it's never pushed offscreen.
         Section("App") {
@@ -256,6 +265,7 @@ private struct SidebarFooter: View {
 private struct SidebarBranding: View {
   var scheduler: WallpaperScheduler
   @Binding var showsMeme: Bool
+  var plate: PlateMaterial
   @State private var wallpaper: NSImage?
   @Environment(\.displayScale) private var displayScale
 
@@ -271,18 +281,11 @@ private struct SidebarBranding: View {
             .resizable()
             .scaledToFill()
         } else if let wallpaper {
-          // [D-brand-legibility] No overall dimming; a gradient behind the
-          // text only.
+          // [X-brand-plate-material] No dimming and no bottom gradient: the
+          // tagline's plate carries legibility.
           Image(nsImage: wallpaper)
             .resizable()
             .scaledToFill()
-            .overlay {
-              LinearGradient(
-                stops: [.init(color: .black.opacity(0.55), location: 0), .init(color: .clear, location: 0.55)],
-                startPoint: .bottom,
-                endPoint: .top
-              )
-            }
         } else {
           // [D-brand-layout] The Luna app icon's navy field (its Icon
           // Composer fill, sRGB 0.020, 0.118, 0.243), lighter at the top as
@@ -327,26 +330,65 @@ private struct SidebarBranding: View {
   }
 
   private var brandText: some View {
-    // [D-brand-layout] 52 pt icon, two-line tagline with a chosen break.
-    VStack(spacing: 4) {
+    // [X-brand-plate-material] No name, a 68 pt icon, the tagline on a plate.
+    VStack(spacing: 6) {
       Image(nsImage: NSApp.applicationIconImage)
         .resizable()
-        .frame(width: 52, height: 52)
+        .frame(width: 68, height: 68)
         .shadow(color: .black.opacity(0.3), radius: 4, y: 2)
-      // [D-brand-fixed-text] Fixed sizes: a decorative, fixed-shape panel.
-      Text("Phases")
-        .font(.system(size: 15, weight: .semibold))
       // Sidebar list rows default to one line, which would cut this off
       // at the line break; allow both lines explicitly.
       Text("Wallpaper for every\nphase of your day")
-        .font(.system(size: 12, weight: .light))
+        .font(.system(size: 12, weight: .regular))
+        .tracking(0.3)
         .lineLimit(2)
         .multilineTextAlignment(.center)
         .fixedSize()
+        .foregroundStyle(.white)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 5)
+        .modifier(PlateBackground(plate: plate))
     }
-    .foregroundStyle(.white)
-    .shadow(color: .black.opacity(0.5), radius: 3, y: 1)
     .padding(.horizontal, 10)
+  }
+}
+
+/// [X-brand-plate-material] The plate materials compared side by side.
+enum PlateMaterial: String, CaseIterable, Identifiable {
+  case ultraThin, thin, glassRegular, glassClear
+
+  var id: Self { self }
+
+  var caption: String {
+    switch self {
+    case .ultraThin: "Ultra-thin material"
+    case .thin: "Thin material"
+    case .glassRegular: "Liquid Glass (regular)"
+    case .glassClear: "Liquid Glass (clear)"
+    }
+  }
+}
+
+/// [X-brand-plate-material] Draws the tagline's rounded plate in one material.
+/// Forced dark so the white tagline stays readable in Light Mode too.
+private struct PlateBackground: ViewModifier {
+  var plate: PlateMaterial
+
+  func body(content: Content) -> some View {
+    let shape = RoundedRectangle(cornerRadius: 7)
+    Group {
+      switch plate {
+      case .ultraThin:
+        content.background(.ultraThinMaterial, in: shape)
+      case .thin:
+        content.background(.thinMaterial, in: shape)
+      case .glassRegular:
+        content.glassEffect(.regular, in: shape)
+      case .glassClear:
+        content.glassEffect(.clear, in: shape)
+      }
+    }
+    .environment(\.colorScheme, .dark)
   }
 }
 
