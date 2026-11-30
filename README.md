@@ -1,7 +1,5 @@
-<div style="margin: 0 auto 0 auto; max-height: 96px; max-width:96px;">
-
-![](docs/images/phases-app-icon.png)
-
+<div align="center">
+<img src="docs/images/phases-app-icon.png" width="96" height="96" alt="">
 </div>
 
 # Phases
