@@ -320,6 +320,24 @@ Escape and on ⌘., and does nothing else.
   after it (`[X-cancel-keys]` runs 1 and 4; the other dialogs passed
   unchanged).
 
+### Empty sources tests (drafts 70–72)
+
+`EmptyGridTests`: with no image sources, the phase editor's grid
+`[D-empty-grid-add]` and, from draft 72, Settings' Image Sources box
+`[D-empty-sources-add]` offer Add Photos Album… and Add Folder…; with a
+source, the grid and the list show instead. From draft 72 they also
+check that the empty image header is gone with no sources and present
+with one `[D-image-header]`.
+
+- The buttons' picker and album sheet aren't opened here; the Photos
+  sources and Cancel keys tests cover them.
+- The buttons' equal width and the symbol's offset are looks, checked
+  by eye, not here.
+- 2026-11-30, first run of the draft 72 set (Claude, with the author's
+  yes; branch `feature/empty-sources-prompt` at `a58a5ea`, Debug build
+  72, one display): 6 of 6 passed in 47 s (*verified*). Not yet run
+  against the code without the fix to show the header test fails there.
+
 ### Not covered here
 
 - Crossfade timing (the twitch) and the persistent cover's Space behavior
