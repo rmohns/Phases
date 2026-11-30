@@ -61,3 +61,23 @@ here so the record reads on its own:
   recorded.
 - **Next time:** try `touch Phases.app` and a relaunch first; add
   `lsregister -f` only if that doesn't do it (author, 2026-11-29).
+
+## Run 3, 2026-11-29 (Claude and the author)
+
+- After the Luna & Stars icon (`e696d19`, branch `brand-panel-update`),
+  Claude ran `touch` before the author launched, to head off the stale
+  icon. The experiment build `[X-brand-plate-material]` still showed an
+  old icon in the brand panel (*observed* by the author, by screenshot).
+- **Claude touched the wrong folder.** In Bitrig's build folder,
+  `Apps/Debug/Phases.app` is not the app: it's a folder holding one
+  subfolder per build (named like `1796008891349-F02F415A`), each with
+  the real `Phases.app` inside (*verified* by Claude with `ls`,
+  2026-11-29). Touching the outer folder changes nothing macOS reads.
+  The experiment's build was also a new subfolder made after that
+  touch.
+- Claude then touched the real bundle,
+  `Apps/Debug/Phases.app/<newest build>/Phases.app`. Whether that fixed
+  the icon after a relaunch: *pending* (author to report).
+- **Next time:** touch the bundle inside the newest build subfolder
+  (`ls -t Apps/Debug/Phases.app | head -1`), after the build that will
+  be launched, not before it.

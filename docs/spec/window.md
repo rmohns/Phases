@@ -40,21 +40,59 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
            question and Claude's answer, 2026-11-25).
        - The insets that achieve this depend on macOS's own list padding;
          see `[Q-list-row-padding]` and ERRATA.md "Branding panel insets".
-     - the app icon, about 52 pt
-     - "Phases" in a semibold title font
-     - the tagline in two balanced lines, 12 pt light, with a deliberate break:
-       "Wallpaper for every / phase of your day"
+     - the app icon, 68 pt, with a soft drop shadow
+     - 6 pt below it, the tagline in two balanced lines, 12 pt Regular
+       with 0.3 pt tracking, white, with a deliberate break: "Wallpaper
+       for every / phase of your day". It sits on a **Liquid Glass plate**
+       (`.glassEffect(.regular)`), a rounded rectangle with 7 pt corners
+       and 12 pt padding at the sides, 5 pt above and below. The plate is
+       drawn in its dark appearance in Light Mode too, so the white text
+       always reads.
+     - No app name: the window's title bar already says "Phases"
+       (draft 71).
      - `[D-brand-layout]` *Why:* the first tagline ("Wallpaper sets for every phase of your
        day", 10 pt) wrapped awkwardly and was hard to read; with a 64 pt icon
        the contents filled the whole panel height. Shorter text, a chosen line
        break, and a smaller icon fixed both (compared in mockups at the
        panel's real size).
-     - `[D-brand-fixed-text]` **Fixed text sizes:** the name (15 pt semibold) and tagline (12 pt
-       light) use fixed point sizes, not system text styles, so the panel
+       - *Draft 71:* the Luna & Stars icon is more detailed than the
+         icons before it, and icon, name, and tagline over the wallpaper
+         looked busy (author, 2026-11-29). Dropping the name, which the
+         title bar already shows, made room to enlarge the icon from
+         52 pt to 68 pt. The tagline went from 12 pt Light to Regular
+         with 0.3 pt tracking, so it holds its own beside the bigger
+         icon. Picked by the author from mockups at the panel's real
+         size: Medium looked like a headline, and tracking alone didn't
+         add enough weight.
+       - *Why a plate, behind the tagline only:* a frosted backing
+         behind icon and tagline together covered nearly the whole
+         panel, since they take about 106 of its 126 pt, so it hid the
+         wallpaper (mockups, 2026-11-29). The plate behind the tagline
+         alone keeps the wallpaper sharp everywhere else.
+       - *Why Liquid Glass:* compared in the real panel with
+         `.ultraThinMaterial`, `.thinMaterial`, and Liquid Glass clear
+         `[X-brand-plate-material]`. The classic materials came out as
+         near-opaque dark plates that hid the wallpaper; Liquid Glass
+         showed its color through (*observed* by the author,
+         2026-11-29, who chose regular).
+       - **Supporting macOS 15 would need a fallback.** Liquid Glass
+         (`.glassEffect`) is macOS 26 and later; the classic materials
+         go back to macOS 12 (both *recalled*, not checked here).
+         Phases requires macOS 26 today, so it needs no availability
+         check. If Phases ever supports macOS 15, the plate must check
+         availability and use a classic material there, probably
+         `.ultraThinMaterial` (author, 2026-11-29: supporting macOS 15
+         is under consideration, not critical).
+     - `[D-brand-fixed-text]` **Fixed text sizes:** the tagline (12 pt
+       Regular, 0.3 pt tracking) uses a fixed point size, not a system text
+       style, so the panel
        looks the same at every Sidebar icon size and Text size setting. It's
        a fixed-shape decorative graphic with no room for text to grow; the
        rest of the window scales normally. VoiceOver reads the name and
-       tagline from the panel's accessibility label.
+       tagline from the panel's accessibility label (the label keeps the
+       name, though the panel no longer shows it).
+       - Through draft 70 the panel also showed the name, "Phases", in
+         15 pt semibold, and the tagline was 12 pt Light.
      - **Background:** a navy gradient taken from the app icon until
        Phases has applied a wallpaper; after that, the wallpaper
        currently on the main display. It updates when the wallpaper changes.
@@ -63,14 +101,18 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
          Composer's automatic gradient draws it), opaque. Through draft
          68 it was a blue-to-indigo gradient from the old icon, at 85%
          opacity (author, 2026-11-29).
-     - `[D-brand-legibility]` **Legibility:** the wallpaper is not dimmed overall. A soft black
-       gradient rises from the bottom edge, behind the name and tagline only;
-       the top of the image keeps its full brightness. The icon needs no help
-       (it has its own solid tile).
+     - `[D-brand-legibility]` **Legibility:** the wallpaper is not dimmed
+       at all. The tagline's Liquid Glass plate `[D-brand-layout]` is all
+       the help the text gets; the rest of the image keeps its full
+       brightness. The icon needs no help (it has its own solid tile).
        - *Why:* draft 8 dimmed the whole image by 35%, which turned light
          wallpapers grey and lifeless. A brightness-adaptive gradient was
          considered and deferred; add it only if light images prove hard to
          read.
+       - Through draft 70 a soft black gradient rose from the bottom
+         edge, behind the name and tagline. Draft 71's plate replaced
+         it: the plate keeps the tagline readable by itself, and the
+         gradient dimmed the bottom half of every wallpaper.
      - `[D-brand-scrolls]` It's the first item in the sidebar list, so it
        **scrolls away** when
        there are enough phases to scroll; it's never pinned.
@@ -78,7 +120,8 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
        meme.** Clicking anywhere on the panel replaces it with the "Get in
        loser, we're going vibe coding" meme (Mean Girls convertible still,
        632 × 396 px, bundled with the app). The meme fills the panel alone:
-       no icon, name, tagline, or bottom gradient `[D-brand-legibility]`.
+       no icon, tagline, or plate `[D-brand-layout]` (through draft 70:
+       no icon, name, tagline, or bottom gradient).
        It crossfades in with the panel's existing smooth animation.
        - **It goes back to the normal panel on its own** (draft 57,
          issue #23), whichever of these comes first:
