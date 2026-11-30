@@ -52,6 +52,16 @@ can and can't do, the single timer, persistence, and memory.
     the flag: whether Photos, location, folder bookmarks, and the
     wallpaper store still work is *untested* until the author runs a
     build.
+  - *Verified* 2026-11-30 by Claude: `tools/release.sh` builds Release
+    with `bitrig build`, signs it again with Developer ID (team
+    `Y382W2CA47`, `App/Phases.entitlements`, Hardened Runtime), and
+    notarizes and staples it. Version 0.1 (build 73) came back
+    "Accepted" (submission `74a9e78f-ac7b-4401-bae8-7aae1b46d07a`) and
+    `spctl` reports `source=Notarized Developer ID`. Bitrig's Release
+    build carries `get-task-allow`, which notarization rejects; signing
+    again with the entitlements file drops it, and the script checks for
+    that. The app is arm64 only. Launching the notarized copy is still
+    *untested*.
 - `[D-bundle-id]` **The bundle ID is `com.robertmohns.phases`** (draft
   59), all lowercase, and permanent: preferences, the sandbox container,
   and privacy grants are all keyed to it.
