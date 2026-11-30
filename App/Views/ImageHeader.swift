@@ -54,6 +54,16 @@ struct ImageHeader: View {
     .accessibilityIdentifier("imageHeader")
   }
 
+  /// [D-image-header] Whether any of the header's lines would show. When
+  /// none would (one display, and no images to select), the editor drops
+  /// the header and the divider under it, which would otherwise be an empty
+  /// strip and a stray line.
+  var hasContent: Bool {
+    if DisplayTabs.tabs(connected: connected, phase: phase) != nil { return true }
+    guard let selection = selectionBinding?.wrappedValue else { return false }
+    return !library.names.isEmpty || selection.contains { !library.contains($0) }
+  }
+
   /// The selection being edited: Shared, or the chosen display's own
   /// images. Nil on a display that uses Shared, where there's no grid.
   var selectionBinding: Binding<[String]>? {

@@ -28,9 +28,18 @@ struct ImageSourcesSection: View {
       // and joined to the list, as under the phase list
       // [D-sidebar-footer-style].
       VStack(spacing: 0) {
-        list
-        Divider()
-        footer
+        if library.sources.isEmpty {
+          // [D-empty-sources-add] The empty grid's prompt, in place of the
+          // empty list and its bar.
+          EmptyLibraryPrompt(scheduler: scheduler, showsDropHint: true) { id in
+            selectedID = id
+          }
+          .dropDestination(for: URL.self) { urls, _ in return addDropped(urls) }
+        } else {
+          list
+          Divider()
+          footer
+        }
       }
       .clipShape(.rect(cornerRadius: 6))
       .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.separator))
@@ -87,12 +96,6 @@ struct ImageSourcesSection: View {
     .alternatingRowBackgrounds(.disabled)
     .scrollContentBackground(.hidden)
     .frame(height: listHeight)
-    .overlay {
-      if library.sources.isEmpty {
-        Text("No image sources. Add one with +, or drag folders here.")
-          .foregroundStyle(.secondary)
-      }
-    }
     // Control-click and right-click, on any row, selected or not.
     .contextMenu(forSelectionType: String.self) { ids in
       if let id = ids.first, let source = library.source(withID: id) {
@@ -114,13 +117,7 @@ struct ImageSourcesSection: View {
     // ⌫ removes the selected source, asking first as − does.
     .onDeleteCommand { removeSelected() }
     // Folders dragged in from Finder; anything else is ignored.
-    .dropDestination(for: URL.self) { urls, _ in
-      let folders = urls.filter { url in
-        (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true
-      }
-      for folder in folders { chose(folder, for: .add) }
-      return !folders.isEmpty
-    }
+    .dropDestination(for: URL.self) { urls, _ in return addDropped(urls) }
     .accessibilityIdentifier("imageSources")
   }
 
@@ -163,6 +160,16 @@ struct ImageSourcesSection: View {
   /// Room for every row, up to five before the list scrolls.
   private var listHeight: CGFloat {
     CGFloat(min(max(library.sources.count, 1), 5)) * 48 + 4
+  }
+
+  /// Folders dragged in from Finder, onto the list or the empty prompt
+  /// [D-empty-sources-add]; anything else is ignored.
+  private func addDropped(_ urls: [URL]) -> Bool {
+    let folders = urls.filter { url in
+      (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true
+    }
+    for folder in folders { chose(folder, for: .add) }
+    return !folders.isEmpty
   }
 
   private var isConfirmingRemoval: Binding<Bool> {
