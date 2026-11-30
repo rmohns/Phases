@@ -9,7 +9,7 @@ and Phases switches between them at the right time, with a crossfade.
 
 It's a personal project and still in active development.
 
-![The Phases window, editing a Dusk phase that starts an hour before dusk and picks randomly from selected images](docs/images/phases-window-dark-phase-edit_67.png)
+![The Phases window, editing a Phase](docs/images/phases-editor.png)
 
 ## What it does
 
@@ -35,7 +35,7 @@ Phases lives in the menu bar. Everything else is in one window, opened from
 the menu. While that window is open, Phases shows a Dock icon, appears in ⌘Tab, 
 and has a normal menu bar with Quit.
 
-![The Phases settings window, showing image sources, transition options, and location info for dusk and day time lookup](docs/images/phases-window-light-settings.png)
+![Phases settings window](docs/images/phases-settings.png)
 
 ### Non-goals
 - Phases is not a wallpaper library.
