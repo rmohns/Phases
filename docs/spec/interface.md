@@ -261,6 +261,12 @@ extras don't show them. No global hotkey.
     for its search field. From draft 70 it holds **Welcome to Phases**
     `[D-welcome-help-item]`. From draft 73, **Phases on GitHub** below
     it `[D-github-help-item]`.
+  - *Why:* Quit belongs in the app menu, like every Mac app (author,
+    2026-10-29). Replaces `[D-quit-in-window]` (draft 24 and earlier: a
+    hidden ⌘Q button in the window plus a Quit Phases button in Settings,
+    because an accessory app has no app menu).
+  - With the window closed there's no menu bar of Phases' own, so quitting
+    means opening the window first, as before.
 - `[D-github-help-item]` **Help › Phases on GitHub opens
   https://github.com/rmohns/Phases** in the default browser. It sits
   below Welcome to Phases, with no separator and no keyboard shortcut,
@@ -268,12 +274,6 @@ extras don't show them. No global hotkey.
   - *Why:* the project's home page (README, issues) is one click from
     the app, in the menu where people look for help (author,
     2026-11-30).
-  - *Why:* Quit belongs in the app menu, like every Mac app (author,
-    2026-10-29). Replaces `[D-quit-in-window]` (draft 24 and earlier: a
-    hidden ⌘Q button in the window plus a Quit Phases button in Settings,
-    because an accessory app has no app menu).
-  - With the window closed there's no menu bar of Phases' own, so quitting
-    means opening the window first, as before.
 - `[D-quit-confirm]` **Quit Phases (⌘Q) asks first,** because with a Dock
   icon, ⌘Q looks like "close this app", and it's easy to forget that
   Phases keeps working from the menu bar. An alert:
