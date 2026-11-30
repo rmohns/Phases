@@ -106,7 +106,7 @@ public final class PhasesApp {
 
   /// The value for `-PhasesUITestImages`: the bare path for one folder, an
   /// old-style plist array `("<path 1>", "<path 2>")` for several.
-  private static func imagesArgument(for folders: [URL]) -> String {
+  nonisolated static func imagesArgument(for folders: [URL]) -> String {
     let paths = folders.map { $0.path(percentEncoded: false) }
     guard paths.count != 1 else { return paths[0] }
     let quoted = paths.map {
@@ -300,7 +300,7 @@ public final class PhasesApp {
   /// `PHASES_APP`, or the newest Debug build Bitrig made for this project,
   /// by the time in its folder's name, refused unless its build number
   /// matches the project's [D-ui-test-build-pick].
-  private static func appURL() throws -> URL {
+  public static func appURL() throws -> URL {
     if let path = ProcessInfo.processInfo.environment["PHASES_APP"] {
       print("Testing \(path) (PHASES_APP; not checked)")
       return URL(filePath: path, directoryHint: .isDirectory)

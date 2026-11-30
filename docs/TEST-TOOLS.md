@@ -30,6 +30,8 @@ Used by both groups. Reference, not steps.
     `… key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl]` (period and the Escape and Return keys from 2026-11-28, for `[D-cancel-keys]`; W from 2026-11-29, so ⌘W can close the window for `[D-first-close-tip]`; modifiers are pressed
     around the key `[D-input-modifier-keys]`), and `… flags`, which sends
     no input and prints the modifiers the system reads as held.
+  - From 2026-11-30, `… photos-library` and `… launch`, which send no
+    input either: a test-mode copy to look at `[D-review-launch]`.
   - From 2026-11-25 (Phase editor checks): `… wheel <x> <y> <lines>`, a
     mouse wheel's line scroll, vertical only; and `… swipe <x> <y>
     <pixels>`, a sideways two-finger swipe (continuous pixel deltas with
@@ -325,6 +327,52 @@ neither can leak into normal use.
       hand.
   - *Cost:* while tests run, two Phases icons can show in the menu bar.
 
+### Review launches
+
+- `[D-review-launch]` **A test-mode copy for a person to look at, from
+  one command** (author, 2026-11-30). Two `phases-drive` commands, run
+  from `UITests/`:
+  - `swift run phases-drive photos-library` makes the fake Photos
+    library `[D-fake-photos]` afresh and prints its path:
+    `~/Library/Caches/PhasesUITests/Phases UI Test Photos Library`. It's
+    the UI tests' own (`TestImages.Photos`): `Beach` (3 images),
+    `Mountains` (2), a folder `Trips` holding `Iceland` (2) and `Japan`
+    (1), `Empty` (none), and the shared album `Family` (2), each image a
+    plain colored tile. One definition serves both, so the tests' counts
+    and what a reviewer sees can't drift apart.
+  - `swift run phases-drive launch [options]` launches a new copy of the
+    newest Debug build in test mode `[D-ui-test-mode]`, picked and
+    checked the way the UI tests pick theirs `[D-ui-test-build-pick]`
+    (the build number must match the project's), or the build given by
+    `--app <path>`. Options:
+    - `--new-user`: what a new user has: a first launch (the window
+      opens with the welcome sheet), no image sources, and the fake
+      Photos library.
+    - `--first-launch`, `--no-images`, `--photos`: each part on its own.
+      Without `--no-images`, the copy starts with the UI tests' folder
+      of 60 images as its source.
+  - **It drives nothing:** no accessibility, no mouse or keyboard, no
+    waiting for the window. So it isn't a hands-on check
+    `[D-hands-on-checks]`, and needs no go-ahead; driving the copy
+    afterward is.
+  - **It waits until the copy quits.** Around the copy's life it records,
+    clears and restores the window layout keys, as the UI tests do
+    (`[D-ui-test-mode]`, AppKit's saved layout). From Bitrig's shell that
+    probably doesn't reach a sandboxed build's settings
+    (`[Q-container-closed-to-tests]`, 2026-11-30 addition).
+  - Test mode only: the fake library is never read outside it, and test
+    mode never touches the real wallpaper. A check that needs album
+    images on the real wallpaper would need a new switch; not wanted for
+    now (author, 2026-11-30).
+  - Like any test-mode launch, the copy has its own settings, erased at
+    each launch, and a second Phases icon shows in the menu bar while
+    the author's Phases runs.
+  - *Why:* reviewing onboarding (2026-11-30) took a hand-typed `open`
+    command with three launch arguments, and the first try left out the
+    fake Photos library, so the empty grid offered only Add Folder… and
+    the author couldn't tell whether that was a bug. The library existed
+    only as a side effect of a UI test run.
+
 ## Tools
 
 - `[Q-system-events-ax]` **System Events (AppleScript) doesn't report
@@ -429,6 +477,19 @@ neither can leak into normal use.
   team. Shapes `[D-debug-test-folder]`. Record: EXPERIMENTS.md
   `[X-ui-tests-sandboxed]` (promoted from `[L-ui-tests-sandboxed]`,
   2026-11-24).
+  - *Added 2026-11-30 (Claude):* reading goes no better. From Bitrig's
+    shell, with Claude Code's shell sandbox on or off, `defaults read
+    com.robertmohns.phases <key>` says the domain isn't found and
+    `~/Library/Preferences/com.robertmohns.phases.plist` is empty, while
+    the container exists (*verified*). So the UI tests' `SavedLayout`,
+    which records, clears and restores the window frame and sidebar keys
+    through the same preferences calls, probably reads and writes that
+    empty file, not the container the sandboxed app reads (*inferred*,
+    not tested). If so, a test-mode copy's window frame can land in the
+    author's real settings. Not checked; the 2026-10-29 sidebar incident
+    the keys guard against was before the sandbox. `[D-review-launch]`
+    uses the same `SavedLayout`, so it's no better or worse. GitHub
+    issue #54.
 
 - `[Q-launch-activate-refused]` **A menu bar app launched in the
   background can't bring itself to the front with `NSApp.activate()`
