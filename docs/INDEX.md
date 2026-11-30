@@ -44,7 +44,7 @@ tests"). Line numbers are as of the last run.
 | `[D-display-tabs-visibility]` | spec/displays.md:73 "Per-display images" | The tab row shows when more than one display is connected | DisplayTabs.swift, PhaseEditorRulesTests.swift |
 | `[D-display-tabs]` | spec/displays.md:21 "Per-display images" | The phase editor picks a display with a row of display tabs | DisplayTabs.swift, DisplayTabsRow.swift, PhaseEditor.swift, PhaseEditorRulesTests.swift, WallpaperScheduler.swift |
 | `[D-display-uuid]` | spec/displays.md:108 "Display identity" | Displays are identified by their hardware UUID, so settings survive unplugging, reconnecting, and rearranging | DisplayIdentity.swift |
-| `[D-doc-check]` | TESTING.md:219 "Rules" | A unit test checks the docs' tags and references, and keeps `docs/INDEX.md` current | DocIndex.swift |
+| `[D-doc-check]` | TESTING.md:229 "Rules" | A unit test checks the docs' tags and references, and keeps `docs/INDEX.md` current | DocIndex.swift |
 | `[D-dock-while-open]` | spec/interface.md:142 "Dock icon and app menu" | Phases shows a Dock icon, and appears in the ⌘Tab switcher, only while its window is open | DockPresence.swift, FirstCloseTip.swift, OpenPhasesWindow.swift, PhasesApp.swift, WindowLayoutConfigurator.swift |
 | `[D-duplicate-phase]` | spec/window.md:277 "Phases window (one window for everything)" | Duplicate makes a copy of a phase | Phase.swift, PhaseEditorRulesTests.swift, PhaseTests.swift, PhasesWindow.swift, WallpaperScheduler.swift |
 | `[D-editor-checks]` | testing/phase-editor-checks.md:11 "Phase editor checks (draft 63)" | The redesigned phase editor is checked by hand before it merges | PhaseEditorTests.swift |
@@ -63,7 +63,7 @@ tests"). Line numbers are as of the last run.
 | `[D-grid-one-tab-stop]` | spec/image-library.md:332 "Image library" | Keyboard: the thumbnail grid is one Tab stop | FocusTests.swift, GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageSourcesTests.swift, PhotosProvider.swift, PhotosSourcesTests.swift |
 | `[D-grid-release-on-close]` | spec/image-library.md:377 "Image library" | Closing the Phases window releases the grid's thumbnails | FocusTests.swift, PhasesWindow.swift, WindowLayoutConfigurator.swift |
 | `[D-grid-selection-look]` | spec/image-library.md:211 "Image library" | A selected image sits on a tinted plate, and nothing in the grid moves when the selection changes | ImageGrid.swift |
-| `[D-hands-on-checks]` | TESTING.md:252 "Hands-on checks" | Every check that drives the mouse and keyboard or touches the real wallpaper is a hands-on check, and any one of them can run on its own | main.swift |
+| `[D-hands-on-checks]` | TESTING.md:262 "Hands-on checks" | Every check that drives the mouse and keyboard or touches the real wallpaper is a hands-on check, and any one of them can run on its own | main.swift |
 | `[D-hardened-runtime]` | spec/project.md:35 "Project and bundle ID" | Phases is built with the Hardened Runtime |  |
 | `[D-icon-from-bundle]` | spec/window.md:44 "Phases window (one window for everything)" | Phases draws its own icon from the file in its app bundle | BundleAppIcon.swift, PhasesWindow.swift, WelcomeSheet.swift |
 | `[D-image-header]` | spec/phase-editor.md:238 "Phase editor" | The image header pins to the top of the editor while the grid scrolls | ImageGrid.swift, ImageHeader.swift, PhaseEditor.swift, PhaseEditorTests.swift |
@@ -72,7 +72,7 @@ tests"). Line numbers are as of the last run.
 | `[D-initial-focus-sidebar]` | spec/window.md:317 "Phases window (one window for everything)" | The sidebar list has keyboard focus when the window opens | FocusTests.swift, PhasesApp.swift, PhasesWindow.swift |
 | `[D-input-click-state]` | TEST-TOOLS.md:132 "Input driver" | Mouse down, up and drag carry click state 1, a single click, the way a mouse sends them | SyntheticInput.swift |
 | `[D-input-driver]` | TEST-TOOLS.md:23 "Input driver" | All mouse and keyboard driving goes through `PhasesUIDriver`'s `SyntheticInput` | Package.swift, SyntheticInput.swift, main.swift |
-| `[D-input-lands]` | TESTING.md:281 "Hands-on checks" | Prove the input landed before trusting a result | main.swift |
+| `[D-input-lands]` | TESTING.md:291 "Hands-on checks" | Prove the input landed before trusting a result | main.swift |
 | `[D-input-modifier-keys]` | TEST-TOOLS.md:54 "Input driver" | A modifier is pressed as a key of its own, down before the key it modifies and up after it, the way a keyboard sends it | SyntheticInput.swift |
 | `[D-keep-display-settings]` | spec/displays.md:126 "Display identity" | Saved display settings are never pruned | PhaseEditorRulesTests.swift, WallpaperScheduler.swift |
 | `[D-links-outside-refused]` | spec/sandbox.md:155 "What changes inside the sandbox" | Links and aliases that point outside the source folder can't be read in the sandbox | FolderScan.swift, FolderScanTests.swift, ImageLibrary.swift |
@@ -161,8 +161,8 @@ tests"). Line numbers are as of the last run.
 | `[D-test-outside-change-now]` | TEST-TOOLS.md:279 "Launch arguments" | pause as if the wallpaper had just been changed in System Settings, at any moment, when the test posts the distributed notification `Phas… | PauseBannerTests.swift, PhasesApp.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-test-paused-by-outside-change]` | TEST-TOOLS.md:271 "Launch arguments" | start paused as if the wallpaper had just been changed in System Settings, when launched with `-PhasesUITestPausedByOutsideChange YES` as… | PhasesApp.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-test-photo-cache-files]` | TEST-TOOLS.md:305 "Launch arguments" | start the test photo cache with `<n>` placeholder files of 1 MB each, as if just fetched, when launched with `-PhasesUITestPhotoCacheFile… | CancelKeysTests.swift, PhasesApp.swift, PhotoCache.swift, UITestMode.swift, WallpaperScheduler.swift |
-| `[D-tests-carry-tags]` | TESTING.md:216 "Rules" | Tests for a tagged decision carry its tag |  |
-| `[D-tests-unhosted]` | TESTING.md:205 "Rules" | The tests never launch Phases | GridOutline.swift, LowMemoryNote.swift, Package.swift, PauseReason.swift, ReduceMotionNote.swift, SystemWallpaperCheck.swift |
+| `[D-tests-carry-tags]` | TESTING.md:226 "Rules" | Tests for a tagged decision carry its tag |  |
+| `[D-tests-unhosted]` | TESTING.md:215 "Rules" | The tests never launch Phases | GridOutline.swift, LowMemoryNote.swift, Package.swift, PauseReason.swift, ReduceMotionNote.swift, SystemWallpaperCheck.swift |
 | `[D-ui-menubar-wide]` | testing/interface-tests.md:107 "How the tests work" | Phases' menu bar item is only clicked on a display at least 1200 points wide | PhasesApp.swift |
 | `[D-ui-test-build-pick]` | testing/interface-tests.md:70 "How the tests work" | The UI tests launch the newest Bitrig Debug build, by the time in its folder's name, and refuse it unless its build number matches the pr… | BuildPick.swift, BuildPickTests.swift, PhasesApp.swift |
 | `[D-ui-test-ids]` | testing/interface-tests.md:117 "How the tests work" | Controls the tests use carry accessibility identifiers | CancelKeysTests.swift, DisplayTabsRow.swift, GridCollapseTests.swift, ImageGrid.swift, ImageHeader.swift, ImageSourcesSection.swift, PauseBanner.swift, PhaseNameRow.swift, PhasesApp.swift, PhasesWindow.swift, SettingsView.swift |

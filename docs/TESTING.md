@@ -40,6 +40,16 @@ author's yes.
 The table's order is by time taken, nothing more: no check includes or
 outranks another.
 
+**Ad-hoc looks at a test copy** (from 2026-11-30). Outside any check, to
+see what a new user sees or try something by hand without touching the
+author's own Phases, two commands from `UITests/` do the setup:
+`swift run phases-drive launch --new-user` starts a fresh test-mode copy
+of the newest build (first launch, no image sources, the fake Photos
+library), and `swift run phases-drive photos-library` makes that fake
+library afresh. They send no input, so they need no yes; driving the
+copy afterward does. Options and details: TEST-TOOLS.md
+`[D-review-launch]`.
+
 ## Unit tests
 
 ### What they are
