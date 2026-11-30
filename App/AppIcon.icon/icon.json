@@ -1,6 +1,7 @@
 {
   "features" : [
-    "refractivity"
+    "refractivity",
+    "specular-location"
   ],
   "fill" : {
     "automatic-gradient" : "srgb:0.01961,0.11765,0.24314,1.00000"
@@ -8,7 +9,7 @@
   "groups" : [
     {
       "blur-material" : null,
-      "hidden" : false,
+      "hidden" : true,
       "layers" : [
         {
           "glass-specializations" : [
@@ -24,7 +25,7 @@
               "value" : false
             }
           ],
-          "hidden" : true,
+          "hidden" : false,
           "image-name" : "luna-crescent 2.svg",
           "name" : "luna-crescent 2",
           "opacity-specializations" : [
@@ -38,6 +39,7 @@
           ]
         }
       ],
+      "name" : "Luna-Crescent",
       "opacity-specializations" : [
         {
           "value" : 0.8
@@ -63,7 +65,15 @@
       }
     },
     {
-      "blur-material" : null,
+      "blur-material-specializations" : [
+        {
+          "value" : 0.04
+        },
+        {
+          "appearance" : "tinted",
+          "value" : 0.37
+        }
+      ],
       "hidden" : false,
       "layers" : [
         {
@@ -118,6 +128,7 @@
           ]
         }
       ],
+      "name" : "Luna",
       "opacity-specializations" : [
         {
           "value" : 0.9
@@ -128,22 +139,41 @@
         }
       ],
       "refractivity" : {
-        "depth" : 0,
+        "depth" : 0.4934375,
         "enabled" : true,
-        "strength" : 0
+        "strength" : 0.5792578125
       },
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
-      },
-      "specular" : true,
+      "shadow-specializations" : [
+        {
+          "value" : {
+            "kind" : "neutral",
+            "opacity" : 0.5
+          }
+        },
+        {
+          "appearance" : "tinted",
+          "value" : {
+            "kind" : "neutral",
+            "opacity" : 1.5
+          }
+        }
+      ],
+      "specular-specializations" : [
+        {
+          "value" : true
+        },
+        {
+          "appearance" : "tinted",
+          "value" : true
+        }
+      ],
       "translucency" : {
         "enabled" : true,
         "value" : 0.3
       }
     },
     {
-      "blur-material" : null,
+      "blur-material" : 0.5,
       "layers" : [
         {
           "image-name" : "crescents.svg",
@@ -154,39 +184,16 @@
               "value" : 0.77
             }
           ]
-        }
-      ],
-      "opacity-specializations" : [
-        {
-          "value" : 0.9
         },
-        {
-          "appearance" : "tinted",
-          "value" : 0.8
-        }
-      ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
-      },
-      "specular" : true,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.3
-      }
-    },
-    {
-      "blur-material" : 0.5,
-      "layers" : [
         {
           "blend-mode" : "lighten",
           "glass" : false,
-          "hidden" : true,
+          "hidden" : false,
           "image-name" : "bg oval.svg",
           "name" : "bg oval",
           "opacity-specializations" : [
             {
-              "value" : 1
+              "value" : 0.7
             },
             {
               "appearance" : "tinted",
@@ -207,13 +214,120 @@
           ]
         }
       ],
+      "name" : "Crescents and Oval",
+      "opacity-specializations" : [
+        {
+          "value" : 0.9
+        },
+        {
+          "appearance" : "tinted",
+          "value" : 0.8
+        }
+      ],
+      "refractivity" : {
+        "depth" : 0.42046874999999995,
+        "enabled" : true,
+        "strength" : 0.092734375
+      },
+      "shadow-specializations" : [
+        {
+          "value" : {
+            "kind" : "neutral",
+            "opacity" : 0.5
+          }
+        },
+        {
+          "appearance" : "tinted",
+          "value" : {
+            "kind" : "neutral",
+            "opacity" : 1.7
+          }
+        }
+      ],
+      "specular" : "inside",
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    },
+    {
+      "blend-mode-specializations" : [
+        {
+          "appearance" : "dark",
+          "value" : "plus-lighter"
+        }
+      ],
+      "blur-material-specializations" : [
+        {
+          "value" : 0.5
+        },
+        {
+          "appearance" : "tinted",
+          "value" : null
+        }
+      ],
+      "layers" : [
+        {
+          "image-name" : "stars captain!.svg",
+          "name" : "stars captain!",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -35,
+              -11
+            ]
+          }
+        },
+        {
+          "blend-mode" : "lighten",
+          "glass" : false,
+          "hidden" : true,
+          "image-name" : "bg oval.svg",
+          "name" : "bg oval",
+          "opacity-specializations" : [
+            {
+              "value" : 0.7
+            },
+            {
+              "appearance" : "tinted",
+              "value" : 0.34
+            }
+          ],
+          "position-specializations" : [
+            {
+              "idiom" : "macOS",
+              "value" : {
+                "scale" : 1.04,
+                "translation-in-points" : [
+                  0,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "lighting-specializations" : [
+        {
+          "appearance" : "dark",
+          "value" : "combined"
+        },
+        {
+          "appearance" : "tinted",
+          "value" : "individual"
+        }
+      ],
       "opacity-specializations" : [
         {
           "value" : 0.7
         },
         {
-          "appearance" : "tinted",
+          "appearance" : "dark",
           "value" : 0.9
+        },
+        {
+          "appearance" : "tinted",
+          "value" : 1
         }
       ],
       "refractivity" : {
@@ -225,10 +339,34 @@
         "kind" : "neutral",
         "opacity" : 0.5
       },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.3
-      }
+      "specular-specializations" : [
+        {
+          "value" : "outside"
+        },
+        {
+          "appearance" : "dark",
+          "value" : "outside"
+        },
+        {
+          "appearance" : "tinted",
+          "value" : false
+        }
+      ],
+      "translucency-specializations" : [
+        {
+          "value" : {
+            "enabled" : true,
+            "value" : 0.3
+          }
+        },
+        {
+          "appearance" : "dark",
+          "value" : {
+            "enabled" : true,
+            "value" : 0.3
+          }
+        }
+      ]
     }
   ],
   "supported-platforms" : {
