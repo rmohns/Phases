@@ -259,7 +259,15 @@ extras don't show them. No global hotkey.
     2026-10-29).
   - **Help:** no "Phases Help" item; there's no help book. The menu stays
     for its search field. From draft 70 it holds **Welcome to Phases**
-    `[D-welcome-help-item]`.
+    `[D-welcome-help-item]`. From draft 73, **Phases on GitHub** below
+    it `[D-github-help-item]`.
+- `[D-github-help-item]` **Help › Phases on GitHub opens
+  https://github.com/rmohns/Phases** in the default browser. It sits
+  below Welcome to Phases, with no separator and no keyboard shortcut,
+  and leaves the Phases window as it is.
+  - *Why:* the project's home page (README, issues) is one click from
+    the app, in the menu where people look for help (author,
+    2026-11-30).
   - *Why:* Quit belongs in the app menu, like every Mac app (author,
     2026-10-29). Replaces `[D-quit-in-window]` (draft 24 and earlier: a
     hidden ⌘Q button in the window plus a Quit Phases button in Settings,

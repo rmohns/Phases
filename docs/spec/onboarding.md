@@ -109,8 +109,10 @@ Draft 70 (author, 2026-11-29; branch archived as the tag
     takes the user straight there.
 - `[D-welcome-help-item]` **Help › Welcome to Phases shows the sheet
   again,** opening the window first if it's closed (as "Open Phases…"
-  does `[D-reopen-shows-window]`). It's the Help menu's only item,
-  above the search field macOS puts there `[D-app-menu]`. The sheet
+  does `[D-reopen-shows-window]`). It's the Help menu's first item,
+  above the search field macOS puts there `[D-app-menu]` (its only
+  item through draft 72; from draft 73 Phases on GitHub follows it
+  `[D-github-help-item]`). The sheet
   behaves the same as on a first launch, and its checkbox starts
   ticked if Launch at Login is already on; unticking it there doesn't
   turn Launch at Login off (that's done in Settings).
