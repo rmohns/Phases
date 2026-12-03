@@ -37,15 +37,15 @@ func withPhases(
 /// minimum the divider can't move right at all. Aims for 1000 pt, narrower
 /// on a narrow screen (a portrait monitor, say), and throws if the screen
 /// can't fit 870.
-/// `SavedLayout.setWindowSize` puts the window 100 pt in from the left of
-/// the main screen's visible frame, so that much is taken off.
+/// Test mode puts the window 100 pt in from the left of the main display's
+/// visible frame [D-test-window-layout], so that much is taken off.
 let sidebarLimitsWindowWidth: CGFloat = 870
 
 @MainActor
 func sidebarLimitsWindowSize() throws -> CGSize {
   let needed = sidebarLimitsWindowWidth
   let preferred: CGFloat = 1000
-  guard let screen = NSScreen.main?.visibleFrame else {
+  guard let screen = NSScreen.screens.first?.visibleFrame else {
     throw UITestFailure("No main screen to size the window for.")
   }
   let room = screen.width - 100

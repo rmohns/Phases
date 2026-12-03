@@ -40,6 +40,12 @@ enum UITestMode {
   /// is on.
   static let photoCacheFiles: Int = isOn ? max(0, UserDefaults.standard.integer(forKey: "PhasesUITestPhotoCacheFiles")) : 0
 
+  /// [D-test-window-layout] The window size a test asked for with
+  /// `-PhasesUITestWindowSize <width>x<height>` (points, e.g. `1000x700`),
+  /// or nil for the default. Ignored outside test mode.
+  static let windowSize: CGSize? = isOn
+    ? TestWindowLayout.parseSize(UserDefaults.standard.string(forKey: "PhasesUITestWindowSize")) : nil
+
   /// The harness's image folders, from `-PhasesUITestImages <path>` or a
   /// list, `-PhasesUITestImages '("<path 1>", "<path 2>")'`, in that order
   /// [D-image-sources].

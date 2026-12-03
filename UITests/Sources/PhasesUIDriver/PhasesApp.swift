@@ -7,11 +7,9 @@ import ApplicationServices
 public final class PhasesApp {
   public let running: NSRunningApplication
   public let app: AXNode
-  private let savedLayout: SavedLayout
 
-  private init(running: NSRunningApplication, savedLayout: SavedLayout) {
+  private init(running: NSRunningApplication) {
     self.running = running
-    self.savedLayout = savedLayout
     app = .application(pid: running.processIdentifier)
   }
 
@@ -25,7 +23,9 @@ public final class PhasesApp {
   /// so a test can set things up from the menu before it first opens.
   /// `pausedByOutsideChange` starts it paused by a System Settings change
   /// [D-test-paused-by-outside-change]; `windowSize` makes the window open
-  /// at that size instead of the default. `photosLibrary` is the fake
+  /// at that size instead of the default (`-PhasesUITestWindowSize`),
+  /// 100 pt in from the left and 50 pt down from the top of the main
+  /// display, shrunk to fit [D-test-window-layout]. `photosLibrary` is the fake
   /// Photos library's folder (`-PhasesUITestPhotos`) and `photosDenied`
   /// makes it refuse access (`-PhasesUITestPhotosDenied YES`)
   /// [D-fake-photos]; both are off unless a test asks. `memoryGB` makes
@@ -64,6 +64,17 @@ public final class PhasesApp {
     if firstLaunch {
       configuration.arguments += ["-PhasesUITestFirstLaunch", "YES"]
     }
+    // [D-diagnostics-switch] `PHASES_DIAGNOSTICS=1 swift test` turns on
+    // the test copy's diagnostics; the shell can't reach its settings to
+    // switch them on there [Q-container-closed-to-tests].
+    if ProcessInfo.processInfo.environment["PHASES_DIAGNOSTICS"] == "1" {
+      configuration.arguments += ["-PhasesDiagnostics", "YES"]
+    }
+    // [D-test-window-layout] Phases sizes its own window in test mode and
+    // keeps AppKit's saved layout off the real settings.
+    if let windowSize {
+      configuration.arguments += ["-PhasesUITestWindowSize", "\(Int(windowSize.width))x\(Int(windowSize.height))"]
+    }
     if let memoryGB {
       configuration.arguments += ["-PhasesUITestMemoryGB", "\(memoryGB)"]
     }
@@ -75,20 +86,8 @@ public final class PhasesApp {
       if photosDenied { configuration.arguments += ["-PhasesUITestPhotosDenied", "YES"] }
     }
     let url = try appURL()
-    let appID = Bundle(url: url)?.bundleIdentifier ?? ""
-    // [D-ui-test-mode] AppKit keeps the window frame and sidebar layout in
-    // the normal settings, outside test mode's store. Clear them so every
-    // launch starts from the defaults, and put the author's back on quit.
-    let savedLayout = SavedLayout.clear(for: appID)
-    if let windowSize { SavedLayout.setWindowSize(windowSize, for: appID) }
-    let running: NSRunningApplication
-    do {
-      running = try await NSWorkspace.shared.openApplication(at: url, configuration: configuration)
-    } catch {
-      savedLayout.restore()
-      throw error
-    }
-    let phases = PhasesApp(running: running, savedLayout: savedLayout)
+    let running = try await NSWorkspace.shared.openApplication(at: url, configuration: configuration)
+    let phases = PhasesApp(running: running)
     guard opensWindow else { return phases }
     do {
       if !firstLaunch { try await phases.openWindowFromMenuBar() }
@@ -115,15 +114,14 @@ public final class PhasesApp {
     return "(" + quoted.joined(separator: ", ") + ")"
   }
 
-  /// Force-quits (nothing to save in test mode), waits for the process to
-  /// end, then restores the author's window layout.
+  /// Force-quits (nothing to save in test mode) and waits for the process
+  /// to end.
   public func quit() {
     running.forceTerminate()
     let deadline = Date().addingTimeInterval(5)
     while !running.isTerminated, Date() < deadline {
       RunLoop.current.run(until: Date().addingTimeInterval(0.05))
     }
-    savedLayout.restore()
   }
 
   /// Closes the window with its close button. Phases then hands focus to

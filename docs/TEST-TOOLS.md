@@ -313,18 +313,51 @@ neither can leak into normal use.
     Cancel. The app is sandboxed, so the test can't put files in its
     cache itself (`[D-cancel-keys]`, Claude, 2026-11-28; approved by the
     author, 2026-11-28).
-  - AppKit's own saved window frame and sidebar layout live in the normal
-    settings, outside the separate store. The UI tests record both before
-    each launch, clear them so the test starts from the defaults, and put
-    them back after quitting. A test can ask for a window size instead
-    of the default; the harness then saves that frame in place of the
-    cleared one before launch, and the same restore puts the author's
-    back (added 2026-11-07, author's request, for the pause banner's
-    line wrap).
-    - *Why:* on 2026-10-29 a revert-and-check run collapsed the sidebar,
-      AppKit saved that, and the author's own Phases window would have
-      opened with no sidebar and no way to reopen it. The key was reset by
-      hand.
+  - `[D-test-window-layout]` keep AppKit's saved window frame and
+    sidebar layout off the real settings, and open the window at a known
+    size (draft 74, GitHub issues #50 and #54). AppKit keeps both in the
+    app's normal settings (`NSWindow Frame phases`, `NSSplitView Subview
+    Frames phases, SidebarNavigationSplitView`), outside the separate
+    store. When the window first opens, test-mode Phases itself:
+    - turns off the window's frame autosave and the split view's
+      autosave, so nothing the test does to the window is saved; the
+      split view's is cleared again on every resize, in case SwiftUI
+      rebuilds it `[Q-split-item-rewrite]`;
+    - sets the window to the size given by `-PhasesUITestWindowSize
+      <width>x<height>` (points, e.g. `1000x700`), or to the window's
+      default 960 × 680 without it, placed 100 pt in from the left and
+      50 pt down from the top of the main display's visible frame (the
+      one with the menu bar), shrunk to fit. Pure math in
+      `TestWindowLayout`, unit-tested;
+    - opens the sidebar at its default 240 pt `[D-sidebar-width]`, not
+      the author's saved width.
+    - With diagnostics on, the `sidebar` category logs the saved layout
+      keys as found at open and after each resize (`test layout: …`), so
+      a run can show they didn't change. `PHASES_DIAGNOSTICS=1 swift
+      test …` makes the harness launch its copies with `-PhasesDiagnostics
+      YES`, since the shell can't switch diagnostics on in the container
+      `[Q-container-closed-to-tests]`.
+    - The harness passes `windowSize:` as `-PhasesUITestWindowSize` and
+      touches no settings itself. `[D-review-launch]` copies get the same
+      protection, at the default size.
+    - *Why:* the harness used to record, clear, and restore the two keys
+      from outside (`SavedLayout`, below), but since the sandbox (draft
+      58) it can't reach the app's settings in its container
+      `[Q-container-closed-to-tests]`: a test's `windowSize` was ignored
+      (#50: asked 1000 × 1104, got 751 × 645) and the protection was
+      probably gone (#54). Only the app can reach its own settings.
+    - *Replaced* (drafts up to 73): AppKit's own saved window frame and
+      sidebar layout live in the normal settings, outside the separate
+      store. The UI tests record both before each launch, clear them so
+      the test starts from the defaults, and put them back after
+      quitting. A test can ask for a window size instead of the default;
+      the harness then saves that frame in place of the cleared one
+      before launch, and the same restore puts the author's back (added
+      2026-11-07, author's request, for the pause banner's line wrap).
+    - *Why (still holds):* on 2026-10-29 a revert-and-check run collapsed
+      the sidebar, AppKit saved that, and the author's own Phases window
+      would have opened with no sidebar and no way to reopen it. The key
+      was reset by hand.
   - *Cost:* while tests run, two Phases icons can show in the menu bar.
 
 ### Review launches
@@ -355,10 +388,11 @@ neither can leak into normal use.
     waiting for the window. So it isn't a hands-on check
     `[D-hands-on-checks]`, and needs no go-ahead; driving the copy
     afterward is.
-  - **It waits until the copy quits.** Around the copy's life it records,
-    clears and restores the window layout keys, as the UI tests do
-    (`[D-ui-test-mode]`, AppKit's saved layout). From Bitrig's shell that
-    probably doesn't reach a sandboxed build's settings
+  - **It waits until the copy quits.** The copy keeps its window layout
+    off the real settings itself `[D-test-window-layout]` (draft 74).
+    Until then the command recorded, cleared and restored the layout
+    keys around the copy's life, as the UI tests did, which from Bitrig's
+    shell probably didn't reach a sandboxed build's settings
     (`[Q-container-closed-to-tests]`, 2026-11-30 addition).
   - Test mode only: the fake library is never read outside it, and test
     mode never touches the real wallpaper. A check that needs album
@@ -490,6 +524,9 @@ neither can leak into normal use.
     the keys guard against was before the sandbox. `[D-review-launch]`
     uses the same `SavedLayout`, so it's no better or worse. GitHub
     issue #54.
+  - *Added 2026-12-03 (Claude):* `SavedLayout` is gone; test-mode Phases
+    guards its own layout keys from inside the container
+    `[D-test-window-layout]`.
 
 - `[Q-launch-activate-refused]` **A menu bar app launched in the
   background can't bring itself to the front with `NSApp.activate()`
