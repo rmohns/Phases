@@ -70,3 +70,25 @@ back any that changed.
 - The windows opened at the asked sizes: 730 × 600 and 1000 × 680
   (*verified*, app log), and the sidebar test didn't need to widen its
   window through AX (*verified*, no "The window opened …" line).
+
+## Run 3: the whole fast suite (after `2971524`)
+
+`swift test` in `UITests/`, 55 tests, 629 s, two displays online:
+54 passed (*verified*).
+
+- `selectAllSelectsBothSources` passed. It had failed since 2026-11-25
+  with Select All "outside the window" (`[L-select-all-outside-window]`);
+  with the window now opening at a known 960 × 680, it's in reach
+  (*verified* once; that the window size was the cause fits but isn't
+  proven).
+- `shiftClickRangeSkipsCollapsedImages` (#51) passed at 960 × 900. Run
+  alone first at 960 × 680, it failed with Test Image 01's tile at
+  y 811–907.5, outside the window (*verified*); at 960 × 900 it passed,
+  and with `GridOutline.range` broken locally (every image, collapsed
+  or not) it failed on both expectations (*verified*), so it still
+  guards the rule.
+- `noSourcesHidesTheEmptyHeader` failed: the image header was there.
+  The test's own comment says it assumes one display, and with two the
+  header holds the display tabs `[D-display-tabs-visibility]`, so the
+  app did what the spec says (*inferred* from the spec, not looked at on
+  screen). The test now runs only with one display.
