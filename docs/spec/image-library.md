@@ -330,6 +330,20 @@ in detail: [photos.md](photos.md).
     symlink or alias inside the source into the granted folder
     (*hypothesis*: the sandbox checks the resolved path, so it should).
     Hands-on check pending.
+  - *Verified* 2026-12-03 by Claude, draft 75 Debug build (sandboxed),
+    in test mode on the author's Mac: a source folder in
+    `~/Library/Caches/PhasesUITests/` holding `inside.png`, a symlink to
+    it, and a symlink to `/tmp/phases-outside/outside.png`. Its row
+    read "2 images • 1 can't be read" with Grant Access…; the picker
+    opened in `phases-outside` titled "Choose the folder that holds
+    “link-outside.png”, or one above it, so Phases can read it."
+    Granting it turned the row to "3 images" with no note, and the grid
+    showed `link-outside.png`'s thumbnail. In the same launch a missing
+    source read **Not found** and `~/Pictures` (no bookmark, outside the
+    sandbox) **No permission**, each with Locate… `[D-source-problems]`
+    (screenshots seen by Claude, not kept). Not checked: a grant after a
+    relaunch (test mode doesn't save sources), undo bringing grants
+    back, Photos access off, VoiceOver.
 - The Phases window shows the library as a **thumbnail grid**, grouped under a
   heading per source (its folder's name), and under that a heading per
   subfolder when that source includes subfolders. With one source, the
