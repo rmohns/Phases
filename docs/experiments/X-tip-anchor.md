@@ -195,6 +195,21 @@ the index of experiments.
 - Still not checked: two menu bars at once (separate Spaces on), a
   hidden menu bar, the icon behind the camera housing or in the
   overflow chevron, macOS 26.
+- *Correction, same day, 16:45 (Claude):* the Cinema HD **does** have a
+  menu bar. A screenshot of its top edge shows a dimmed menu bar (the
+  inactive display's) with Music's menus, an overflow chevron («), and
+  one Phases icon, and the window list shows a 30 pt Window Server
+  window on top of each display (*verified*). So "only one menu bar"
+  and the inference that separate Spaces is off, above, were wrong;
+  `visibleFrame` not leaving room for it doesn't mean it isn't there.
+  What the runs did show, read again: with two menu bars, the tip went
+  to the one where the test copy's icon was on screen, the LG's, with
+  the pointer on either display. On the Cinema HD's bar only one Phases
+  icon fits; the two spares parked just off its top right corner fit
+  the test copy's icon being the one pushed into the overflow there
+  (*inferred*, not opened to check). So this is also a first, partial
+  look at #53's fourth point: the tip didn't point at the icon in the
+  overflow.
 
 ## Outcome
 
