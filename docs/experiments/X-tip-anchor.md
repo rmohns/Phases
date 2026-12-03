@@ -163,6 +163,39 @@ the index of experiments.
 - Still not checked: two displays at once. Tracked as GitHub issue #53
   (opened 2026-11-29).
 
+### Runs 8 and 9, 2026-12-03 16:41 (Claude, GitHub issue #53)
+
+- **Two displays online at once** (*verified*, `system_profiler` and
+  `NSScreen`): LG Ultrawide, main, 2855 × 1195 pt at (0, 0); Cinema HD,
+  portrait, 1030 × 1648 pt to its right. Debug build 74 of
+  `fix/50-54-test-window-layout`, launched with `open -n … --args
+  -PhasesUITestMode YES -PhasesUITestFirstLaunch YES -PhasesDiagnostics
+  YES`; the author's own Phases was running too, so two Phases icons
+  showed. Done while the author was away, with his go-ahead to drive
+  the mouse and keyboard (2026-12-03), each run announced with `say`.
+- **Only one menu bar:** the Cinema HD's visible frame equals its whole
+  frame, so it has no menu bar (*verified*, `NSScreen.visibleFrame`).
+  *Inferred:* "Displays have separate Spaces" is off on this Mac. So
+  #53's first question, which of two menu bars gets the tip, couldn't
+  come up; checking it needs that setting on (a logout), not done.
+- **Run 8, pointer on the LG:** Escape closed the welcome sheet and ⌘W
+  the window (both through `phases-drive`). The log listed 9
+  `NSStatusBarWindow`s: one on screen at `{{2475, 1163}, {40, 33}}`, 6
+  parked at (0, −33), and 2 at `{{3885, 1581}, {40, 33}}`, just off the
+  Cinema HD's top right corner, a new parking place for spares
+  (*measured*). The icon window picked was the one on screen, "1 of 9".
+  The tip's window was 312 × 100 at x 2322–2634, under the icon, and the
+  screenshot shows its arrow on the test copy's icon, the second of the
+  two Phases icons (*verified*). A click on that icon opened its menu
+  and the tip went away (*verified*, screenshot and window list).
+- **Run 9, pointer on the Cinema HD:** the same steps, moving the
+  pointer back to the Cinema HD (3300, 400) before ⌘W. The tip appeared
+  in the same place, under the icon on the LG's menu bar (*verified*,
+  window list; same icon window, "1 of 9").
+- Still not checked: two menu bars at once (separate Spaces on), a
+  hidden menu bar, the icon behind the camera housing or in the
+  overflow chevron, macOS 26.
+
 ## Outcome
 
 - The icon's window is an `NSStatusBarWindow` in `NSApp.windows`, among
