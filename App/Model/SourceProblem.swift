@@ -91,6 +91,6 @@ enum SourceProblem: Equatable {
   static func refusedExplanation(_ names: [String]) -> String {
     let shown = names.prefix(refusedListLimit).joined(separator: ", ")
     let more = names.count > refusedListLimit ? ", and \((names.count - refusedListLimit).formatted()) more" : ""
-    return "Phases isn't permitted to read these, so their images aren't shown: \(shown)\(more). Links and aliases that point outside the folder can't be read; move the images into the folder instead."
+    return "Phases isn't permitted to read these, so their images aren't shown: \(shown)\(more). Links and aliases that point outside the folder can't be read; use Grant Access… to let Phases read them, or move the images into the folder."
   }
 }

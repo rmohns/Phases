@@ -29,6 +29,9 @@ final class ImageLibrary {
 
   /// Where each source's folder was found at the last reload.
   @ObservationIgnored private var folderURLs: [String: URL] = [:]
+  /// [D-link-access] Each source's granted folders that resolved at the
+  /// last reload; opened whenever the source is.
+  @ObservationIgnored private var grantedURLs: [String: [URL]] = [:]
   /// Set when the saved list didn't decode, so it isn't overwritten.
   @ObservationIgnored private var isSavingBlocked = false
 
@@ -265,7 +268,11 @@ final class ImageLibrary {
         continue
       }
       // [D-follow-links] [D-scan-each-folder-once] [D-scoped-bookmarks]
-      let result = withAccess(to: folder) {
+      // [D-link-access] With the source's granted folders open too, so its
+      // links into them can be followed.
+      let granted = Self.resolveGrants(of: source)
+      grantedURLs[source.id] = granted
+      let result = withAccess(to: [folder] + granted) {
         FolderScan.scan(folder, includesSubfolders: source.includesSubfolders)
       }
       // [D-links-outside-refused] Skipped, but named, so a missing image
@@ -304,9 +311,11 @@ final class ImageLibrary {
       return await photos.thumbnail(photoID: photoID, size: size, scale: scale)
     }
     guard let url = url(for: name) else { return nil }
-    let folder = StoredImageName.source(of: name).flatMap { folderURLs[$0] }
-    let started = folder?.startAccessingSecurityScopedResource() ?? false
-    defer { if started { folder?.stopAccessingSecurityScopedResource() } }
+    // [D-scoped-bookmarks] [D-link-access] The source and its granted folders.
+    let sourceID = StoredImageName.source(of: name)
+    let scopes = (sourceID.flatMap { folderURLs[$0] }.map { [$0] } ?? []) + (sourceID.flatMap { grantedURLs[$0] } ?? [])
+    let opened = scopes.filter { $0.startAccessingSecurityScopedResource() }
+    defer { opened.forEach { $0.stopAccessingSecurityScopedResource() } }
     let request = QLThumbnailGenerator.Request(
       fileAt: url,
       size: size,
@@ -320,7 +329,9 @@ final class ImageLibrary {
   /// Runs `body` with every reachable source open [D-scoped-bookmarks],
   /// for work that reads image files, such as setting the wallpaper.
   func withAccessToAllSources<T>(_ body: () throws -> T) rethrows -> T {
-    let opened = sources.compactMap { folderURLs[$0.id] }.filter { $0.startAccessingSecurityScopedResource() }
+    // [D-link-access] Granted folders too.
+    let scopes = sources.compactMap { folderURLs[$0.id] } + sources.flatMap { grantedURLs[$0.id] ?? [] }
+    let opened = scopes.filter { $0.startAccessingSecurityScopedResource() }
     defer { opened.forEach { $0.stopAccessingSecurityScopedResource() } }
     return try body()
   }
@@ -396,6 +407,7 @@ final class ImageLibrary {
     guard let index = sources.firstIndex(where: { $0.id == id }) else { return nil }
     let source = sources.remove(at: index)
     folderURLs[id] = nil
+    grantedURLs[id] = nil
     save()
     reload()
     onSourcesChange?()
@@ -427,6 +439,45 @@ final class ImageLibrary {
     folderURLs[id] = url
     save()
     reload()
+  }
+
+  /// [D-link-access] Where Grant Access… starts: the folder holding the
+  /// first refused item's target, else the source's folder.
+  func grantStartFolder(for id: String) -> URL? {
+    guard let folder = folderURLs[id] else { return nil }
+    guard let first = refusedItems[id]?.first else { return folder }
+    return withAccess(to: folder) { FolderScan.grantStartFolder(forRefused: first, in: folder) }
+  }
+
+  /// [D-link-access] Saves `url` as one of the source's granted folders,
+  /// unless it's one already or inside one, then reloads.
+  func grantAccess(_ id: String, to url: URL) {
+    guard let index = sources.firstIndex(where: { $0.id == id }) else { return }
+    if (grantedURLs[id] ?? []).contains(where: { FolderScan.isWithin(url, $0) }) {
+      diagLog.log("source \(id, privacy: .public): \(url.lastPathComponent, privacy: .public) is already granted")
+      return
+    }
+    guard let data = Self.scopedBookmark(for: url) else { return }
+    sources[index].grantedFolders.append(data)
+    diagLog.log("source \(id, privacy: .public): granted \(url.lastPathComponent, privacy: .public)")
+    save()
+    reload()
+  }
+
+  /// [D-link-access] The granted folders whose bookmarks still lead to a
+  /// folder; one that stopped working is just not opened.
+  private static func resolveGrants(of source: ImageSource) -> [URL] {
+    source.grantedFolders.compactMap { data in
+      var isStale = false
+      guard let url = try? URL(
+        resolvingBookmarkData: data, options: [.withSecurityScope, .withoutUI, .withoutMounting],
+        bookmarkDataIsStale: &isStale
+      ) else {
+        diagLog.log("source \(source.id, privacy: .public): a granted folder's bookmark doesn't resolve")
+        return nil
+      }
+      return url
+    }
   }
 
   // MARK: - Finding folders
@@ -515,6 +566,13 @@ final class ImageLibrary {
   private func withAccess<T>(to url: URL, _ body: () throws -> T) rethrows -> T {
     let started = url.startAccessingSecurityScopedResource()
     defer { if started { url.stopAccessingSecurityScopedResource() } }
+    return try body()
+  }
+
+  /// Several scopes at once [D-link-access].
+  private func withAccess<T>(to urls: [URL], _ body: () throws -> T) rethrows -> T {
+    let opened = urls.filter { $0.startAccessingSecurityScopedResource() }
+    defer { opened.forEach { $0.stopAccessingSecurityScopedResource() } }
     return try body()
   }
 

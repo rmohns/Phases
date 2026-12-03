@@ -89,6 +89,16 @@ struct ImageSourceTests {
     #expect(sparse == [ImageSource(id: id, bookmark: nil, location: "")])
   }
 
+  /// [D-link-access] Granted folders round-trip; older lists have none.
+  @Test func grantedFoldersRoundTripAndDefaultEmpty() throws {
+    var source = ImageSource(id: id, bookmark: Data([1]), location: "~/Pictures")
+    source.grantedFolders = [Data([7, 8]), Data([9])]
+    let data = try JSONEncoder().encode([source])
+    #expect(try JSONDecoder().decode([ImageSource].self, from: data).first?.grantedFolders == [Data([7, 8]), Data([9])])
+    let old = try JSONDecoder().decode([ImageSource].self, from: Data(#"[{"id":"MGRATED2","location":"~/P"}]"#.utf8))
+    #expect(old.first?.grantedFolders == [])
+  }
+
   @Test func phaseUsesASourceThroughAnySelection() {
     var phase = Phase(name: "Morning", trigger: .clockTime(minutes: 420))
     #expect(!phase.uses(source: id))

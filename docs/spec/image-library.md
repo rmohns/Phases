@@ -221,6 +221,12 @@ in detail: [photos.md](photos.md).
   with a **Locate…** button that picks the folder again and keeps the
   source's ID, so its selections come back. Until then its images count
   as missing.
+  - Renaming a folder Phases can still reach updates its row: verified
+    2026-11-12 by the author, for a local folder while Phases ran. On a
+    file server, a renamed folder showed "Can't open" instead, and
+    Locate… brought its phase's selections back (verified, same day).
+    The bookmark doesn't follow a rename there (LEARNINGS.md
+    `[L-nas-bookmark-rename]`).
 - `[D-source-problems]` **A source that can't be opened says why** (draft
   75, GitHub issue #44). The row's short label, in place of the count,
   names the one cause Phases found; a tooltip on it says what happened and
@@ -264,8 +270,9 @@ in detail: [photos.md](photos.md).
   - A tooltip names them, by their path in the source, up to ten, then
     "and 3 more": "Phases isn't permitted to read these, so their images
     aren't shown: _link.png, Winter/old.jpg. Links and aliases that point
-    outside the folder can't be read; move the images into the folder
-    instead." VoiceOver reads the same.
+    outside the folder can't be read; use Grant Access… to let Phases
+    read them, or move the images into the folder." VoiceOver reads the
+    same.
   - The images stay out of the grid: there's nothing to show for them.
     No "can't open" tiles. *Why:* a tile per refused link would fill the
     grid with things that can't be selected or set; the row is where
@@ -277,17 +284,52 @@ in detail: [photos.md](photos.md).
     unsupported file is `[D-follow-links]`. *Why:* a broken link is the
     user's own leftover, and Finder already marks it; reporting them could
     be a later change if wanted.
-  - Granting access to a refused link's target, so its image shows, is
-    GitHub issue #40, not built yet.
+  - A **Grant Access…** button follows the note, so the images can show
+    `[D-link-access]`.
   - *Why:* in the sandbox every link outside its folder is refused, and
     until draft 75 the image just vanished with no explanation unless
     diagnostics were on (*verified* by the author, 2026-11-22).
-  - Renaming a folder Phases can still reach updates its row: verified
-    2026-11-12 by the author, for a local folder while Phases ran. On a
-    file server, a renamed folder showed "Can't open" instead, and
-    Locate… brought its phase's selections back (verified, same day).
-    The bookmark doesn't follow a rename there (LEARNINGS.md
-    `[L-nas-bookmark-rename]`).
+- `[D-link-access]` **Grant Access… lets Phases read what a source's
+  links point to** (draft 75, GitHub issue #40). In the sandbox a
+  source's bookmark covers its own folder only, so a link pointing
+  elsewhere is refused `[D-links-outside-refused]`.
+  - **Grant Access…** sits after the "can't be read" note
+    `[D-refused-shown]`. It opens a folder picker, titled with the
+    confirm button **Grant Access** and the message "Choose the folder
+    that holds “<first item>”, or one above it, so Phases can read it.",
+    starting in the folder that holds the first refused item's target
+    (read from the link itself, without following it), else in the
+    source's folder.
+  - The picked folder's security-scoped, read-only bookmark
+    `[D-scoped-bookmarks]` is saved **on the source**, in a list of
+    granted folders; picking one already granted, or inside one, adds
+    nothing. One grant covers every link into that folder and below, so
+    picking a folder above several targets fixes them all.
+  - Phases opens a source's granted folders whenever it opens the source
+    itself: scanning, thumbnails, and setting the wallpaper. The links
+    then show in the grid under their own names, as any link does
+    `[D-follow-links]`, and the count drops by what the grant covered.
+  - **Per source, not global:** removing the source drops its grants;
+    undoing the removal brings them back with it `[D-undo-remove-source]`.
+    Two sources linking into one folder each need their own grant.
+    *Why:* a grant is tied to the links that needed it, so nothing
+    outlives them unseen (Claude's call, 2026-12-03).
+  - **A grant that stops working** (folder moved, deleted, or its
+    bookmark stale) is simply not opened; the links it covered come back
+    as "can't be read", with Grant Access… again. Nothing else shows
+    for it. A grant that doesn't help (the picked folder doesn't hold the
+    targets) is kept but does nothing; accepted for now.
+  - The tooltip of `[D-refused-shown]` then ends "…use Grant Access… to
+    let Phases read them, or move the images into the folder."
+  - *Why a picker:* macOS grants a sandboxed app access to a folder
+    outside its container only through the user picking it (or dropping
+    it), *recalled*. Asking per source with one picker, rather than per
+    link, keeps it to one step for the usual case of links into one
+    place.
+  - *Not verified* that a grant made this way lets the scan follow a
+    symlink or alias inside the source into the granted folder
+    (*hypothesis*: the sandbox checks the resolved path, so it should).
+    Hands-on check pending.
 - The Phases window shows the library as a **thumbnail grid**, grouped under a
   heading per source (its folder's name), and under that a heading per
   subfolder when that source includes subfolders. With one source, the

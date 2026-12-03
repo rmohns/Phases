@@ -18,6 +18,8 @@ struct ImageSourcesSection: View {
   private enum FolderPickerPurpose: Equatable {
     case add
     case locate(String)
+    /// [D-link-access] Grant Access… for the source's refused links.
+    case grant(String)
   }
 
   private var library: ImageLibrary { scheduler.library }
@@ -48,6 +50,11 @@ struct ImageSourcesSection: View {
       guard case .success(let url) = result else { return }
       chose(url, for: pickerPurpose)
     }
+    // [D-link-access] Only Grant Access… sets these; nil leaves the
+    // picker as it was for Add and Locate….
+    .fileDialogDefaultDirectory(grantPicker?.start)
+    .fileDialogMessage(grantPicker.map { Text($0.message) })
+    .fileDialogConfirmationLabel(grantPicker.map { _ in Text("Grant Access") })
     // [D-photos-sources]
     .sheet(isPresented: $isChoosingAlbum) {
       PhotosAlbumSheet(library: library) { collection in
@@ -83,6 +90,8 @@ struct ImageSourcesSection: View {
       ForEach(library.sources) { source in
         ImageSourceRow(scheduler: scheduler, source: source) {
           pick(for: .locate(source.id))
+        } grantAccess: {
+          pick(for: .grant(source.id))
         }
         .tag(source.id)
       }
@@ -176,6 +185,16 @@ struct ImageSourcesSection: View {
     Binding { pendingRemoval != nil } set: { if !$0 { pendingRemoval = nil } }
   }
 
+  /// [D-link-access] Where Grant Access…'s picker starts, and its message.
+  private var grantPicker: (start: URL?, message: String)? {
+    guard case .grant(let id) = pickerPurpose else { return nil }
+    let first = library.refusedItems[id]?.first.map { ($0 as NSString).lastPathComponent } ?? "the linked images"
+    return (
+      library.grantStartFolder(for: id),
+      "Choose the folder that holds “\(first)”, or one above it, so Phases can read it."
+    )
+  }
+
   private func pick(for purpose: FolderPickerPurpose) {
     pickerPurpose = purpose
     isPicking = true
@@ -192,6 +211,8 @@ struct ImageSourcesSection: View {
       }
     case .locate(let id):
       library.locate(id, at: url)
+    case .grant(let id):
+      library.grantAccess(id, to: url)
     }
     scheduler.evaluate(reloadingLibrary: false)
   }
@@ -267,6 +288,8 @@ private struct ImageSourceRow: View {
   var scheduler: WallpaperScheduler
   var source: ImageSource
   var locate: () -> Void
+  /// [D-link-access]
+  var grantAccess: () -> Void
 
   private var library: ImageLibrary { scheduler.library }
   /// [D-source-problems]
@@ -346,6 +369,11 @@ private struct ImageSourceRow: View {
                 .accessibilityLabel(SourceProblem.refusedSummary(count: refused.count))
                 .accessibilityHint(explanation)
                 .accessibilityIdentifier("imageSourceRefused")
+              // [D-link-access]
+              Button("Grant Access…", action: grantAccess)
+                .controlSize(.small)
+                .fixedSize()
+                .accessibilityIdentifier("grantAccess")
             }
           }
         }

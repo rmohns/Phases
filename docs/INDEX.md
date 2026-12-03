@@ -60,11 +60,11 @@ tests"). Line numbers are as of the last run.
 | `[D-follow-links]` | spec/image-library.md:127 "Image library" | Symlinks and Finder aliases count as what they point to | FolderScan.swift, FolderScanTests.swift, ImageLibrary.swift, LibraryListing.swift |
 | `[D-footer-ax-labels]` | spec/window.md:269 "Phases window (one window for everything)" | + and − carry explicit accessibility labels | ImageSourcesSection.swift, PhasesWindow.swift |
 | `[D-github-help-item]` | spec/interface.md:270 "Dock icon and app menu" | Help › Phases on GitHub opens https://github.com/rmohns/Phases | PhasesCommands.swift |
-| `[D-grid-collapse-saved]` | spec/image-library.md:414 "Image library" | The collapsed headings are saved | GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageLibrary.swift |
-| `[D-grid-collapse]` | spec/image-library.md:340 "Image library" | Every heading in the grid can collapse | GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageLibrary.swift, ImageSourcesTests.swift, PhasesApp.swift, SyntheticInput.swift |
-| `[D-grid-one-tab-stop]` | spec/image-library.md:421 "Image library" | Keyboard: the thumbnail grid is one Tab stop | FocusTests.swift, GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageSourcesTests.swift, PhotosProvider.swift, PhotosSourcesTests.swift |
-| `[D-grid-release-on-close]` | spec/image-library.md:466 "Image library" | Closing the Phases window releases the grid's thumbnails | FocusTests.swift, PhasesWindow.swift, WindowLayoutConfigurator.swift |
-| `[D-grid-selection-look]` | spec/image-library.md:300 "Image library" | A selected image sits on a tinted plate, and nothing in the grid moves when the selection changes | ImageGrid.swift |
+| `[D-grid-collapse-saved]` | spec/image-library.md:456 "Image library" | The collapsed headings are saved | GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageLibrary.swift |
+| `[D-grid-collapse]` | spec/image-library.md:382 "Image library" | Every heading in the grid can collapse | GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageLibrary.swift, ImageSourcesTests.swift, PhasesApp.swift, SyntheticInput.swift |
+| `[D-grid-one-tab-stop]` | spec/image-library.md:463 "Image library" | Keyboard: the thumbnail grid is one Tab stop | FocusTests.swift, GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageSourcesTests.swift, PhotosProvider.swift, PhotosSourcesTests.swift |
+| `[D-grid-release-on-close]` | spec/image-library.md:508 "Image library" | Closing the Phases window releases the grid's thumbnails | FocusTests.swift, PhasesWindow.swift, WindowLayoutConfigurator.swift |
+| `[D-grid-selection-look]` | spec/image-library.md:342 "Image library" | A selected image sits on a tinted plate, and nothing in the grid moves when the selection changes | ImageGrid.swift |
 | `[D-hands-on-checks]` | TESTING.md:262 "Hands-on checks" | Every check that drives the mouse and keyboard or touches the real wallpaper is a hands-on check, and any one of them can run on its own | main.swift |
 | `[D-hardened-runtime]` | spec/project.md:35 "Project and bundle ID" | Phases is built with the Hardened Runtime |  |
 | `[D-icon-from-bundle]` | spec/window.md:44 "Phases window (one window for everything)" | Phases draws its own icon from the file in its app bundle | BundleAppIcon.swift, PhasesWindow.swift, WelcomeSheet.swift |
@@ -77,6 +77,7 @@ tests"). Line numbers are as of the last run.
 | `[D-input-lands]` | TESTING.md:291 "Hands-on checks" | Prove the input landed before trusting a result | main.swift |
 | `[D-input-modifier-keys]` | TEST-TOOLS.md:54 "Input driver" | A modifier is pressed as a key of its own, down before the key it modifies and up after it, the way a keyboard sends it | SyntheticInput.swift |
 | `[D-keep-display-settings]` | spec/displays.md:126 "Display identity" | Saved display settings are never pruned | PhaseEditorRulesTests.swift, WallpaperScheduler.swift |
+| `[D-link-access]` | spec/image-library.md:292 "Image library" | Grant Access… lets Phases read what a source's links point to | FolderScan.swift, FolderScanTests.swift, ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, ImageSourcesSection.swift |
 | `[D-links-outside-refused]` | spec/sandbox.md:155 "What changes inside the sandbox" | Links and aliases that point outside the source folder can't be read in the sandbox | FolderScan.swift, FolderScanTests.swift, ImageLibrary.swift |
 | `[D-location-on-demand]` | spec/schedule.md:147 "Location" | Uses Location Services | PhaseAvailability.swift, WallpaperScheduler.swift |
 | `[D-location-privacy-note]` | spec/schedule.md:152 "Location" | The Location section always carries a note | SettingsView.swift |
@@ -128,7 +129,7 @@ tests"). Line numbers are as of the last run.
 | `[D-record-after-wait]` | spec/photos.md:121 "33)", unless noted." | A change is saved only once it shows | ChangeRecord.swift, ChangeRecordTests.swift, WallpaperScheduler.swift |
 | `[D-reduce-motion-note]` | spec/transitions.md:15 "Transitions" | Settings says when Reduce Motion turns transitions off | CrossfadeController.swift, ReduceMotionNote.swift, ReduceMotionNoteTests.swift, SettingsView.swift, WallpaperScheduler.swift |
 | `[D-refs-by-id]` | SPEC.md:32 "Design decisions" | Cross-references use a `[D-…]` or `[Q-…]` tag or a section title, never a section number | DocIndex.swift |
-| `[D-refused-shown]` | spec/image-library.md:258 "Image library" | Items Phases may not read are shown in Settings, not skipped silently | ImageLibrary.swift, ImageSourcesSection.swift, SourceProblem.swift, SourceProblemTests.swift |
+| `[D-refused-shown]` | spec/image-library.md:264 "Image library" | Items Phases may not read are shown in Settings, not skipped silently | ImageLibrary.swift, ImageSourcesSection.swift, SourceProblem.swift, SourceProblemTests.swift |
 | `[D-reopen-shows-window]` | spec/interface.md:197 "Dock icon and app menu" | Launching Phases while it's already running shows the window | App.swift, MenuBarLabel.swift, OpenPhasesWindow.swift, PhasesApp.swift, RelaunchTests.swift, ReopenHandler.swift, WindowRequest.swift |
 | `[D-reset-on-quick-return]` | spec/transitions.md:155 "The persistent cover" | Left just after the set | CrossfadeController.swift |
 | `[D-restore-file-check]` | spec/sandbox.md:137 "What changes inside the sandbox" | Restoring checks a file is gone before skipping it | RestorePoint.swift, SystemWallpaperCheck.swift, SystemWallpaperCheckTests.swift |
@@ -137,7 +138,7 @@ tests"). Line numbers are as of the last run.
 | `[D-rotation-row]` | spec/phase-editor.md:155 "Phase editor" | Change images | PhaseEditor.swift, PhaseEditorRulesTests.swift, PhaseEditorTests.swift, RotationChoice.swift |
 | `[D-row-status-not-cause]` | spec/schedule.md:201 "Location" | The row shows the status; the editor shows the cause | PhaseAvailability.swift, PhaseAvailabilityTests.swift, PhasesWindow.swift |
 | `[D-sandbox-entitlements]` | spec/sandbox.md:44 "Entitlements" | Only these, each for something Phases does | EntitlementsTests.swift, ImageLibrary.swift, SystemWallpaperInspector.swift, WallpaperStoreWatcher.swift |
-| `[D-sandbox-settings-move]` | spec/sandbox.md:183 "Settings when switching to the sandboxed build" | Existing settings carry over, by moving |  |
+| `[D-sandbox-settings-move]` | spec/sandbox.md:184 "Settings when switching to the sandboxed build" | Existing settings carry over, by moving |  |
 | `[D-sandboxed]` | spec/sandbox.md:12 "Sandbox" | Phases runs in the macOS App Sandbox | CrossfadeController.swift, FolderScan.swift, ImageLibrary.swift, WallpaperScheduler.swift |
 | `[D-scan-each-folder-once]` | spec/image-library.md:160 "Image library" | Each folder is scanned at most once | FolderScan.swift, FolderScanTests.swift, ImageLibrary.swift |
 | `[D-scoped-bookmarks]` | spec/image-library.md:204 "Image library" | Source bookmarks are security-scoped | ImageLibrary.swift, ImageSource.swift, WallpaperScheduler.swift |
@@ -154,7 +155,7 @@ tests"). Line numbers are as of the last run.
 | `[D-single-timer]` | spec/project.md:150 "Platform notes and limitations" | Scheduling uses a single timer aimed at the next event (a change, or from draft 54 a photo fetch ahead of one `[D-photos-fetch-ahead]`), … | WallpaperScheduler.swift |
 | `[D-source-location]` | spec/image-library.md:193 "Image library" | Each source remembers where its folder is in two ways | ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, SourceLocation.swift |
 | `[D-source-names]` | spec/image-library.md:171 "Image library" | A saved image is named by its source and its path within that source | FolderScan.swift, ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, ImageSourcesTests.swift, LibraryListing.swift |
-| `[D-source-problems]` | spec/image-library.md:224 "Image library" | A source that can't be opened says why | ImageLibrary.swift, ImageSourcesSection.swift, SourceProblem.swift, SourceProblemTests.swift |
+| `[D-source-problems]` | spec/image-library.md:230 "Image library" | A source that can't be opened says why | ImageLibrary.swift, ImageSourcesSection.swift, SourceProblem.swift, SourceProblemTests.swift |
 | `[D-start-readout]` | spec/phase-editor.md:141 "Phase editor" | A dawn or dusk phase says when it starts today | PhaseEditor.swift, PhaseEditorRulesTests.swift, StartReadout.swift |
 | `[D-starter-phases]` | spec/schedule.md:34 "Core model: phases plus rotation" | A new user starts with three phases | Phase.swift, PhaseTests.swift |
 | `[D-starts-row]` | spec/phase-editor.md:105 "Phase editor" | The Starts row reads as a sentence, so its controls change with the trigger | OffsetParts.swift, Phase.swift, PhaseEditorRulesTests.swift, PhaseEditorTests.swift, StartReadout.swift, StartsRow.swift |
