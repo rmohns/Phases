@@ -16,8 +16,14 @@ final class ImageLibrary {
   private(set) var listing = LibraryListing()
   /// Images per source at the last reload.
   private(set) var imageCounts: [String: Int] = [:]
+  /// [D-source-problems] Why each source that couldn't be opened at the
+  /// last reload couldn't be.
+  private(set) var sourceProblems: [String: SourceProblem] = [:]
   /// Sources whose folder couldn't be opened at the last reload.
-  private(set) var unreachableSources: Set<String> = []
+  var unreachableSources: Set<String> { Set(sourceProblems.keys) }
+  /// [D-refused-shown] Per source, the items macOS wouldn't let Phases
+  /// read at the last reload, by path in the source, in display order.
+  private(set) var refusedItems: [String: [String]] = [:]
   /// Photos sources that are shared albums, at the last reload.
   private(set) var sharedAlbumSources: Set<String> = []
 
@@ -225,14 +231,16 @@ final class ImageLibrary {
   func reload() {
     var scans: [(sourceID: String, entries: [LibraryListing.Entry])] = []
     var counts: [String: Int] = [:]
-    var unreachable: Set<String> = []
+    var problems: [String: SourceProblem] = [:]
+    var refused: [String: [String]] = [:]
     var renamed = false
     var shared: Set<String> = []
     for source in sources {
       if source.isPhotos {
         // [D-photos-sources] Nil when access is off or the album is gone.
         guard let photosID = source.photosID, let contents = photos?.contents(of: source.kind, id: photosID) else {
-          unreachable.insert(source.id)
+          // [D-source-problems]
+          problems[source.id] = .forPhotos(accessAllowed: photos?.access == .allowed)
           counts[source.id] = 0
           continue
         }
@@ -250,8 +258,9 @@ final class ImageLibrary {
         counts[source.id] = entries.count
         continue
       }
-      guard let folder = folderURL(for: source) else {
-        unreachable.insert(source.id)
+      let found = folderURL(for: source)
+      guard let folder = found.url else {
+        problems[source.id] = found.problem ?? .notFound
         counts[source.id] = 0
         continue
       }
@@ -264,6 +273,14 @@ final class ImageLibrary {
       for name in result.refused {
         diagLog.log("source \(source.id, privacy: .public): not permitted to read \(name.isEmpty ? "the folder" : name, privacy: .public)")
       }
+      // [D-source-problems] The folder itself refused is a source problem;
+      // [D-refused-shown] anything inside it is counted on the row.
+      if result.refused.contains("") {
+        problems[source.id] = .notPermitted
+        counts[source.id] = 0
+        continue
+      }
+      if !result.refused.isEmpty { refused[source.id] = result.refused }
       let items = result.items
       scans.append((source.id, items.map(LibraryListing.Entry.init)))
       counts[source.id] = items.count
@@ -271,7 +288,8 @@ final class ImageLibrary {
     if renamed { save() }
     listing = LibraryListing(sources: scans)
     imageCounts = counts
-    unreachableSources = unreachable
+    sourceProblems = problems
+    refusedItems = refused
     sharedAlbumSources = shared
     photosAccess = photos?.access ?? .notDetermined
   }
@@ -414,45 +432,53 @@ final class ImageLibrary {
   // MARK: - Finding folders
 
   /// The source's folder, from its bookmark, else its saved location
-  /// [D-source-location]; nil if neither leads to a folder.
-  private func folderURL(for source: ImageSource) -> URL? {
-    if let url = folderURLs[source.id], Self.isFolder(url) { return url }
+  /// [D-source-location]; with no URL, why neither led to a folder Phases
+  /// can read [D-source-problems].
+  private func folderURL(for source: ImageSource) -> (url: URL?, problem: SourceProblem?) {
+    if let url = folderURLs[source.id], Self.isFolder(url) { return (url, nil) }
     folderURLs[source.id] = nil
+    var bookmarkState: SourceProblem.FolderState?
     if let data = source.bookmark {
       var isStale = false
       // Without mounting: an unreachable source is retried at every reload.
       if let url = try? URL(
         resolvingBookmarkData: data, options: [.withSecurityScope, .withoutUI, .withoutMounting],
         bookmarkDataIsStale: &isStale
-      ), withAccess(to: url, { Self.isFolder(url) }) {
-        diagLog.log("source \(source.id, privacy: .public) found by its bookmark\(isStale ? " (stale)" : "", privacy: .public)")
-        folderURLs[source.id] = url
-        // The folder may have moved or been renamed: keep the location
-        // shown in Settings, and the fallback below, up to date.
-        if isStale || SourceLocation.string(for: url) != source.location {
-          update(source.id, at: url)
+      ) {
+        let state = withAccess(to: url) { SourceProblem.state(of: url) }
+        if state == .readable {
+          diagLog.log("source \(source.id, privacy: .public) found by its bookmark\(isStale ? " (stale)" : "", privacy: .public)")
+          folderURLs[source.id] = url
+          // The folder may have moved or been renamed: keep the location
+          // shown in Settings, and the fallback below, up to date.
+          if isStale || SourceLocation.string(for: url) != source.location {
+            update(source.id, at: url)
+          }
+          return (url, nil)
         }
-        return url
+        bookmarkState = state
+      } else {
+        bookmarkState = .missing
       }
     }
     let url = SourceLocation.url(for: source.location)
-    guard !source.location.isEmpty, Self.isFolder(url) else {
-      diagLog.log("source \(source.id, privacy: .public) can't be opened")
-      return nil
-    }
+    let locationState: SourceProblem.FolderState? = source.location.isEmpty ? nil : SourceProblem.state(of: url)
     // [D-sandboxed] Without a working bookmark the sandbox grants no access
-    // to the folder, so it shows "Can't open" with Locate… rather than
+    // to the folder, so it shows No permission with Locate… rather than
     // looking empty. Unsandboxed, a folder found here can be listed.
-    guard FolderScan.canList(url) else {
-      diagLog.log("source \(source.id, privacy: .public) found by its location, but not permitted to read it")
-      return nil
+    guard locationState == .readable else {
+      let problem = SourceProblem.forFolder(bookmark: bookmarkState, location: locationState)
+      diagLog.log(
+        "source \(source.id, privacy: .public) can't be opened: \(problem.label, privacy: .public) (bookmark \(String(describing: bookmarkState), privacy: .public), location \(String(describing: locationState), privacy: .public))"
+      )
+      return (nil, problem)
     }
     diagLog.log("source \(source.id, privacy: .public) found by its location, not its bookmark")
     folderURLs[source.id] = url
     // Outside test mode, a bookmark that stopped working is remade from
     // the location that still does.
     if !UITestMode.isOn { update(source.id, at: url) }
-    return url
+    return (url, nil)
   }
 
   /// A fresh bookmark and location for a source found at `url`.

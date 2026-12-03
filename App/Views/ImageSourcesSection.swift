@@ -269,7 +269,10 @@ private struct ImageSourceRow: View {
   var locate: () -> Void
 
   private var library: ImageLibrary { scheduler.library }
-  private var isUnreachable: Bool { library.unreachableSources.contains(source.id) }
+  /// [D-source-problems]
+  private var problem: SourceProblem? { library.sourceProblems[source.id] }
+  /// [D-refused-shown]
+  private var refused: [String] { library.refusedItems[source.id] ?? [] }
 
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -305,10 +308,17 @@ private struct ImageSourceRow: View {
             .accessibilityIdentifier("imageSourceLocation")
           Text("•")
             .accessibilityHidden(true)
-          if isUnreachable {
-            Label("Can't open", systemImage: "exclamationmark.triangle")
+          if let problem {
+            // [D-source-problems] The cause, not a bare "Can't open".
+            let explanation = problem.explanation(isPhotosFolder: source.kind == .photosFolder)
+            Label(problem.label, systemImage: "exclamationmark.triangle")
               .foregroundStyle(.orange)
               .fixedSize()
+              .help(explanation)
+              .accessibilityElement(children: .ignore)
+              .accessibilityLabel(problem.label)
+              .accessibilityHint(explanation)
+              .accessibilityIdentifier("imageSourceProblem")
             // An album isn't somewhere to look for [D-photos-sources].
             if source.isInFileSystem {
               Button("Locate…", action: locate)
@@ -322,6 +332,21 @@ private struct ImageSourceRow: View {
               // (as it did Choose…, found 2026-10-29).
               .fixedSize()
               .accessibilityIdentifier("imageSourceCount")
+            // [D-refused-shown] Items macOS wouldn't let Phases read.
+            if !refused.isEmpty {
+              let explanation = SourceProblem.refusedExplanation(refused)
+              Text("•")
+                .accessibilityHidden(true)
+              Label(SourceProblem.refusedSummary(count: refused.count), systemImage: "exclamationmark.triangle")
+                .monospacedDigit()
+                .foregroundStyle(.orange)
+                .fixedSize()
+                .help(explanation)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(SourceProblem.refusedSummary(count: refused.count))
+                .accessibilityHint(explanation)
+                .accessibilityIdentifier("imageSourceRefused")
+            }
           }
         }
         .font(.caption)
