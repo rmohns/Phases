@@ -185,6 +185,7 @@ open" at its end.
 | Record | When | Question | Outcome |
 |---|---|---|---|
 | [`[X-ui-tests-sandboxed]` First fast-suite run since the sandbox](experiments/X-ui-tests-sandboxed.md) |  | does the UI test harness still work now that Phases is sandboxed (draft 59 on), and does the #47 build pick choose the right build? | the build pick works; the image-folder tests fail under the sandbox. Digest: LEARNINGS.md `[L-ui-tests-sandboxed]`. Not fixed. *Update 2026-11-24:* promoted to TEST-TOOL… |
+| [`[X-test-window-layout]` Test mode guarding its own window layout](experiments/X-test-window-layout.md) | 2026-12-03, macOS 27.2, two displays, by Claude while the author was away | can test-mode Phases keep AppKit's saved window layout off the real settings itself, and open at the size a test asks for (#50, #54)? | works, with a launch-time guard: turning autosave off at open missed one late autosave name. Shapes `[D-test-window-layout]`; promoted `[Q-autosave-named-late]`. |
 
 ## UI driver click state (issue #39 follow-up)
 

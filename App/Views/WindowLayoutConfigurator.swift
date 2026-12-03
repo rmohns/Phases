@@ -77,21 +77,6 @@ struct WindowLayoutConfigurator: NSViewRepresentable {
       apply()
     }
 
-    /// [D-test-window-layout] AppKit's names for the saved window frame and
-    /// sidebar layout in the app's own settings (the author's, in the
-    /// container, when sandboxed).
-    private static let savedLayoutKeys = [
-      "NSWindow Frame phases",
-      "NSSplitView Subview Frames phases, SidebarNavigationSplitView",
-    ]
-
-    private static func savedLayoutSummary() -> String {
-      savedLayoutKeys.map { key in
-        let value = UserDefaults.standard.object(forKey: key).map { "\($0)" } ?? "none"
-        return "\(key) = \(value.replacingOccurrences(of: "\n", with: " "))"
-      }.joined(separator: "; ")
-    }
-
     /// [D-test-window-layout] Test mode only: stops AppKit saving this
     /// window's frame into the real settings, then opens it at the size the
     /// test asked for (or the default), near the top left of the main
@@ -100,7 +85,7 @@ struct WindowLayoutConfigurator: NSViewRepresentable {
     private func useTestWindowLayout(_ window: NSWindow) {
       guard window !== testLayoutWindow else { return }
       testLayoutWindow = window
-      diagLog.log("test layout: saved layout at open: \(Self.savedLayoutSummary(), privacy: .public); window autosave name was \"\(window.frameAutosaveName, privacy: .public)\"")
+      diagLog.log("test layout: saved layout at open: \(TestLayoutGuard.summary(), privacy: .public); window autosave name was \"\(window.frameAutosaveName, privacy: .public)\"")
       window.setFrameAutosaveName("")
       let size = UITestMode.windowSize ?? TestWindowLayout.defaultSize
       if let screen = NSScreen.screens.first ?? window.screen {
@@ -115,7 +100,7 @@ struct WindowLayoutConfigurator: NSViewRepresentable {
       ) { notification in
         MainActor.assumeIsolated {
           guard let window = notification.object as? NSWindow else { return }
-          diagLog.log("test layout: resized to \(NSStringFromRect(window.frame), privacy: .public); autosave name \"\(window.frameAutosaveName, privacy: .public)\"; \(Self.savedLayoutSummary(), privacy: .public)")
+          diagLog.log("test layout: resized to \(NSStringFromRect(window.frame), privacy: .public); autosave name \"\(window.frameAutosaveName, privacy: .public)\"; \(TestLayoutGuard.summary(), privacy: .public)")
         }
       }
     }

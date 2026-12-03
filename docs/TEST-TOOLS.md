@@ -323,6 +323,10 @@ neither can leak into normal use.
       autosave, so nothing the test does to the window is saved; the
       split view's is cleared again on every resize, in case SwiftUI
       rebuilds it `[Q-split-item-rewrite]`;
+    - and, as a backstop, records both keys at launch, before any window
+      opens, and puts them back whenever anything in the process changes
+      them, since SwiftUI can name the window for autosave after the
+      first step `[Q-autosave-named-late]`;
     - sets the window to the size given by `-PhasesUITestWindowSize
       <width>x<height>` (points, e.g. `1000x700`), or to the window's
       default 960 × 680 without it, placed 100 pt in from the left and
@@ -527,6 +531,19 @@ neither can leak into normal use.
   - *Added 2026-12-03 (Claude):* `SavedLayout` is gone; test-mode Phases
     guards its own layout keys from inside the container
     `[D-test-window-layout]`.
+
+- `[Q-autosave-named-late]` **SwiftUI can give the Phases window its
+  frame autosave name after the window's views are in it, and AppKit
+  then saves the current frame** (macOS 27.2). In run 1 of
+  `[X-test-window-layout]` the name was still empty when the sidebar
+  probe moved into the window on one launch of four; the probe's
+  test-size frame then landed in the real `NSWindow Frame phases` key
+  (*verified* 2026-12-03 by Claude, from the app's log). On the other
+  three the name was already `phases` and clearing it held. Why only
+  one launch is not known. Shapes `[D-test-window-layout]`: test mode
+  also records both layout keys at launch and puts them back whenever
+  they change (`TestLayoutGuard`). Promoted from
+  `[L-autosave-named-late]` (2026-12-03).
 
 - `[Q-launch-activate-refused]` **A menu bar app launched in the
   background can't bring itself to the front with `NSApp.activate()`

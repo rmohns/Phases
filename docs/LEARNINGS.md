@@ -449,6 +449,14 @@ the Mac in tests".
 
 - `[L-ui-tests-sandboxed]` Promoted to TEST-TOOLS.md
   `[Q-container-closed-to-tests]` (2026-11-24).
+- `[L-old-harness-leaked-layout]` **The real window frame key held a
+  730 pt wide frame, the size `PauseBannerTests` asks for, before the
+  first run of `[D-test-window-layout]`** (*observed* 2026-12-03 by
+  Claude, from test-mode Phases' own log). Fits #54's suspicion that the
+  old harness's `SavedLayout` didn't protect the sandboxed app's
+  settings; not proven. Record: `[X-test-window-layout]`.
+- `[L-autosave-named-late]` Promoted to TEST-TOOLS.md
+  `[Q-autosave-named-late]` (2026-12-03).
 - `[L-divider-drag-right]` **In the first fast-suite run on the
   sandboxed build, dragging the sidebar divider far right left the
   sidebar at 239.5 pt, not 320** (`dividerStaysWithin240To320`; the

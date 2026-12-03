@@ -39,7 +39,7 @@ tests"). Line numbers are as of the last run.
 | `[D-debug-test-folder]` | spec/sandbox.md:81 "Entitlements" | Debug builds can also read one test folder; Release builds, the ones that ship, can't | EntitlementsTests.swift, TestImages.swift |
 | `[D-delete-selects-next]` | spec/window.md:248 "Phases window (one window for everything)" | After deleting a phase, the next phase down is selected | PhaseListSelection.swift, PhaseListSelectionTests.swift, PhaseListTests.swift, PhasesWindow.swift, UITestMode.swift |
 | `[D-denied-means-off]` | spec/schedule.md:180 "Location" | Denied means no location at all, saved or fresh | LocationProvider.swift, PhaseAvailability.swift, PhaseAvailabilityTests.swift, WallpaperScheduler.swift |
-| `[D-diagnostics-switch]` | TEST-TOOLS.md:150 "Diagnostics" | Diagnostic logging is built in and off by default | Diagnostics.swift, FirstCloseTip.swift, FocusHandoff.swift, PhasesWindow.swift, ReopenHandler.swift, WindowLayoutConfigurator.swift, WindowRequest.swift, WindowSpaceMover.swift |
+| `[D-diagnostics-switch]` | TEST-TOOLS.md:150 "Diagnostics" | Diagnostic logging is built in and off by default | Diagnostics.swift, FirstCloseTip.swift, FocusHandoff.swift, PhasesApp.swift, PhasesWindow.swift, ReopenHandler.swift, TestLayoutGuard.swift, WindowLayoutConfigurator.swift, WindowRequest.swift, WindowSpaceMover.swift |
 | `[D-display-tab-shapes]` | spec/displays.md:61 "Per-display images" | A display's tab draws its outline at its real proportions | DisplayTabs.swift, PhaseEditorRulesTests.swift |
 | `[D-display-tabs-visibility]` | spec/displays.md:73 "Per-display images" | The tab row shows when more than one display is connected | DisplayTabs.swift, PhaseEditorRulesTests.swift |
 | `[D-display-tabs]` | spec/displays.md:21 "Per-display images" | The phase editor picks a display with a row of display tabs | DisplayTabs.swift, DisplayTabsRow.swift, PhaseEditor.swift, PhaseEditorRulesTests.swift, WallpaperScheduler.swift |
@@ -132,7 +132,7 @@ tests"). Line numbers are as of the last run.
 | `[D-reset-on-quick-return]` | spec/transitions.md:155 "The persistent cover" | Left just after the set | CrossfadeController.swift |
 | `[D-restore-file-check]` | spec/sandbox.md:137 "What changes inside the sandbox" | Restoring checks a file is gone before skipping it | RestorePoint.swift, SystemWallpaperCheck.swift, SystemWallpaperCheckTests.swift |
 | `[D-restore-on-quit]` | spec/launch-and-quit.md:39 "Restore original wallpaper on quit" | App preference: Restore original wallpaper when quitting | SettingsView.swift, WallpaperCheckTests.swift, WallpaperScheduler.swift |
-| `[D-review-launch]` | TEST-TOOLS.md:362 "Review launches" | A test-mode copy for a person to look at, from one command | ReviewLaunch.swift, main.swift |
+| `[D-review-launch]` | TEST-TOOLS.md:369 "Review launches" | A test-mode copy for a person to look at, from one command | ReviewLaunch.swift, main.swift |
 | `[D-rotation-row]` | spec/phase-editor.md:155 "Phase editor" | Change images | PhaseEditor.swift, PhaseEditorRulesTests.swift, PhaseEditorTests.swift, RotationChoice.swift |
 | `[D-row-status-not-cause]` | spec/schedule.md:201 "Location" | The row shows the status; the editor shows the cause | PhaseAvailability.swift, PhaseAvailabilityTests.swift, PhasesWindow.swift |
 | `[D-sandbox-entitlements]` | spec/sandbox.md:44 "Entitlements" | Only these, each for something Phases does | EntitlementsTests.swift, ImageLibrary.swift, SystemWallpaperInspector.swift, WallpaperStoreWatcher.swift |
@@ -163,7 +163,7 @@ tests"). Line numbers are as of the last run.
 | `[D-test-outside-change-now]` | TEST-TOOLS.md:279 "Launch arguments" | pause as if the wallpaper had just been changed in System Settings, at any moment, when the test posts the distributed notification `Phas… | PauseBannerTests.swift, PhasesApp.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-test-paused-by-outside-change]` | TEST-TOOLS.md:271 "Launch arguments" | start paused as if the wallpaper had just been changed in System Settings, when launched with `-PhasesUITestPausedByOutsideChange YES` as… | PhasesApp.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-test-photo-cache-files]` | TEST-TOOLS.md:305 "Launch arguments" | start the test photo cache with `<n>` placeholder files of 1 MB each, as if just fetched, when launched with `-PhasesUITestPhotoCacheFile… | CancelKeysTests.swift, PhasesApp.swift, PhotoCache.swift, UITestMode.swift, WallpaperScheduler.swift |
-| `[D-test-window-layout]` | TEST-TOOLS.md:316 "Launch arguments" | keep AppKit's saved window frame and sidebar layout off the real settings, and open the window at a known size (draft 74, GitHub issues #… | PhasesApp.swift, PhasesUITests.swift, ReviewLaunch.swift, TestWindowLayout.swift, TestWindowLayoutTests.swift, UITestMode.swift, WindowLayoutConfigurator.swift |
+| `[D-test-window-layout]` | TEST-TOOLS.md:316 "Launch arguments" | keep AppKit's saved window frame and sidebar layout off the real settings, and open the window at a known size (draft 74, GitHub issues #… | PhasesApp.swift, PhasesUITests.swift, ReopenHandler.swift, ReviewLaunch.swift, TestLayoutGuard.swift, TestWindowLayout.swift, TestWindowLayoutTests.swift, UITestMode.swift, WindowLayoutConfigurator.swift |
 | `[D-tests-carry-tags]` | TESTING.md:226 "Rules" | Tests for a tagged decision carry its tag |  |
 | `[D-tests-unhosted]` | TESTING.md:215 "Rules" | The tests never launch Phases | GridOutline.swift, LowMemoryNote.swift, Package.swift, PauseReason.swift, ReduceMotionNote.swift, SystemWallpaperCheck.swift |
 | `[D-ui-menubar-wide]` | testing/interface-tests.md:107 "How the tests work" | Phases' menu bar item is only clicked on a display at least 1200 points wide | PhasesApp.swift |
@@ -191,19 +191,20 @@ tests"). Line numbers are as of the last run.
 | `[Q-accessory-focus-handoff]` | ERRATA.md:553 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | Switching back to accessory hands focus to the most recently used app, even on another Space | FocusHandoff.swift, WindowLayoutConfigurator.swift |
 | `[Q-activate-switches-space]` | ERRATA.md:559 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | Activating an app whose only window is on another Space switches to that Space, whatever triggered it | OpenPhasesWindow.swift, WindowSpaceMover.swift |
 | `[Q-app-intents-metadata]` | ERRATA.md:639 "Build (Xcode)" | Xcode runs its App Intents metadata step on every app build and warns when the app doesn't use App Intents (Xcode 27.3 beta, 27C5035i) |  |
+| `[Q-autosave-named-late]` | TEST-TOOLS.md:535 "Tools" | SwiftUI can give the Phases window its frame autosave name after the window's views are in it, and AppKit then saves the current frame |  |
 | `[Q-bartender-menubar]` | ERRATA.md:155 "Wallpaper and menu bar (macOS)" | Bartender (menu bar manager) caused additional odd menu bar behavior during testing | PhasesApp.swift |
-| `[Q-bitrig-build-dates]` | TEST-TOOLS.md:482 "Tools" | File dates in Bitrig's Builds folder don't say which build is newest |  |
-| `[Q-bitrig-test-targets]` | TEST-TOOLS.md:434 "Tools" | `bitrig test` doesn't see test targets in Project.json projects | Package.swift |
+| `[Q-bitrig-build-dates]` | TEST-TOOLS.md:489 "Tools" | File dates in Bitrig's Builds folder don't say which build is newest |  |
+| `[Q-bitrig-test-targets]` | TEST-TOOLS.md:441 "Tools" | `bitrig test` doesn't see test targets in Project.json projects | Package.swift |
 | `[Q-borderless-pressed-state]` | ERRATA.md:531 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | Borderless buttons show their pressed state only by darkening the icon (macOS 27) | PhasesWindow.swift |
-| `[Q-closed-window-keeps-focus]` | TEST-TOOLS.md:575 "Tools" | Closing the Phases window only hides it; on reopen it still has whatever had focus, with the text cursor and selection where they were (m… |  |
+| `[Q-closed-window-keeps-focus]` | TEST-TOOLS.md:595 "Tools" | Closing the Phases window only hides it; on reopen it still has whatever had focus, with the text cursor and selection where they were (m… |  |
 | `[Q-closed-window-keeps-space]` | ERRATA.md:568 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | A closed SwiftUI `Window` comes back on the Space it was closed on | WindowSpaceMover.swift |
-| `[Q-container-closed-to-tests]` | TEST-TOOLS.md:497 "Tools" | The sandboxed Phases can't read the harness's temporary folders, and the harness can't write into Phases' container | TestImages.swift, WindowLayoutConfigurator.swift |
+| `[Q-container-closed-to-tests]` | TEST-TOOLS.md:504 "Tools" | The sandboxed Phases can't read the harness's temporary folders, and the harness can't write into Phases' container | PhasesApp.swift, TestImages.swift, WindowLayoutConfigurator.swift |
 | `[Q-cover-image-copied]` | ERRATA.md:238 "Wallpaper and menu bar (macOS)" | Core Animation copies every CGImage set as a layer's `contents`, a full-screen copy per cover, and the copy outlives the window; an IOSur… | CoverSurface.swift |
 | `[Q-default-focus-loses]` | ERRATA.md:511 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | `.defaultFocus` on the sidebar List doesn't stop macOS from focusing the first text field when the window opens (macOS 27) | FocusTests.swift, PhasesWindow.swift |
 | `[Q-empty-toolbar-66pt]` | ERRATA.md:444 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | An empty unified `NSToolbar` makes the title area 66 pt tall (macOS 27) | AppearanceTests.swift, WindowLayoutConfigurator.swift |
 | `[Q-fixed-size-text-rigid-split]` | ERRATA.md:469 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | Text with `.fixedSize(horizontal: false, vertical: true)` in a `NavigationSplitView` column can make the whole split view a fixed height … | PauseBanner.swift, PhasesWindow.swift |
 | `[Q-iosurface-color-tag]` | ERRATA.md:283 "Wallpaper and menu bar (macOS)" | Core Animation treats an IOSurface with no color space attached as already in the display's color space (macOS 27.2) | CoverSurface.swift |
-| `[Q-launch-activate-refused]` | TEST-TOOLS.md:528 "Tools" | A menu bar app launched in the background can't bring itself to the front with `NSApp.activate()` (macOS 27.2) | FirstLaunchWindow.swift, MenuBarLabel.swift, ReopenHandler.swift |
+| `[Q-launch-activate-refused]` | TEST-TOOLS.md:548 "Tools" | A menu bar app launched in the background can't bring itself to the front with `NSApp.activate()` (macOS 27.2) | FirstLaunchWindow.swift, MenuBarLabel.swift, ReopenHandler.swift |
 | `[Q-lazy-grid-tab]` | ERRATA.md:522 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | Tab can't reach buttons in a `LazyVGrid` that haven't been created yet, and the Form doesn't scroll to follow Tab (macOS 27) | FocusTests.swift, ImageGrid.swift |
 | `[Q-list-row-padding]` | ERRATA.md:456 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | The sidebar list adds about 14–16 pt of its own padding inside a row's insets (macOS 27) | PhasesWindow.swift |
 | `[Q-menubar-bg-follows-window]` | ERRATA.md:49 "Wallpaper and menu bar (macOS)" | The menu bar's background restyles when the window under it changes, not when the wallpaper changes (macOS 27.2) |  |
@@ -229,9 +230,9 @@ tests"). Line numbers are as of the last run.
 | `[Q-status-window-anchor]` | ERRATA.md:344 "Wallpaper and menu bar (macOS)" | A popover attached to the menu bar icon's own window stops a click on the icon from opening its menu (macOS 27.2) | FirstCloseTip.swift |
 | `[Q-status-window-spares]` | ERRATA.md:333 "Wallpaper and menu bar (macOS)" | A `MenuBarExtra` app has several `NSStatusBarWindow`s in `NSApp.windows`, only one of them the icon (macOS 27.2) | FirstCloseTip.swift, Onboarding.swift, OnboardingTests.swift |
 | `[Q-store-kind-lastset]` | ERRATA.md:198 "Wallpaper and menu bar (macOS)" | In the wallpaper store, `LastUse` says nothing about which entry is showing; `LastSet` marks the latest pick (macOS 27.2) | SystemWallpaperCheck.swift, SystemWallpaperCheckTests.swift, SystemWallpaperInspector.swift |
-| `[Q-system-events-ax]` | TEST-TOOLS.md:409 "Tools" | System Events (AppleScript) doesn't report SwiftUI button descriptions (macOS 27) | AXNode.swift, PhasesWindow.swift |
+| `[Q-system-events-ax]` | TEST-TOOLS.md:416 "Tools" | System Events (AppleScript) doesn't report SwiftUI button descriptions (macOS 27) | AXNode.swift, PhasesWindow.swift |
 | `[Q-tint-on-highlight]` | ERRATA.md:487 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | On a selected sidebar row, accent-colored text vanishes into the colored highlight, and SwiftUI doesn't tell the row it's on one (macOS 2… | PhasesWindow.swift, SidebarHighlight.swift |
-| `[Q-undo-menu-ax]` | TEST-TOOLS.md:418 "Tools" | Edit › Undo and Redo, read through the AX API, don't match what the menu shows, and a menu that wasn't opened by a click keeps stale enab… | ImageSourcesTests.swift, PhasesApp.swift |
+| `[Q-undo-menu-ax]` | TEST-TOOLS.md:425 "Tools" | Edit › Undo and Redo, read through the AX API, don't match what the menu shows, and a menu that wasn't opened by a click keeps stale enab… | ImageSourcesTests.swift, PhasesApp.swift |
 | `[Q-view-menu-fullscreen]` | ERRATA.md:574 "Window, sidebar, and toolbar (SwiftUI and AppKit)" | Emptying SwiftUI's View menu doesn't remove it: macOS adds Enter Full Screen, so a one-item View menu remains (macOS 27.2) | PhasesCommands.swift |
 | `[Q-wallpaper-motion-delay]` | ERRATA.md:28 "Wallpaper and menu bar (macOS)" | After an app sets the wallpaper, macOS plays about 0.13 s of its own motion (a shift that settles back) somewhere within the next 1.5 s (… | CrossfadeController.swift |
 | `[Q-wallpaper-store]` | ERRATA.md:166 "Wallpaper and menu bar (macOS)" | No public API reports a wallpaper picked in System Settings, and `desktopImageURL(for:)` can't be trusted to name it (macOS 27.2) | SystemWallpaperCheck.swift |
@@ -241,25 +242,26 @@ tests"). Line numbers are as of the last run.
 | Tag | Where | Says | Cited in code |
 |---|---|---|---|
 | `[L-aerial-kind-lastuse]` | LEARNINGS.md:384 "Photos library (issue #33)" (pointer) | *Pointer:* Promoted to `[Q-store-kind-lastset]` (2026-11-27) |  |
+| `[L-autosave-named-late]` | LEARNINGS.md:458 "Test tools" (pointer) | *Pointer:* Promoted to TEST-TOOLS.md |  |
 | `[L-backdrop-private-store]` | EXPERIMENTS.md:45 "Notes outside any experiment"<br>LEARNINGS.md:77 "Wallpaper, covers, and the menu bar" | Backdrop (Cindori) puts video on the lock screen by registering entries in macOS's private wallpaper store |  |
 | `[L-background-prominence-mac-list]` | LEARNINGS.md:137 "Sidebar rows" (pointer)<br>experiments/X-active-badge-highlight.md:30 "`[X-active-badge-highlight]` The Active badge on the selection highlight" (pointer) | *Pointer:* Promoted to `[Q-tint-on-highlight]` (2026-11-06) |  |
 | `[L-brand-plate-material]` | LEARNINGS.md:203 "Brand panel plate material" | As the small plate behind the brand panel's tagline, the classic SwiftUI materials (forced dark) came out as near-opaque dark plates that… |  |
 | `[L-classic-mac-layout]` | LEARNINGS.md:177 "UI mockup (issues #2, #3, #26, #27)"<br>experiments/X-ui-mockup.md:23 "`[X-ui-mockup]` Interface mockup" | Old-style Mac layouts were tried and dropped |  |
-| `[L-click-state-not-needed]` | LEARNINGS.md:482 "Test tools" | Phases' clicks work with click state 0 on mouse up; the driver doesn't need to set it | SyntheticInput.swift |
+| `[L-click-state-not-needed]` | LEARNINGS.md:490 "Test tools" | Phases' clicks work with click state 0 on mouse up; the driver doesn't need to set it | SyntheticInput.swift |
 | `[L-closed-menu-stale]` | LEARNINGS.md:428 "Image sources (issue #33, merge 1)"<br>experiments/X-33-image-sources.md:30 "`[X-33-image-sources]` Image sources: findings from merge 1 of issue #33" | A closed menu's items, read through AX, keep the title and enabled state from when the menu last opened |  |
 | `[L-convert-xcode-project]` | LEARNINGS.md:266 "Other investigations" | `bitrig convert-to-xcode-project` carried every Project.json setting over, added two sandbox build settings, and lost team signing |  |
 | `[L-cover-all-spaces]` | LEARNINGS.md:31 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:46 "`[X-persistent-cover]` Keeping a cover up between changes" | A cover that joins all Spaces shows on every Space and in Mission Control, and slides with each Space like a real wallpaper |  |
 | `[L-cover-alpha-later]` | EXPERIMENTS.md:144 "Still open"<br>LEARNINGS.md:436 "Open questions" | Could the 99% cover go to 100% once the menu bar has restyled, and does it matter? |  |
-| `[L-cover-check-driving]` | TEST-TOOLS.md:645 "Driving and measuring the Mac in tests" | What the 2026-11-03 cover checks needed |  |
+| `[L-cover-check-driving]` | TEST-TOOLS.md:665 "Driving and measuring the Mac in tests" | What the 2026-11-03 cover checks needed |  |
 | `[L-cover-memory]` | LEARNINGS.md:47 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:80 "`[X-persistent-cover]` Keeping a cover up between changes" | One full-screen cover image cost about 23 MB, held about three times over, and the spike leaked on every change |  |
 | `[L-cover-own-space]` | LEARNINGS.md:58 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:138 "`[X-persistent-cover]` Keeping a cover up between changes" | A cover that stays on its own Space can be removed unseen when you leave it |  |
 | `[L-cover-settle-delay]` | LEARNINGS.md:82 "Wallpaper, covers, and the menu bar" | Before draft 33, the cover came off 1.5 s after the set, clearing macOS's motion at 0.55–0.65 s; 0.5 s brought the twitch back |  |
 | `[L-cover-three-displays]` | LEARNINGS.md:54 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:123 "`[X-persistent-cover]` Keeping a cover up between changes" | The 99% cover held up on three displays |  |
 | `[L-defaults-container-blocked]` | LEARNINGS.md:276 "Other investigations" | From Bitrig's shell, `defaults` can't read a sandboxed app's container: `defaults export` for the old ID wrote an empty plist (42 bytes, … |  |
 | `[L-desktop-through-cover]` | LEARNINGS.md:41 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:66 "`[X-persistent-cover]` Keeping a cover up between changes" | Desktop icons, widgets, the desktop menu, and click-to-show-desktop all work through a cover |  |
-| `[L-detail-scroll-short]` | LEARNINGS.md:495 "Test tools" | In a 645 pt tall window, the detail pane hardly scrolls: the image grid's first row stays below the window's bottom edge |  |
+| `[L-detail-scroll-short]` | LEARNINGS.md:503 "Test tools" | In a 645 pt tall window, the detail pane hardly scrolls: the image grid's first row stays below the window's bottom edge |  |
 | `[L-diagnostics-switch-saved]` | LEARNINGS.md:386 "Photos library (issue #33)" | Phases' saved `PhasesDiagnostics` switch can be on while `defaults` in Bitrig's shell says the domain doesn't exist |  |
-| `[L-divider-drag-right]` | LEARNINGS.md:452 "Test tools" | In the first fast-suite run on the sandboxed build, dragging the sidebar divider far right left the sidebar at 239.5 pt, not 320 |  |
+| `[L-divider-drag-right]` | LEARNINGS.md:460 "Test tools" | In the first fast-suite run on the sandboxed build, dragging the sidebar divider far right left the sidebar at 239.5 pt, not 320 |  |
 | `[L-first-launch-activation]` | experiments/X-first-launch-activation.md:23 "`[X-first-launch-activation]` First-launch window staying behind"<br>LEARNINGS.md:264 "Other investigations" (pointer) | First-launch window staying behind: promoted to `[Q-launch-activate-refused]` (2026-11-06) |  |
 | `[L-grid-selection-plate]` | LEARNINGS.md:186 "UI mockup (issues #2, #3, #26, #27)" (pointer) | *Pointer:* Promoted to `[D-grid-selection-look]` (2026-11-28) |  |
 | `[L-hdr-wallpaper]` | LEARNINGS.md:242 "Other investigations"<br>experiments/X-hdr-wallpaper.md:23 "`[X-hdr-wallpaper]` HDR photos as wallpaper" | macOS shows an HDR photo as wallpaper in SDR | CoverSurface.swift |
@@ -281,7 +283,7 @@ tests"). Line numbers are as of the last run.
 | `[L-mem-thumbnails]` | LEARNINGS.md:120 "Memory"<br>experiments/X-memory.md:162 "`[X-memory]` Where Phases' memory goes" | Thumbnails are small (4–9 MB for 22 images) |  |
 | `[L-mem-timeline]` | LEARNINGS.md:99 "Memory"<br>experiments/X-memory.md:58 "`[X-memory]` Where Phases' memory goes" | Footprint rose and fell with crossfades; not a steady leak |  |
 | `[L-mem-window]` | LEARNINGS.md:117 "Memory"<br>experiments/X-memory.md:154 "`[X-memory]` Where Phases' memory goes" | Opening the window once added about 25 MB that stayed after closing |  |
-| `[L-memory-tools]` | TEST-TOOLS.md:603 "Driving and measuring the Mac in tests" | Measuring memory |  |
+| `[L-memory-tools]` | TEST-TOOLS.md:623 "Driving and measuring the Mac in tests" | Measuring memory |  |
 | `[L-menu-label-dead-zones]` | LEARNINGS.md:190 "UI mockup (issues #2, #3, #26, #27)" | A SwiftUI `Menu` drawn as a custom pop-up (`.menuStyle(.button)`, `.buttonStyle(.plain)`, hover box drawn outside it) had dead zones and … |  |
 | `[L-menubar-launcher-setting]` | LEARNINGS.md:232 "Other investigations"<br>experiments/X-menubar-launcher-setting.md:22 "`[X-menubar-launcher-setting]` Missing menu bar icon under Bitrig" | A Phases launched by Bitrig follows Bitrig's switch in System Settings → Menu Bar |  |
 | `[L-menubar-lazy-restyle]` | LEARNINGS.md:50 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:107 "`[X-persistent-cover]` Keeping a cover up between changes" | macOS sometimes leaves menu bar text the wrong colour with no cover involved; a click in the menu bar corrects it |  |
@@ -291,9 +293,10 @@ tests"). Line numbers are as of the last run.
 | `[L-motion-waits-for-reveal]` | LEARNINGS.md:27 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:35 "`[X-persistent-cover]` Keeping a cover up between changes" | macOS seems to hold its wallpaper-change motion until the new wallpaper is first visible |  |
 | `[L-nas-bookmark-rename]` | LEARNINGS.md:424 "Image sources (issue #33, merge 1)"<br>experiments/X-33-image-sources.md:20 "`[X-33-image-sources]` Image sources: findings from merge 1 of issue #33" | A security-scoped bookmark to a folder on a file server doesn't follow a rename; one to a local folder does |  |
 | `[L-new-space-pauses]` | LEARNINGS.md:223 "Other investigations"<br>experiments/X-new-space-pauses.md:23 "`[X-new-space-pauses]` A new Space read as an outside change" | A new Space's store entries are copies, which read as outside changes | OutsideChangeRuleTests.swift |
-| `[L-no-fullscreen-apps]` | TEST-TOOLS.md:661 "Driving and measuring the Mac in tests" | Activity Monitor doesn't support full screen (it only zooms); use Calendar to test full screen |  |
+| `[L-no-fullscreen-apps]` | TEST-TOOLS.md:681 "Driving and measuring the Mac in tests" | Activity Monitor doesn't support full screen (it only zooms); use Calendar to test full screen |  |
 | `[L-notice-click-launches-copy]` | LEARNINGS.md:168 "Notification clicks"<br>experiments/X-notice-click.md:19 "`[X-notice-click]` What a click on the pause notification does" | Under development, a click on the pause notification can launch a second, differently registered copy of Phases, because `usernoted` brin… |  |
-| `[L-nswindow-screen-rect]` | TEST-TOOLS.md:593 "Driving and measuring the Mac in tests" | `NSWindow(contentRect:…, screen:)` reads the rect relative to that screen, not in global coordinates |  |
+| `[L-nswindow-screen-rect]` | TEST-TOOLS.md:613 "Driving and measuring the Mac in tests" | `NSWindow(contentRect:…, screen:)` reads the rect relative to that screen, not in global coordinates |  |
+| `[L-old-harness-leaked-layout]` | LEARNINGS.md:452 "Test tools" | The real window frame key held a 730 pt wide frame, the size `PauseBannerTests` asks for, before the first run of `[D-test-window-layout]` |  |
 | `[L-one-key-per-button]` | LEARNINGS.md:212 "Other investigations" | An alert button holds one key, so a default Cancel can't also answer Escape and ⌘. by itself, in SwiftUI or AppKit |  |
 | `[L-opaque-cover-freezes-menubar]` | ERRATA.md:66 "Wallpaper and menu bar (macOS)"<br>LEARNINGS.md:30 "Wallpaper, covers, and the menu bar" (pointer)<br>experiments/X-persistent-cover.md:45 "`[X-persistent-cover]` Keeping a cover up between changes" (pointer) | A fully opaque full-screen cover stops the menu bar restyling for new wallpapers; a 99% opaque one doesn't |  |
 | `[L-outside-change-hidden]` | LEARNINGS.md:44 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:76 "`[X-persistent-cover]` Keeping a cover up between changes" | A wallpaper set by anything else while a cover is up is hidden by the cover |  |
@@ -328,8 +331,8 @@ tests"). Line numbers are as of the last run.
 | `[L-sandbox-x0-paths]` | experiments/X-33-sandbox.md:44 "Round B: sandboxed (2026-11-12, macOS 27.2)"<br>LEARNINGS.md:367 "Photos library (issue #33)" (pointer) | In the sandbox, `homeDirectoryForCurrentUser` and `NSHomeDirectory()` both point into the container | SourceLocation.swift, SystemWallpaperCheckTests.swift |
 | `[L-sandbox-x1-no-entitlement]` | LEARNINGS.md:371 "Photos library (issue #33)"<br>experiments/X-33-sandbox.md:64 "Round B: sandboxed (2026-11-12, macOS 27.2)" | Without the Photos entitlement, the sandboxed build still got a Photos prompt |  |
 | `[L-sandbox-x4-container-wallpaper]` | experiments/X-33-sandbox.md:91 "Round B: sandboxed (2026-11-12, macOS 27.2)"<br>LEARNINGS.md:382 "Photos library (issue #33)" (pointer) | A sandboxed Phases can set a file in its container as the wallpaper, and put back one outside it | SystemWallpaperCheckTests.swift |
-| `[L-select-all-outside-window]` | LEARNINGS.md:515 "Test tools" | `selectAllSelectsBothSources` now fails: the driver refuses to click Select All, judging it outside the window, and sends no click |  |
-| `[L-settings-panes]` | TEST-TOOLS.md:626 "Driving and measuring the Mac in tests" | Opening System Settings panes directly |  |
+| `[L-select-all-outside-window]` | LEARNINGS.md:523 "Test tools" | `selectAllSelectsBothSources` now fails: the driver refuses to click Select All, judging it outside the window, and sends no click |  |
+| `[L-settings-panes]` | TEST-TOOLS.md:646 "Driving and measuring the Mac in tests" | Opening System Settings panes directly |  |
 | `[L-settings-popup-look]` | LEARNINGS.md:188 "UI mockup (issues #2, #3, #26, #27)" (pointer) | *Pointer:* Promoted to `[Q-settings-popup-look]` (2026-11-26) |  |
 | `[L-settings-thumbnail-placeholder]` | LEARNINGS.md:392 "Photos library (issue #33)" | System Settings › Wallpaper can show a "?" placeholder (dashed box) instead of the display's thumbnail while a Phases still from a folder… |  |
 | `[L-space-leave-mid-fade]` | LEARNINGS.md:62 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:154 "`[X-persistent-cover]` Keeping a cover up between changes" | Leaving a Space mid-fade sends the change to the Space you arrive on |  |
@@ -341,14 +344,14 @@ tests"). Line numbers are as of the last run.
 | `[L-swipe-before-cover]` | LEARNINGS.md:74 "Wallpaper, covers, and the menu bar"<br>experiments/X-set-target-read.md:60 "`[X-set-target-read]` Which Space a set reaches during a swipe" | A swipe that starts before the cover appears takes the change with it to the new Space |  |
 | `[L-swipe-set-race]` | ERRATA.md:110 "Wallpaper and menu bar (macOS)"<br>LEARNINGS.md:66 "Wallpaper, covers, and the menu bar" (pointer)<br>experiments/X-set-target-read.md:30 "`[X-set-target-read]` Which Space a set reaches during a swipe" (pointer) | A fade that ends during the swipe can still set the wallpaper on the arrival Space, even though the cover says its own Space is showing |  |
 | `[L-swipe-set-read]` | LEARNINGS.md:67 "Wallpaper, covers, and the menu bar"<br>experiments/X-set-target-read.md:31 "`[X-set-target-read]` Which Space a set reaches during a swipe" | Reading the wallpaper just before a set doesn't predict which Space the set reaches |  |
-| `[L-synthetic-clicks]` | TEST-TOOLS.md:637 "Driving and measuring the Mac in tests" | Synthetic input that works |  |
-| `[L-test-window-height]` | TEST-TOOLS.md:598 "Driving and measuring the Mac in tests" | A borderless 240 pt harness window came out 241 pt tall on two displays |  |
+| `[L-synthetic-clicks]` | TEST-TOOLS.md:657 "Driving and measuring the Mac in tests" | Synthetic input that works |  |
+| `[L-test-window-height]` | TEST-TOOLS.md:618 "Driving and measuring the Mac in tests" | A borderless 240 pt harness window came out 241 pt tall on two displays |  |
 | `[L-tint-on-highlight]` | LEARNINGS.md:136 "Sidebar rows" (pointer)<br>experiments/X-active-badge-highlight.md:29 "`[X-active-badge-highlight]` The Active badge on the selection highlight" (pointer) | *Pointer:* Promoted to `[Q-tint-on-highlight]` (2026-11-06) |  |
 | `[L-toolbar-items-crash]` | LEARNINGS.md:180 "UI mockup (issues #2, #3, #26, #27)"<br>experiments/X-ui-mockup.md:33 "`[X-ui-mockup]` Interface mockup" | SwiftUI toolbar items crashed the window on open, likely colliding with `WindowLayoutConfigurator`'s own toolbar |  |
-| `[L-twitch-measurement]` | TEST-TOOLS.md:612 "Driving and measuring the Mac in tests" | Measuring a twitch |  |
+| `[L-twitch-measurement]` | TEST-TOOLS.md:632 "Driving and measuring the Mac in tests" | Measuring a twitch |  |
 | `[L-twitch-returns]` | LEARNINGS.md:86 "Wallpaper, covers, and the menu bar"<br>experiments/X-cover-settle.md:31 "The twitch returns" | On macOS 27.2 (draft 22) the twitch came back because the 0.5 s settle removed the cover just before macOS's own motion; the fix was the … |  |
 | `[L-ui-tests-sandboxed]` | LEARNINGS.md:450 "Test tools" (pointer) | *Pointer:* Promoted to TEST-TOOLS.md |  |
-| `[L-window-size-ignored]` | LEARNINGS.md:490 "Test tools" | The harness's `windowSize` didn't size the window |  |
+| `[L-window-size-ignored]` | LEARNINGS.md:498 "Test tools" | The harness's `windowSize` didn't size the window |  |
 
 ## Experiments `[X-…]`
 
@@ -379,6 +382,7 @@ tests"). Line numbers are as of the last run.
 | `[X-set-target-read]` | experiments/X-set-target-read.md:1 | Which Space a set reaches during a swipe |  |
 | `[X-settings-popup-look]` | experiments/X-settings-popup-look.md:1 | Can the editor's pop-ups look like System Settings'? |  |
 | `[X-stale-app-icon]` | experiments/X-stale-app-icon.md:1 | Old app icon in the brand panel after an icon change |  |
+| `[X-test-window-layout]` | experiments/X-test-window-layout.md:1 | Test mode guarding its own window layout | TestLayoutGuard.swift |
 | `[X-tip-anchor]` | experiments/X-tip-anchor.md:1 | Anchoring the first-close tip to the menu bar icon | FirstCloseTip.swift, OnboardingTests.swift |
 | `[X-ui-mockup]` | experiments/X-ui-mockup.md:1 | Interface mockup |  |
 | `[X-ui-tests-sandboxed]` | experiments/X-ui-tests-sandboxed.md:1 | First fast-suite run since the sandbox |  |
