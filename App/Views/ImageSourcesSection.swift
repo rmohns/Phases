@@ -296,6 +296,10 @@ private struct ImageSourceRow: View {
   private var problem: SourceProblem? { library.sourceProblems[source.id] }
   /// [D-refused-shown]
   private var refused: [String] { library.refusedItems[source.id] ?? [] }
+  /// [D-problem-info-symbol] Extra space before Locate… or Grant Access…,
+  /// on top of the row's 4 pt, so the button reads as an action after the
+  /// information rather than one more piece of it.
+  private static let buttonGap: CGFloat = 6
 
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -343,6 +347,8 @@ private struct ImageSourceRow: View {
               Button("Locate…", action: locate)
                 .controlSize(.small)
                 .fixedSize()
+                // [D-problem-info-symbol] Set apart by space, not a bullet.
+                .padding(.leading, Self.buttonGap)
             }
           } else {
             Text(imageCount)
@@ -365,6 +371,7 @@ private struct ImageSourceRow: View {
               Button("Grant Access…", action: grantAccess)
                 .controlSize(.small)
                 .fixedSize()
+                .padding(.leading, Self.buttonGap)
                 .accessibilityIdentifier("grantAccess")
             }
           }
@@ -408,9 +415,10 @@ private struct ImageSourceRow: View {
   }
 }
 
-/// [D-problem-info-symbol] A source row's orange warning, then an info
-/// symbol; hovering over either shows `explanation`. VoiceOver reads the
-/// text and the explanation, not the symbol.
+/// [D-problem-info-symbol] A source row's orange warning text, then a gray
+/// info symbol close against it, no warning symbol; hovering over either
+/// shows `explanation`. VoiceOver reads the text and the explanation, not
+/// the symbol.
 private struct SourceWarningLabel: View {
   var text: String
   var explanation: String
@@ -418,7 +426,7 @@ private struct SourceWarningLabel: View {
 
   var body: some View {
     HStack(spacing: 3) {
-      Label(text, systemImage: "exclamationmark.triangle")
+      Text(text)
         .foregroundStyle(.orange)
       Image(systemName: "info.circle")
     }

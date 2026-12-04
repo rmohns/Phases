@@ -252,12 +252,26 @@ in detail: [photos.md](photos.md).
   - A drive that isn't connected is **Not found**; Phases doesn't mount
     drives to look `[D-source-location]`, and the tooltip names the case.
   - VoiceOver reads the label and the tooltip's text.
-  - `[D-problem-info-symbol]` **An info symbol (`info.circle`) follows
-    the label**, and hovering over either shows the tooltip. The same goes
-    for `[D-refused-shown]`'s label. The symbol is hidden from VoiceOver,
-    which already reads the tooltip's text with the label.
-    - *Why:* a tooltip on plain text gives no sign that it's there
-      (author, 2026-12-03).
+  - `[D-problem-info-symbol]` **The label is orange text followed by a
+    gray info symbol (`info.circle`), with no warning symbol**, and
+    hovering over either shows the tooltip. The same goes for
+    `[D-refused-shown]`'s label. The row's second line reads `~/Pictures/Trips
+    • Not found ⓘ   Locate…`: bullets separate the pieces of information,
+    the info symbol sits tight against its text, and the button (Locate…
+    or Grant Access…) is set apart by a wider gap, not a bullet. The
+    symbol is hidden from VoiceOver, which already reads the tooltip's
+    text with the label.
+    - *Why the symbol:* a tooltip on plain text gives no sign that it's
+      there (author, 2026-12-03).
+    - *Why no warning symbol:* with both, the spacing grouped the warning
+      symbol with the path and the text with the info symbol and button;
+      the warning symbol was decoration, and the orange words already say
+      what's wrong, so nothing depends on color alone. *Why space, not a
+      bullet, before the button:* bullets separate information; a button
+      after one reads as a third piece of it (author and Claude,
+      2026-12-03).
+    - *Replaced:* the first build of draft 75, which showed a warning
+      symbol before the text and put 4 pt between every item.
   - The empty grid's message, "The image source can't be opened. Check
     Settings.", is unchanged: Settings is where the reason is.
   - *Why:* "Can't open" was true in every case but told the user nothing;
@@ -271,8 +285,8 @@ in detail: [photos.md](photos.md).
   not skipped silently** (draft 75; GitHub issues #41 and #20). When a
   scan finds links, aliases, or subfolders macOS refuses to let Phases
   read ("not permitted" `[D-links-outside-refused]`), the source's row
-  adds, after its count: `• 2 can't be read`, in orange, with a warning
-  symbol, followed by the info symbol of `[D-problem-info-symbol]`.
+  adds, after its count: `• 2 can't be read`, in orange, followed by the
+  info symbol of `[D-problem-info-symbol]`.
   - A tooltip names them, by their path in the source, up to ten, then
     "and 3 more": "Phases isn't permitted to read these, so their images
     aren't shown: _link.png, Winter/old.jpg. Links and aliases that point
