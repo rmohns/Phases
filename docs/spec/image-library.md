@@ -252,6 +252,12 @@ in detail: [photos.md](photos.md).
   - A drive that isn't connected is **Not found**; Phases doesn't mount
     drives to look `[D-source-location]`, and the tooltip names the case.
   - VoiceOver reads the label and the tooltip's text.
+  - `[D-problem-info-symbol]` **An info symbol (`info.circle`) follows
+    the label**, and hovering over either shows the tooltip. The same goes
+    for `[D-refused-shown]`'s label. The symbol is hidden from VoiceOver,
+    which already reads the tooltip's text with the label.
+    - *Why:* a tooltip on plain text gives no sign that it's there
+      (author, 2026-12-03).
   - The empty grid's message, "The image source can't be opened. Check
     Settings.", is unchanged: Settings is where the reason is.
   - *Why:* "Can't open" was true in every case but told the user nothing;
@@ -266,7 +272,7 @@ in detail: [photos.md](photos.md).
   scan finds links, aliases, or subfolders macOS refuses to let Phases
   read ("not permitted" `[D-links-outside-refused]`), the source's row
   adds, after its count: `• 2 can't be read`, in orange, with a warning
-  symbol.
+  symbol, followed by the info symbol of `[D-problem-info-symbol]`.
   - A tooltip names them, by their path in the source, up to ten, then
     "and 3 more": "Phases isn't permitted to read these, so their images
     aren't shown: _link.png, Winter/old.jpg. Links and aliases that point

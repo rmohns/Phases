@@ -333,15 +333,11 @@ private struct ImageSourceRow: View {
             .accessibilityHidden(true)
           if let problem {
             // [D-source-problems] The cause, not a bare "Can't open".
-            let explanation = problem.explanation(isPhotosFolder: source.kind == .photosFolder)
-            Label(problem.label, systemImage: "exclamationmark.triangle")
-              .foregroundStyle(.orange)
-              .fixedSize()
-              .help(explanation)
-              .accessibilityElement(children: .ignore)
-              .accessibilityLabel(problem.label)
-              .accessibilityHint(explanation)
-              .accessibilityIdentifier("imageSourceProblem")
+            SourceWarningLabel(
+              text: problem.label,
+              explanation: problem.explanation(isPhotosFolder: source.kind == .photosFolder),
+              identifier: "imageSourceProblem"
+            )
             // An album isn't somewhere to look for [D-photos-sources].
             if source.isInFileSystem {
               Button("Locate…", action: locate)
@@ -357,18 +353,14 @@ private struct ImageSourceRow: View {
               .accessibilityIdentifier("imageSourceCount")
             // [D-refused-shown] Items macOS wouldn't let Phases read.
             if !refused.isEmpty {
-              let explanation = SourceProblem.refusedExplanation(refused)
               Text("•")
                 .accessibilityHidden(true)
-              Label(SourceProblem.refusedSummary(count: refused.count), systemImage: "exclamationmark.triangle")
-                .monospacedDigit()
-                .foregroundStyle(.orange)
-                .fixedSize()
-                .help(explanation)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(SourceProblem.refusedSummary(count: refused.count))
-                .accessibilityHint(explanation)
-                .accessibilityIdentifier("imageSourceRefused")
+              SourceWarningLabel(
+                text: SourceProblem.refusedSummary(count: refused.count),
+                explanation: SourceProblem.refusedExplanation(refused),
+                identifier: "imageSourceRefused"
+              )
+              .monospacedDigit()
               // [D-link-access]
               Button("Grant Access…", action: grantAccess)
                 .controlSize(.small)
@@ -413,5 +405,29 @@ private struct ImageSourceRow: View {
       library.setIncludesSubfolders(isOn, for: source.id)
       scheduler.evaluate(reloadingLibrary: false)
     }
+  }
+}
+
+/// [D-problem-info-symbol] A source row's orange warning, then an info
+/// symbol; hovering over either shows `explanation`. VoiceOver reads the
+/// text and the explanation, not the symbol.
+private struct SourceWarningLabel: View {
+  var text: String
+  var explanation: String
+  var identifier: String
+
+  var body: some View {
+    HStack(spacing: 3) {
+      Label(text, systemImage: "exclamationmark.triangle")
+        .foregroundStyle(.orange)
+      Image(systemName: "info.circle")
+    }
+    .fixedSize()
+    .contentShape(.rect)
+    .help(explanation)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(text)
+    .accessibilityHint(explanation)
+    .accessibilityIdentifier(identifier)
   }
 }
