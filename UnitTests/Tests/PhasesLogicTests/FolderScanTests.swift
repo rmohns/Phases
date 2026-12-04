@@ -234,4 +234,45 @@ struct FolderScanTests {
     #expect(FolderScan.isNotPermitted(wrapped))
     #expect(!FolderScan.isNotPermitted(NSError(domain: NSCocoaErrorDomain, code: NSFileReadNoSuchFileError)))
   }
+
+  // MARK: Grant Access [D-link-access]
+
+  @Test func linkTargetReadsSymlinksAndAliasesWithoutFollowing() throws {
+    defer { cleanUp() }
+    let outside = try folder("Outside", in: root)
+    let target = try image("far.png", in: outside)
+    try folder("")
+    try symlink("_abs.png", to: target.path(percentEncoded: false))
+    try symlink("_rel.png", to: "../Outside/far.png")
+    try alias("_alias.png", to: target)
+    try image("plain.png")
+    let resolved = target.resolvingSymlinksInPath().path(percentEncoded: false)
+    for name in ["_abs.png", "_rel.png", "_alias.png"] {
+      let found = try #require(FolderScan.linkTarget(of: library.appending(path: name)), "\(name) has no target")
+      #expect(found.resolvingSymlinksInPath().path(percentEncoded: false) == resolved, "\(name)")
+    }
+    #expect(FolderScan.linkTarget(of: library.appending(path: "plain.png")) == nil)
+  }
+
+  @Test func grantStartsInTheTargetsFolderElseTheSource() throws {
+    defer { cleanUp() }
+    let outside = try folder("Outside", in: root)
+    let target = try image("far.png", in: outside)
+    try folder("")
+    try symlink("_link.png", to: target.path(percentEncoded: false))
+    let start = FolderScan.grantStartFolder(forRefused: "_link.png", in: library)
+    #expect(
+      start.resolvingSymlinksInPath().path(percentEncoded: false)
+        == outside.resolvingSymlinksInPath().path(percentEncoded: false)
+    )
+    #expect(FolderScan.grantStartFolder(forRefused: "Locked", in: library) == library)
+  }
+
+  @Test func isWithinComparesWholePathParts() {
+    let base = URL(filePath: "/tmp/Grants/Photos", directoryHint: .isDirectory)
+    #expect(FolderScan.isWithin(base, base))
+    #expect(FolderScan.isWithin(base.appending(path: "Winter"), base))
+    #expect(!FolderScan.isWithin(URL(filePath: "/tmp/Grants/Photos2"), base))
+    #expect(!FolderScan.isWithin(URL(filePath: "/tmp/Grants"), base))
+  }
 }

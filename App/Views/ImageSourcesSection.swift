@@ -18,6 +18,8 @@ struct ImageSourcesSection: View {
   private enum FolderPickerPurpose: Equatable {
     case add
     case locate(String)
+    /// [D-link-access] Grant Access… for the source's refused links.
+    case grant(String)
   }
 
   private var library: ImageLibrary { scheduler.library }
@@ -48,6 +50,11 @@ struct ImageSourcesSection: View {
       guard case .success(let url) = result else { return }
       chose(url, for: pickerPurpose)
     }
+    // [D-link-access] Only Grant Access… sets these; nil leaves the
+    // picker as it was for Add and Locate….
+    .fileDialogDefaultDirectory(grantPicker?.start)
+    .fileDialogMessage(grantPicker.map { Text($0.message) })
+    .fileDialogConfirmationLabel(grantPicker.map { _ in Text("Grant Access") })
     // [D-photos-sources]
     .sheet(isPresented: $isChoosingAlbum) {
       PhotosAlbumSheet(library: library) { collection in
@@ -83,6 +90,8 @@ struct ImageSourcesSection: View {
       ForEach(library.sources) { source in
         ImageSourceRow(scheduler: scheduler, source: source) {
           pick(for: .locate(source.id))
+        } grantAccess: {
+          pick(for: .grant(source.id))
         }
         .tag(source.id)
       }
@@ -176,6 +185,16 @@ struct ImageSourcesSection: View {
     Binding { pendingRemoval != nil } set: { if !$0 { pendingRemoval = nil } }
   }
 
+  /// [D-link-access] Where Grant Access…'s picker starts, and its message.
+  private var grantPicker: (start: URL?, message: String)? {
+    guard case .grant(let id) = pickerPurpose else { return nil }
+    let first = library.refusedItems[id]?.first.map { ($0 as NSString).lastPathComponent } ?? "the linked images"
+    return (
+      library.grantStartFolder(for: id),
+      "Choose the folder that holds “\(first)”, or one above it, so Phases can read it."
+    )
+  }
+
   private func pick(for purpose: FolderPickerPurpose) {
     pickerPurpose = purpose
     isPicking = true
@@ -192,6 +211,8 @@ struct ImageSourcesSection: View {
       }
     case .locate(let id):
       library.locate(id, at: url)
+    case .grant(let id):
+      library.grantAccess(id, to: url)
     }
     scheduler.evaluate(reloadingLibrary: false)
   }
@@ -267,9 +288,18 @@ private struct ImageSourceRow: View {
   var scheduler: WallpaperScheduler
   var source: ImageSource
   var locate: () -> Void
+  /// [D-link-access]
+  var grantAccess: () -> Void
 
   private var library: ImageLibrary { scheduler.library }
-  private var isUnreachable: Bool { library.unreachableSources.contains(source.id) }
+  /// [D-source-problems]
+  private var problem: SourceProblem? { library.sourceProblems[source.id] }
+  /// [D-refused-shown]
+  private var refused: [String] { library.refusedItems[source.id] ?? [] }
+  /// [D-problem-info-symbol] Extra space before Locate… or Grant Access…,
+  /// on top of the row's 4 pt, so the button reads as an action after the
+  /// information rather than one more piece of it.
+  private static let buttonGap: CGFloat = 6
 
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -305,15 +335,20 @@ private struct ImageSourceRow: View {
             .accessibilityIdentifier("imageSourceLocation")
           Text("•")
             .accessibilityHidden(true)
-          if isUnreachable {
-            Label("Can't open", systemImage: "exclamationmark.triangle")
-              .foregroundStyle(.orange)
-              .fixedSize()
+          if let problem {
+            // [D-source-problems] The cause, not a bare "Can't open".
+            SourceWarningLabel(
+              text: problem.label,
+              explanation: problem.explanation(isPhotosFolder: source.kind == .photosFolder),
+              identifier: "imageSourceProblem"
+            )
             // An album isn't somewhere to look for [D-photos-sources].
             if source.isInFileSystem {
               Button("Locate…", action: locate)
                 .controlSize(.small)
                 .fixedSize()
+                // [D-problem-info-symbol] Set apart by space, not a bullet.
+                .padding(.leading, Self.buttonGap)
             }
           } else {
             Text(imageCount)
@@ -322,6 +357,23 @@ private struct ImageSourceRow: View {
               // (as it did Choose…, found 2026-10-29).
               .fixedSize()
               .accessibilityIdentifier("imageSourceCount")
+            // [D-refused-shown] Items macOS wouldn't let Phases read.
+            if !refused.isEmpty {
+              Text("•")
+                .accessibilityHidden(true)
+              SourceWarningLabel(
+                text: SourceProblem.refusedSummary(count: refused.count),
+                explanation: SourceProblem.refusedExplanation(refused),
+                identifier: "imageSourceRefused"
+              )
+              .monospacedDigit()
+              // [D-link-access]
+              Button("Grant Access…", action: grantAccess)
+                .controlSize(.small)
+                .fixedSize()
+                .padding(.leading, Self.buttonGap)
+                .accessibilityIdentifier("grantAccess")
+            }
           }
         }
         .font(.caption)
@@ -360,5 +412,30 @@ private struct ImageSourceRow: View {
       library.setIncludesSubfolders(isOn, for: source.id)
       scheduler.evaluate(reloadingLibrary: false)
     }
+  }
+}
+
+/// [D-problem-info-symbol] A source row's orange warning text, then a gray
+/// info symbol close against it, no warning symbol; hovering over either
+/// shows `explanation`. VoiceOver reads the text and the explanation, not
+/// the symbol.
+private struct SourceWarningLabel: View {
+  var text: String
+  var explanation: String
+  var identifier: String
+
+  var body: some View {
+    HStack(spacing: 3) {
+      Text(text)
+        .foregroundStyle(.orange)
+      Image(systemName: "info.circle")
+    }
+    .fixedSize()
+    .contentShape(.rect)
+    .help(explanation)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(text)
+    .accessibilityHint(explanation)
+    .accessibilityIdentifier(identifier)
   }
 }

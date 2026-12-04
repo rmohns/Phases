@@ -27,8 +27,12 @@ in detail: [photos.md](photos.md).
     - *Why:* two lines instead of three keeps the list compact (author,
       2026-11-12). The cost is that a long location shows less of
       itself, hence the truncation rule and the tooltip.
-    - A source that can't be opened shows "Can't open" and **Locate…**
-      in place of the count (see "A source that can't be opened" below).
+    - A source that can't be opened shows what's wrong ("Not found",
+      "No permission", …) and **Locate…** in place of the count (see "A
+      source that can't be opened" below, `[D-source-problems]`).
+    - A source with items Phases may not read shows how many after the
+      count: `~/Pictures/Walls • 77 images • 2 can't be read`
+      `[D-refused-shown]`.
   - **Adding, removing, and the context menu.**
     - **+** adds a folder and **−** removes the selected one. They follow
       `[D-sidebar-footer-style]`: each button is a 24 × 23 pt cell and
@@ -136,8 +140,9 @@ in detail: [photos.md](photos.md).
   - A link to something macOS protects (Desktop, Documents, Downloads,
     iCloud Drive, network or removable drives) may make macOS ask for
     permission the first time (*recalled*, not tested with Phases). If
-    access is refused, that item is skipped. Whether to show it as "can't
-    open" instead is open (issue #20).
+    access is refused, that item is skipped, and the source's Settings row
+    says so `[D-refused-shown]` (draft 75; until then it was skipped
+    silently, and whether to show it was open, issue #20).
   - In the sandbox (draft 58), a link or alias pointing outside the source
     folder is refused the same way, and the diagnostics log names it
     `[D-links-outside-refused]`.
@@ -212,15 +217,153 @@ in detail: [photos.md](photos.md).
     Locate… `[D-sandbox-settings-move]`.
 - **A source that can't be opened** (a drive that isn't connected, a
   folder that was deleted or moved somewhere its bookmark and location
-  can't find) shows "Can't open" in its Settings row, with a **Locate…**
-  button that picks the folder again and keeps the source's ID, so its
-  selections come back. Until then its images count as missing.
+  can't find) shows what's wrong in its Settings row `[D-source-problems]`,
+  with a **Locate…** button that picks the folder again and keeps the
+  source's ID, so its selections come back. Until then its images count
+  as missing.
   - Renaming a folder Phases can still reach updates its row: verified
     2026-11-12 by the author, for a local folder while Phases ran. On a
     file server, a renamed folder showed "Can't open" instead, and
     Locate… brought its phase's selections back (verified, same day).
     The bookmark doesn't follow a rename there (LEARNINGS.md
     `[L-nas-bookmark-rename]`).
+- `[D-source-problems]` **A source that can't be opened says why** (draft
+  75, GitHub issue #44). The row's short label, in place of the count,
+  names the one cause Phases found; a tooltip on it says what happened and
+  what to do:
+
+  | Cause | Label | Tooltip |
+  |---|---|---|
+  | Folder: nothing at its bookmark or saved location | **Not found** | "Phases can't find this folder. It may have been moved, renamed, or deleted, or be on a drive that isn't connected. Use Locate… to choose it again." |
+  | Folder: there, but Phases may not read it | **No permission** | "This folder is there, but macOS doesn't let Phases read it. Use Locate… to choose it again, which gives Phases permission." |
+  | Photos source, Photos access off | **No Photos access** | "Phases isn't allowed to use Photos. Turn it on in System Settings › Privacy & Security › Photos." |
+  | Photos source, album or folder gone | **Not in Photos** | "This album is no longer in Photos. It may have been deleted. Remove it, or add the album again." (folder of albums: "This folder…") |
+
+  - Folders keep **Locate…** for both causes; Photos sources have none, as
+    before `[D-photos-sources]`.
+  - **How the cause is told:** the folder's bookmark, and failing that
+    its saved location, is checked. If either leads to a folder macOS
+    refuses to read ("not permitted": `EPERM`/`EACCES`, or a folder
+    that's there but can't be listed), the cause is **No permission**;
+    otherwise **Not found**. A folder whose own listing is refused during
+    a scan, though its bookmark opened, is **No permission** too.
+    *Why prefer No permission:* if any route shows the folder exists,
+    "not found" would be untrue. Pure, unit-tested (`SourceProblem`).
+  - A drive that isn't connected is **Not found**; Phases doesn't mount
+    drives to look `[D-source-location]`, and the tooltip names the case.
+  - VoiceOver reads the label and the tooltip's text.
+  - `[D-problem-info-symbol]` **The label is orange text followed by a
+    gray info symbol (`info.circle`), with no warning symbol**, and
+    hovering over either shows the tooltip. The same goes for
+    `[D-refused-shown]`'s label. The row's second line reads `~/Pictures/Trips
+    • Not found ⓘ   Locate…`: bullets separate the pieces of information,
+    the info symbol sits tight against its text, and the button (Locate…
+    or Grant Access…) is set apart by a wider gap, not a bullet. The
+    symbol is hidden from VoiceOver, which already reads the tooltip's
+    text with the label.
+    - *Why the symbol:* a tooltip on plain text gives no sign that it's
+      there (author, 2026-12-03).
+    - *Why no warning symbol:* with both, the spacing grouped the warning
+      symbol with the path and the text with the info symbol and button;
+      the warning symbol was decoration, and the orange words already say
+      what's wrong, so nothing depends on color alone. *Why space, not a
+      bullet, before the button:* bullets separate information; a button
+      after one reads as a third piece of it (author and Claude,
+      2026-12-03).
+    - *Replaced:* the first build of draft 75, which showed a warning
+      symbol before the text and put 4 pt between every item.
+  - The empty grid's message, "The image source can't be opened. Check
+    Settings.", is unchanged: Settings is where the reason is.
+  - *Why:* "Can't open" was true in every case but told the user nothing;
+    "the error message should clearly indicate what the truth is, even if
+    the resolution is nearly the same action" (author, GitHub issue #44,
+    2026-11-22).
+  - *Replaced:* drafts up to 73, where every cause showed "Can't open".
+    Older mentions of "Can't open" in the spec mean whichever label
+    applies.
+- `[D-refused-shown]` **Items Phases may not read are shown in Settings,
+  not skipped silently** (draft 75; GitHub issues #41 and #20). When a
+  scan finds links, aliases, or subfolders macOS refuses to let Phases
+  read ("not permitted" `[D-links-outside-refused]`), the source's row
+  adds, after its count: `• 2 can't be read`, in orange, followed by the
+  info symbol of `[D-problem-info-symbol]`.
+  - A tooltip names them, by their path in the source, up to ten, then
+    "and 3 more": "Phases isn't permitted to read these, so their images
+    aren't shown: _link.png, Winter/old.jpg. Links and aliases that point
+    outside the folder can't be read; use Grant Access… to let Phases
+    read them, or move the images into the folder." VoiceOver reads the
+    same.
+  - The images stay out of the grid: there's nothing to show for them.
+    No "can't open" tiles. *Why:* a tile per refused link would fill the
+    grid with things that can't be selected or set; the row is where
+    sources are fixed (Claude's call, author authorized building without
+    review, 2026-12-03).
+  - The folder itself refused is a source problem, **No permission**
+    `[D-source-problems]`, not a count.
+  - **Broken links stay silently skipped** (target gone), as any
+    unsupported file is `[D-follow-links]`. *Why:* a broken link is the
+    user's own leftover, and Finder already marks it; reporting them could
+    be a later change if wanted.
+  - A **Grant Access…** button follows the note, so the images can show
+    `[D-link-access]`.
+  - *Why:* in the sandbox every link outside its folder is refused, and
+    until draft 75 the image just vanished with no explanation unless
+    diagnostics were on (*verified* by the author, 2026-11-22).
+- `[D-link-access]` **Grant Access… lets Phases read what a source's
+  links point to** (draft 75, GitHub issue #40). In the sandbox a
+  source's bookmark covers its own folder only, so a link pointing
+  elsewhere is refused `[D-links-outside-refused]`.
+  - **Grant Access…** sits after the "can't be read" note
+    `[D-refused-shown]`. It opens a folder picker, titled with the
+    confirm button **Grant Access** and the message "Choose the folder
+    that holds “<first item>”, or one above it, so Phases can read it.",
+    starting in the folder that holds the first refused item's target
+    (read from the link itself, without following it), else in the
+    source's folder.
+  - The picked folder's security-scoped, read-only bookmark
+    `[D-scoped-bookmarks]` is saved **on the source**, in a list of
+    granted folders; picking one already granted, or inside one, adds
+    nothing. One grant covers every link into that folder and below, so
+    picking a folder above several targets fixes them all.
+  - Phases opens a source's granted folders whenever it opens the source
+    itself: scanning, thumbnails, and setting the wallpaper. The links
+    then show in the grid under their own names, as any link does
+    `[D-follow-links]`, and the count drops by what the grant covered.
+  - **Per source, not global:** removing the source drops its grants;
+    undoing the removal brings them back with it `[D-undo-remove-source]`.
+    Two sources linking into one folder each need their own grant.
+    *Why:* a grant is tied to the links that needed it, so nothing
+    outlives them unseen (Claude's call, 2026-12-03).
+  - **A grant that stops working** (folder moved, deleted, or its
+    bookmark stale) is simply not opened; the links it covered come back
+    as "can't be read", with Grant Access… again. Nothing else shows
+    for it. A grant that doesn't help (the picked folder doesn't hold the
+    targets) is kept but does nothing; accepted for now.
+  - The tooltip of `[D-refused-shown]` then ends "…use Grant Access… to
+    let Phases read them, or move the images into the folder."
+  - *Why a picker:* macOS grants a sandboxed app access to a folder
+    outside its container only through the user picking it (or dropping
+    it), *recalled*. Asking per source with one picker, rather than per
+    link, keeps it to one step for the usual case of links into one
+    place.
+  - *Not verified* that a grant made this way lets the scan follow a
+    symlink or alias inside the source into the granted folder
+    (*hypothesis*: the sandbox checks the resolved path, so it should).
+    Hands-on check pending.
+  - *Verified* 2026-12-03 by Claude, draft 75 Debug build (sandboxed),
+    in test mode on the author's Mac: a source folder in
+    `~/Library/Caches/PhasesUITests/` holding `inside.png`, a symlink to
+    it, and a symlink to `/tmp/phases-outside/outside.png`. Its row
+    read "2 images • 1 can't be read" with Grant Access…; the picker
+    opened in `phases-outside` titled "Choose the folder that holds
+    “link-outside.png”, or one above it, so Phases can read it."
+    Granting it turned the row to "3 images" with no note, and the grid
+    showed `link-outside.png`'s thumbnail. In the same launch a missing
+    source read **Not found** and `~/Pictures` (no bookmark, outside the
+    sandbox) **No permission**, each with Locate… `[D-source-problems]`
+    (screenshots seen by Claude, not kept). Not checked: a grant after a
+    relaunch (test mode doesn't save sources), undo bringing grants
+    back, Photos access off, VoiceOver.
 - The Phases window shows the library as a **thumbnail grid**, grouped under a
   heading per source (its folder's name), and under that a heading per
   subfolder when that source includes subfolders. With one source, the

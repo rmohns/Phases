@@ -164,13 +164,17 @@ never by hand in the project file `[D-xcode-project]`.
     (target gone) is still skipped silently; only "not permitted" is
     logged.
   - Getting access to them (a second folder picker aimed at the target,
-    and a second bookmark) is a later change, with issue #17.
+    and a second bookmark) is a later change, with issue #17. Built in
+    draft 75 as Grant Access… `[D-link-access]`.
+  - *Added draft 75:* the source's Settings row also counts them, with a
+    tooltip naming each `[D-refused-shown]`; the log line stays.
 - **A folder found only by its saved location can't be read in the
   sandbox,** because only a bookmark or a fresh pick grants access
   `[D-source-location]`. When the bookmark fails and the location leads
   to a folder Phases isn't allowed to list, the source shows "Can't
   open" with **Locate…** (see "Image library"), instead of looking
-  empty. Outside the sandbox this changes nothing: a folder Phases finds
+  empty. From draft 75 the label is **No permission**
+  `[D-source-problems]`. Outside the sandbox this changes nothing: a folder Phases finds
   it can list.
 - **New bookmarks are read-only** (`securityScopeAllowOnlyReadAccess`),
   matching the read-only entitlement `[D-scoped-bookmarks]`.

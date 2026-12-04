@@ -33,6 +33,10 @@ struct ImageSource: Codable, Equatable, Identifiable {
   /// The album's or Photos folder's name, refreshed from Photos at each
   /// reload. Nil for folders, whose name comes from `location`.
   var title: String?
+  /// [D-link-access] Security-scoped, read-only bookmarks of folders the
+  /// user granted with Grant Access…, so links in this source pointing
+  /// into them can be read. Opened whenever the source is.
+  var grantedFolders: [Data] = []
 
   init(
     id: String, kind: Kind = .folder, bookmark: Data? = nil, location: String, includesSubfolders: Bool = false,
@@ -89,6 +93,7 @@ extension ImageSource {
     includesSubfolders = try container.decodeIfPresent(Bool.self, forKey: .includesSubfolders) ?? false
     photosID = try container.decodeIfPresent(String.self, forKey: .photosID)
     title = try container.decodeIfPresent(String.self, forKey: .title)
+    grantedFolders = try container.decodeIfPresent([Data].self, forKey: .grantedFolders) ?? []
   }
 }
 

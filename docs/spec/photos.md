@@ -279,7 +279,8 @@ Draft 54, issue #33 merge #2; the cache rules redone in draft 65 (issue
     "Phases doesn't have access to Photos" with an **Open Privacy &
     Security Settings…** button. Every Photos source shows "Can't open"
     the same way, and its photos count as missing. Folder sources carry
-    on.
+    on. From draft 75 the label is **No Photos access**, with a tooltip
+    pointing to System Settings `[D-source-problems]`.
   - macOS has no limited-library mode for Photos access, only all or
     nothing (*recalled*; iOS has one).
   - A new build of Phases asks again `[L-photos-new-build-asks]`. That
@@ -287,7 +288,9 @@ Draft 54, issue #33 merge #2; the cache rules redone in draft 65 (issue
 - **A Photos source Phases can't open** (access refused, or the album or
   folder deleted in Photos) shows "Can't open" in its row, with no
   Locate… (an album isn't somewhere to look for). Its photos count as
-  missing, as a folder's do. A deleted photo, or one taken out of the
+  missing, as a folder's do. From draft 75 the label says which:
+  **No Photos access** or **Not in Photos** `[D-source-problems]`. A
+  deleted photo, or one taken out of the
   album, shows as missing in the phase editor, as a deleted file does.
 - `[D-photos-changes]` **Album changes show up while Phases runs.** Adding
   photos to an album, removing them, reordering it, or renaming it

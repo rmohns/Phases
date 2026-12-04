@@ -16,13 +16,22 @@ final class ImageLibrary {
   private(set) var listing = LibraryListing()
   /// Images per source at the last reload.
   private(set) var imageCounts: [String: Int] = [:]
+  /// [D-source-problems] Why each source that couldn't be opened at the
+  /// last reload couldn't be.
+  private(set) var sourceProblems: [String: SourceProblem] = [:]
   /// Sources whose folder couldn't be opened at the last reload.
-  private(set) var unreachableSources: Set<String> = []
+  var unreachableSources: Set<String> { Set(sourceProblems.keys) }
+  /// [D-refused-shown] Per source, the items macOS wouldn't let Phases
+  /// read at the last reload, by path in the source, in display order.
+  private(set) var refusedItems: [String: [String]] = [:]
   /// Photos sources that are shared albums, at the last reload.
   private(set) var sharedAlbumSources: Set<String> = []
 
   /// Where each source's folder was found at the last reload.
   @ObservationIgnored private var folderURLs: [String: URL] = [:]
+  /// [D-link-access] Each source's granted folders that resolved at the
+  /// last reload; opened whenever the source is.
+  @ObservationIgnored private var grantedURLs: [String: [URL]] = [:]
   /// Set when the saved list didn't decode, so it isn't overwritten.
   @ObservationIgnored private var isSavingBlocked = false
 
@@ -225,14 +234,16 @@ final class ImageLibrary {
   func reload() {
     var scans: [(sourceID: String, entries: [LibraryListing.Entry])] = []
     var counts: [String: Int] = [:]
-    var unreachable: Set<String> = []
+    var problems: [String: SourceProblem] = [:]
+    var refused: [String: [String]] = [:]
     var renamed = false
     var shared: Set<String> = []
     for source in sources {
       if source.isPhotos {
         // [D-photos-sources] Nil when access is off or the album is gone.
         guard let photosID = source.photosID, let contents = photos?.contents(of: source.kind, id: photosID) else {
-          unreachable.insert(source.id)
+          // [D-source-problems]
+          problems[source.id] = .forPhotos(accessAllowed: photos?.access == .allowed)
           counts[source.id] = 0
           continue
         }
@@ -250,13 +261,18 @@ final class ImageLibrary {
         counts[source.id] = entries.count
         continue
       }
-      guard let folder = folderURL(for: source) else {
-        unreachable.insert(source.id)
+      let found = folderURL(for: source)
+      guard let folder = found.url else {
+        problems[source.id] = found.problem ?? .notFound
         counts[source.id] = 0
         continue
       }
       // [D-follow-links] [D-scan-each-folder-once] [D-scoped-bookmarks]
-      let result = withAccess(to: folder) {
+      // [D-link-access] With the source's granted folders open too, so its
+      // links into them can be followed.
+      let granted = Self.resolveGrants(of: source)
+      grantedURLs[source.id] = granted
+      let result = withAccess(to: [folder] + granted) {
         FolderScan.scan(folder, includesSubfolders: source.includesSubfolders)
       }
       // [D-links-outside-refused] Skipped, but named, so a missing image
@@ -264,6 +280,14 @@ final class ImageLibrary {
       for name in result.refused {
         diagLog.log("source \(source.id, privacy: .public): not permitted to read \(name.isEmpty ? "the folder" : name, privacy: .public)")
       }
+      // [D-source-problems] The folder itself refused is a source problem;
+      // [D-refused-shown] anything inside it is counted on the row.
+      if result.refused.contains("") {
+        problems[source.id] = .notPermitted
+        counts[source.id] = 0
+        continue
+      }
+      if !result.refused.isEmpty { refused[source.id] = result.refused }
       let items = result.items
       scans.append((source.id, items.map(LibraryListing.Entry.init)))
       counts[source.id] = items.count
@@ -271,7 +295,8 @@ final class ImageLibrary {
     if renamed { save() }
     listing = LibraryListing(sources: scans)
     imageCounts = counts
-    unreachableSources = unreachable
+    sourceProblems = problems
+    refusedItems = refused
     sharedAlbumSources = shared
     photosAccess = photos?.access ?? .notDetermined
   }
@@ -286,9 +311,11 @@ final class ImageLibrary {
       return await photos.thumbnail(photoID: photoID, size: size, scale: scale)
     }
     guard let url = url(for: name) else { return nil }
-    let folder = StoredImageName.source(of: name).flatMap { folderURLs[$0] }
-    let started = folder?.startAccessingSecurityScopedResource() ?? false
-    defer { if started { folder?.stopAccessingSecurityScopedResource() } }
+    // [D-scoped-bookmarks] [D-link-access] The source and its granted folders.
+    let sourceID = StoredImageName.source(of: name)
+    let scopes = (sourceID.flatMap { folderURLs[$0] }.map { [$0] } ?? []) + (sourceID.flatMap { grantedURLs[$0] } ?? [])
+    let opened = scopes.filter { $0.startAccessingSecurityScopedResource() }
+    defer { opened.forEach { $0.stopAccessingSecurityScopedResource() } }
     let request = QLThumbnailGenerator.Request(
       fileAt: url,
       size: size,
@@ -302,7 +329,9 @@ final class ImageLibrary {
   /// Runs `body` with every reachable source open [D-scoped-bookmarks],
   /// for work that reads image files, such as setting the wallpaper.
   func withAccessToAllSources<T>(_ body: () throws -> T) rethrows -> T {
-    let opened = sources.compactMap { folderURLs[$0.id] }.filter { $0.startAccessingSecurityScopedResource() }
+    // [D-link-access] Granted folders too.
+    let scopes = sources.compactMap { folderURLs[$0.id] } + sources.flatMap { grantedURLs[$0.id] ?? [] }
+    let opened = scopes.filter { $0.startAccessingSecurityScopedResource() }
     defer { opened.forEach { $0.stopAccessingSecurityScopedResource() } }
     return try body()
   }
@@ -378,6 +407,7 @@ final class ImageLibrary {
     guard let index = sources.firstIndex(where: { $0.id == id }) else { return nil }
     let source = sources.remove(at: index)
     folderURLs[id] = nil
+    grantedURLs[id] = nil
     save()
     reload()
     onSourcesChange?()
@@ -411,48 +441,95 @@ final class ImageLibrary {
     reload()
   }
 
+  /// [D-link-access] Where Grant Access… starts: the folder holding the
+  /// first refused item's target, else the source's folder.
+  func grantStartFolder(for id: String) -> URL? {
+    guard let folder = folderURLs[id] else { return nil }
+    guard let first = refusedItems[id]?.first else { return folder }
+    return withAccess(to: folder) { FolderScan.grantStartFolder(forRefused: first, in: folder) }
+  }
+
+  /// [D-link-access] Saves `url` as one of the source's granted folders,
+  /// unless it's one already or inside one, then reloads.
+  func grantAccess(_ id: String, to url: URL) {
+    guard let index = sources.firstIndex(where: { $0.id == id }) else { return }
+    if (grantedURLs[id] ?? []).contains(where: { FolderScan.isWithin(url, $0) }) {
+      diagLog.log("source \(id, privacy: .public): \(url.lastPathComponent, privacy: .public) is already granted")
+      return
+    }
+    guard let data = Self.scopedBookmark(for: url) else { return }
+    sources[index].grantedFolders.append(data)
+    diagLog.log("source \(id, privacy: .public): granted \(url.lastPathComponent, privacy: .public)")
+    save()
+    reload()
+  }
+
+  /// [D-link-access] The granted folders whose bookmarks still lead to a
+  /// folder; one that stopped working is just not opened.
+  private static func resolveGrants(of source: ImageSource) -> [URL] {
+    source.grantedFolders.compactMap { data in
+      var isStale = false
+      guard let url = try? URL(
+        resolvingBookmarkData: data, options: [.withSecurityScope, .withoutUI, .withoutMounting],
+        bookmarkDataIsStale: &isStale
+      ) else {
+        diagLog.log("source \(source.id, privacy: .public): a granted folder's bookmark doesn't resolve")
+        return nil
+      }
+      return url
+    }
+  }
+
   // MARK: - Finding folders
 
   /// The source's folder, from its bookmark, else its saved location
-  /// [D-source-location]; nil if neither leads to a folder.
-  private func folderURL(for source: ImageSource) -> URL? {
-    if let url = folderURLs[source.id], Self.isFolder(url) { return url }
+  /// [D-source-location]; with no URL, why neither led to a folder Phases
+  /// can read [D-source-problems].
+  private func folderURL(for source: ImageSource) -> (url: URL?, problem: SourceProblem?) {
+    if let url = folderURLs[source.id], Self.isFolder(url) { return (url, nil) }
     folderURLs[source.id] = nil
+    var bookmarkState: SourceProblem.FolderState?
     if let data = source.bookmark {
       var isStale = false
       // Without mounting: an unreachable source is retried at every reload.
       if let url = try? URL(
         resolvingBookmarkData: data, options: [.withSecurityScope, .withoutUI, .withoutMounting],
         bookmarkDataIsStale: &isStale
-      ), withAccess(to: url, { Self.isFolder(url) }) {
-        diagLog.log("source \(source.id, privacy: .public) found by its bookmark\(isStale ? " (stale)" : "", privacy: .public)")
-        folderURLs[source.id] = url
-        // The folder may have moved or been renamed: keep the location
-        // shown in Settings, and the fallback below, up to date.
-        if isStale || SourceLocation.string(for: url) != source.location {
-          update(source.id, at: url)
+      ) {
+        let state = withAccess(to: url) { SourceProblem.state(of: url) }
+        if state == .readable {
+          diagLog.log("source \(source.id, privacy: .public) found by its bookmark\(isStale ? " (stale)" : "", privacy: .public)")
+          folderURLs[source.id] = url
+          // The folder may have moved or been renamed: keep the location
+          // shown in Settings, and the fallback below, up to date.
+          if isStale || SourceLocation.string(for: url) != source.location {
+            update(source.id, at: url)
+          }
+          return (url, nil)
         }
-        return url
+        bookmarkState = state
+      } else {
+        bookmarkState = .missing
       }
     }
     let url = SourceLocation.url(for: source.location)
-    guard !source.location.isEmpty, Self.isFolder(url) else {
-      diagLog.log("source \(source.id, privacy: .public) can't be opened")
-      return nil
-    }
+    let locationState: SourceProblem.FolderState? = source.location.isEmpty ? nil : SourceProblem.state(of: url)
     // [D-sandboxed] Without a working bookmark the sandbox grants no access
-    // to the folder, so it shows "Can't open" with Locate… rather than
+    // to the folder, so it shows No permission with Locate… rather than
     // looking empty. Unsandboxed, a folder found here can be listed.
-    guard FolderScan.canList(url) else {
-      diagLog.log("source \(source.id, privacy: .public) found by its location, but not permitted to read it")
-      return nil
+    guard locationState == .readable else {
+      let problem = SourceProblem.forFolder(bookmark: bookmarkState, location: locationState)
+      diagLog.log(
+        "source \(source.id, privacy: .public) can't be opened: \(problem.label, privacy: .public) (bookmark \(String(describing: bookmarkState), privacy: .public), location \(String(describing: locationState), privacy: .public))"
+      )
+      return (nil, problem)
     }
     diagLog.log("source \(source.id, privacy: .public) found by its location, not its bookmark")
     folderURLs[source.id] = url
     // Outside test mode, a bookmark that stopped working is remade from
     // the location that still does.
     if !UITestMode.isOn { update(source.id, at: url) }
-    return url
+    return (url, nil)
   }
 
   /// A fresh bookmark and location for a source found at `url`.
@@ -489,6 +566,13 @@ final class ImageLibrary {
   private func withAccess<T>(to url: URL, _ body: () throws -> T) rethrows -> T {
     let started = url.startAccessingSecurityScopedResource()
     defer { if started { url.stopAccessingSecurityScopedResource() } }
+    return try body()
+  }
+
+  /// Several scopes at once [D-link-access].
+  private func withAccess<T>(to urls: [URL], _ body: () throws -> T) rethrows -> T {
+    let opened = urls.filter { $0.startAccessingSecurityScopedResource() }
+    defer { opened.forEach { $0.stopAccessingSecurityScopedResource() } }
     return try body()
   }
 

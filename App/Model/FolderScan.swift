@@ -75,6 +75,38 @@ enum FolderScan {
     return false
   }
 
+  /// [D-link-access] Where a symlink or Finder alias points, read from the
+  /// link itself without following it, so it works even when the target
+  /// can't be read. Nil if `link` is neither, or can't be read.
+  static func linkTarget(of link: URL) -> URL? {
+    let path = link.path(percentEncoded: false)
+    if let destination = try? FileManager.default.destinationOfSymbolicLink(atPath: path) {
+      let base = link.deletingLastPathComponent()
+      let target = destination.hasPrefix("/")
+        ? URL(filePath: destination) : base.appending(path: destination)
+      return target.standardizedFileURL
+    }
+    guard let data = try? URL.bookmarkData(withContentsOf: link),
+      let values = URL.resourceValues(forKeys: [.pathKey], fromBookmarkData: data),
+      let targetPath = values.path
+    else { return nil }
+    return URL(filePath: targetPath)
+  }
+
+  /// [D-link-access] The folder Grant Access… starts in for a refused item
+  /// named `name` in the source at `folder`: the one holding the item's
+  /// target, else the source's folder.
+  static func grantStartFolder(forRefused name: String, in folder: URL) -> URL {
+    linkTarget(of: folder.appending(path: name))?.deletingLastPathComponent() ?? folder
+  }
+
+  /// [D-link-access] Whether `url` is `folder` or inside it, by path.
+  static func isWithin(_ url: URL, _ folder: URL) -> Bool {
+    let inner = url.standardizedFileURL.resolvingSymlinksInPath().pathComponents
+    let outer = folder.standardizedFileURL.resolvingSymlinksInPath().pathComponents
+    return inner.count >= outer.count && Array(inner.prefix(outer.count)) == outer
+  }
+
   /// Top-level files first, then each subfolder, sorted the way Finder
   /// sorts them.
   static func inDisplayOrder(_ lhs: String, _ rhs: String) -> Bool {
