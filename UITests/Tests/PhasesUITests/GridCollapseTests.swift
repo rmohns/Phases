@@ -92,15 +92,14 @@ extension PhasesUITests {
     ///
     /// GitHub issue #51: at the default 960 × 680 window, Test Image 01's
     /// tile sat at y 811–907.5 on screen, below the window's bottom edge,
-    /// so the driver refused the click (*verified* 2026-12-03). 900 pt tall
-    /// puts the window's bottom about 220 pt lower [D-test-window-layout].
-    static let shiftClickWindowSize = CGSize(width: 960, height: 900)
-
+    /// so the driver refused the click (*verified* 2026-12-03). A 900 pt
+    /// window fixed it only on screens tall enough to hold one (the
+    /// author, same day), so the test scrolls the tile into view instead.
     @Test func shiftClickRangeSkipsCollapsedImages() async throws {
       let nested = TestImages.secondFolder.appending(path: TestImages.nestedFolderName, directoryHint: .isDirectory)
       let folders = [nested, TestImages.secondFolder, TestImages.folder]
       let total = TestImages.nestedCount + TestImages.secondCount + TestImages.count
-      try await withPhases(imageFolders: folders, windowSize: Self.shiftClickWindowSize) { app in
+      try await withPhases(imageFolders: folders) { app in
         try await app.click(try await Self.heading(app, TestImages.secondFolderName))
         try await waitUntil("the second folder to collapse") {
           Self.headingValue(app, TestImages.secondFolderName)?.hasPrefix("Collapsed") == true
@@ -108,7 +107,7 @@ extension PhasesUITests {
         let start = try await waitFor("Nested Image 01.png") { Self.element(app, named: "Nested Image 01.png") }
         try await app.click(start)
         try await waitUntil("1 of \(total) selected") { Self.selectionText(app)?.contains("1 of \(total) selected") == true }
-        let end = try await waitFor("Test Image 01.png") { Self.element(app, named: "Test Image 01.png") }
+        let end = try await app.scrollIntoView("Test Image 01.png") { Self.element(app, named: "Test Image 01.png") }
         try await app.click(end, modifiers: [.shift])
         try await waitUntil("3 of \(total) selected") { Self.selectionText(app)?.contains(" of \(total) selected") == true }
         #expect(Self.selectionText(app)?.contains("3 of \(total) selected") == true,

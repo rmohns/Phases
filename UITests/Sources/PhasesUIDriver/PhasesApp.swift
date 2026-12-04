@@ -437,6 +437,26 @@ public final class PhasesApp {
     return CGPoint(x: frame.midX, y: frame.midY)
   }
 
+  /// Scrolls the detail pane down with the wheel, a few lines at a time,
+  /// until `find` returns an element whose center is at least 40 pt inside
+  /// the window, and returns it. So a test doesn't depend on the screen
+  /// being tall enough to show the element unscrolled (GitHub issue #51).
+  public func scrollIntoView(_ what: String, find: () -> AXNode?) async throws -> AXNode {
+    try await ensureFrontmost()
+    let window = try window().frame ?? .zero
+    let pane = CGPoint(x: window.maxX - window.width * 0.3, y: window.midY)
+    for _ in 0..<40 {
+      if let node = find(), let frame = node.frame,
+        window.insetBy(dx: 0, dy: 40).contains(CGPoint(x: frame.midX, y: frame.midY))
+      {
+        return node
+      }
+      try await SyntheticInput.wheel(at: pane, lines: 3)
+      try await Task.sleep(for: .seconds(0.2))
+    }
+    throw UITestFailure("\(what) never scrolled into the window")
+  }
+
   public func click(_ node: AXNode) async throws {
     try await ensureFrontmost()
     try await SyntheticInput.click(at: try center(of: node))
