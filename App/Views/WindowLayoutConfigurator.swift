@@ -56,9 +56,16 @@ struct WindowLayoutConfigurator: NSViewRepresentable {
     /// Diagnostics: last logged split state, to log only changes.
     private var diagLastState = ""
 
+    /// [D-test-window-layout] The window and split view already taken off
+    /// AppKit's saved layout, so each is set up once.
+    private weak var testLayoutWindow: NSWindow?
+    private weak var testLayoutSplitView: NSSplitView?
+    private var testResizeObserver: NSObjectProtocol?
+
     deinit {
       if let closeObserver { NotificationCenter.default.removeObserver(closeObserver) }
       if let keyObserver { NotificationCenter.default.removeObserver(keyObserver) }
+      if let testResizeObserver { NotificationCenter.default.removeObserver(testResizeObserver) }
     }
 
     override func viewDidMoveToWindow() {
@@ -66,7 +73,52 @@ struct WindowLayoutConfigurator: NSViewRepresentable {
       diagLog.log("probe \(diagID(self), privacy: .public) moved to window \(diagID(self.window), privacy: .public)")
       if window == nil { stopWatching() }
       if let window { showInDock(while: window) }
+      if let window, UITestMode.isOn { useTestWindowLayout(window) }
       apply()
+    }
+
+    /// [D-test-window-layout] Test mode only: stops AppKit saving this
+    /// window's frame into the real settings, then opens it at the size the
+    /// test asked for (or the default), near the top left of the main
+    /// display. The test harness can't do this from outside: it can't reach
+    /// the sandboxed app's settings [Q-container-closed-to-tests].
+    private func useTestWindowLayout(_ window: NSWindow) {
+      guard window !== testLayoutWindow else { return }
+      testLayoutWindow = window
+      diagLog.log("test layout: saved layout at open: \(TestLayoutGuard.summary(), privacy: .public); window autosave name was \"\(window.frameAutosaveName, privacy: .public)\"")
+      window.setFrameAutosaveName("")
+      let size = UITestMode.windowSize ?? TestWindowLayout.defaultSize
+      if let screen = NSScreen.screens.first ?? window.screen {
+        let frame = TestWindowLayout.frame(size: size, in: screen.visibleFrame)
+        window.setFrame(frame, display: true)
+        diagLog.log("test layout: window set to \(NSStringFromRect(frame), privacy: .public) (asked for \(Int(size.width), privacy: .public) × \(Int(size.height), privacy: .public))")
+      }
+      guard Diagnostics.isEnabled else { return }
+      if let testResizeObserver { NotificationCenter.default.removeObserver(testResizeObserver) }
+      testResizeObserver = NotificationCenter.default.addObserver(
+        forName: NSWindow.didResizeNotification, object: window, queue: .main
+      ) { notification in
+        MainActor.assumeIsolated {
+          guard let window = notification.object as? NSWindow else { return }
+          diagLog.log("test layout: resized to \(NSStringFromRect(window.frame), privacy: .public); autosave name \"\(window.frameAutosaveName, privacy: .public)\"; \(TestLayoutGuard.summary(), privacy: .public)")
+        }
+      }
+    }
+
+    /// [D-test-window-layout] Test mode only: stops the split view saving
+    /// the sidebar's width into the real settings, and opens the sidebar at
+    /// its default width [D-sidebar-width] rather than the author's.
+    /// Repeated on every resize, in case SwiftUI rebuilds the split view
+    /// [Q-split-item-rewrite] and names it again.
+    private func useTestSplitLayout(_ splitView: NSSplitView) {
+      guard UITestMode.isOn else { return }
+      if splitView.autosaveName != nil {
+        diagLog.log("test layout: split view \(diagID(splitView), privacy: .public) autosave name was \"\(splitView.autosaveName ?? "", privacy: .public)\"; cleared")
+        splitView.autosaveName = nil
+      }
+      guard splitView !== testLayoutSplitView else { return }
+      testLayoutSplitView = splitView
+      splitView.setPosition(sidebarMinWidth, ofDividerAt: 0)
     }
 
     /// [D-dock-while-open] Regular app while the window is open; accessory
@@ -168,6 +220,7 @@ struct WindowLayoutConfigurator: NSViewRepresentable {
       }
       diagLog.log("applying limits: probe \(diagID(self), privacy: .public) split=\(diagID(splitView), privacy: .public) controller=\(diagID(controller), privacy: .public) item=\(diagID(item), privacy: .public) before min=\(item.minimumThickness, privacy: .public) max=\(item.maximumThickness, privacy: .public)")
       enforceLimits(on: item, reason: "initial")
+      useTestSplitLayout(splitView)
       watch(item)
       watchResizes(of: splitView)
     }
@@ -222,6 +275,7 @@ struct WindowLayoutConfigurator: NSViewRepresentable {
             self.watch(item)
           }
           self.enforceLimits(on: item, reason: "resize backstop")
+          self.useTestSplitLayout(splitView)
           self.diagLogState(splitView: splitView, item: item)
         }
       }

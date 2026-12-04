@@ -44,14 +44,8 @@ public enum ReviewLaunch {
   /// Launches a new instance of `app` (another Phases already running is
   /// left alone), calls `launched` with it, then waits until it quits.
   ///
-  /// AppKit keeps the window frame and sidebar layout in the normal
-  /// settings, outside test mode's store [D-ui-test-mode], so, as the UI
-  /// tests do, they're recorded and cleared before launch (the copy opens
-  /// at the defaults, as a new user's does) and put back once it quits, or
-  /// when this process is interrupted or terminated. From Bitrig's shell
-  /// this probably doesn't reach a sandboxed build's settings
-  /// [Q-container-closed-to-tests]; it's the tests' own `SavedLayout`, so
-  /// the two stay alike either way.
+  /// The copy keeps AppKit's saved window layout off the real settings
+  /// itself, and opens at the default size [D-test-window-layout].
   @MainActor
   public static func launchAndWait(
     _ app: URL, options: Options, launched: (NSRunningApplication) -> Void
@@ -60,21 +54,6 @@ public enum ReviewLaunch {
     configuration.createsNewApplicationInstance = true
     configuration.activates = true
     configuration.arguments = arguments(options)
-    let savedLayout = SavedLayout.clear(for: Bundle(url: app)?.bundleIdentifier ?? "")
-    let signals = [SIGINT, SIGTERM, SIGHUP].map { number in
-      signal(number, SIG_IGN)
-      let source = DispatchSource.makeSignalSource(signal: number, queue: .main)
-      source.setEventHandler {
-        savedLayout.restore()
-        exit(1)
-      }
-      source.resume()
-      return source
-    }
-    defer {
-      signals.forEach { $0.cancel() }
-      savedLayout.restore()
-    }
     let running = try await NSWorkspace.shared.openApplication(at: app, configuration: configuration)
     launched(running)
     // kill(pid, 0) fails once the process is gone. Polled rather than

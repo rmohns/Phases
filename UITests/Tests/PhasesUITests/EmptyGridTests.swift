@@ -1,3 +1,4 @@
+import AppKit
 import PhasesUIDriver
 import Testing
 
@@ -38,8 +39,12 @@ extension PhasesUITests {
     }
 
     /// [D-image-header] With one display and no sources, the header has
-    /// nothing to show, so neither it nor its divider shows.
-    @Test func noSourcesHidesTheEmptyHeader() async throws {
+    /// nothing to show, so neither it nor its divider shows. With more
+    /// displays the header holds the display tabs [D-display-tabs-visibility],
+    /// so the test only runs with one (it failed with two online,
+    /// 2026-12-03, as the spec says it should).
+    @Test(.enabled(if: NSScreen.screens.count == 1, "Needs exactly one display: with more, the header shows the display tabs"))
+    func noSourcesHidesTheEmptyHeader() async throws {
       let app = try await PhasesApp.launch(imageFolders: [])
       defer { app.quit() }
       _ = try await waitFor("Add Folder… in the empty grid") { try? app.element("emptyAddFolder") }

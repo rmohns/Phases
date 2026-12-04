@@ -449,6 +449,14 @@ the Mac in tests".
 
 - `[L-ui-tests-sandboxed]` Promoted to TEST-TOOLS.md
   `[Q-container-closed-to-tests]` (2026-11-24).
+- `[L-old-harness-leaked-layout]` **The real window frame key held a
+  730 pt wide frame, the size `PauseBannerTests` asks for, before the
+  first run of `[D-test-window-layout]`** (*observed* 2026-12-03 by
+  Claude, from test-mode Phases' own log). Fits #54's suspicion that the
+  old harness's `SavedLayout` didn't protect the sandboxed app's
+  settings; not proven. Record: `[X-test-window-layout]`.
+- `[L-autosave-named-late]` Promoted to TEST-TOOLS.md
+  `[Q-autosave-named-late]` (2026-12-03).
 - `[L-divider-drag-right]` **In the first fast-suite run on the
   sandboxed build, dragging the sidebar divider far right left the
   sidebar at 239.5 pt, not 320** (`dividerStaysWithin240To320`; the
@@ -511,7 +519,8 @@ the Mac in tests".
     and 766.5 pt after run 6's scrolling (*verified*, AX frames, but
     separate launches, so when it grew isn't known). Not measured over
     time; the two hypotheses above stay untested.
-- GitHub issue #50 tracks `[L-window-size-ignored]`.
+- GitHub issue #50 tracks `[L-window-size-ignored]`. *Update 2026-12-03:* fixed by `[D-test-window-layout]`: the test
+  window now opens at the asked size (*verified*, `[X-test-window-layout]`).
 - `[L-select-all-outside-window]` **`selectAllSelectsBothSources` now
   fails: the driver refuses to click Select All, judging it outside the
   window, and sends no click.** Select All's AX frame was (1572, 633.5,
@@ -522,3 +531,7 @@ the Mac in tests".
   the 2026-11-24 fast suite. The window's frame wasn't logged.
   *Hypothesis,* untested: the test window opens at a size other than the
   one the test expects, as in #50. Not diagnosed.
+  - *Update 2026-12-03 (Claude):* passed in the fast suite once test mode
+    sized its own window `[D-test-window-layout]` (*verified*, 1 run), so
+    the hypothesis fits; not proven. Record: `[X-test-window-layout]`
+    run 3.

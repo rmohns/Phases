@@ -9,6 +9,11 @@ private let diagLog = Diagnostics.logger("reopen")
 /// never opened [Q-reopen-ignores-closed-window], so this sends a
 /// `WindowRequest`.
 final class ReopenHandler: NSObject, NSApplicationDelegate {
+  /// [D-test-window-layout] Before any window opens.
+  func applicationWillFinishLaunching(_ notification: Notification) {
+    if UITestMode.isOn { TestLayoutGuard.shared.start() }
+  }
+
   /// [D-first-launch-shows-window] The first-launch window waits for this
   /// [Q-launch-activate-refused].
   func applicationDidFinishLaunching(_ notification: Notification) {
