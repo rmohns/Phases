@@ -92,3 +92,20 @@ back any that changed.
   header holds the display tabs `[D-display-tabs-visibility]`, so the
   app did what the spec says (*inferred* from the spec, not looked at on
   screen). The test now runs only with one display.
+
+### Run 4, 2026-12-03 evening (Claude, GitHub issue #51)
+
+- *Why:* the author pointed out that a 960 × 900 window can't fit on a
+  shorter screen (his was 845 pt tall at the time): the window is
+  shrunk to fit `[D-test-window-layout]`, and the tile would fall
+  outside it again (*inferred* from run 3's numbers, not run on a short
+  screen). The test now scrolls the tile into the window with the
+  driver's new `PhasesApp.scrollIntoView` instead of asking for a tall
+  window.
+- Debug build 74, author's go-ahead, announced with `say`:
+  - At the default 960 × 680: passed (*verified*).
+  - At 960 × 480, a local edit to stand in for a short screen: passed
+    (*verified*).
+  - With `GridOutline.range` broken locally (every image, collapsed or
+    not), at 960 × 680: failed on both expectations (*verified*), so it
+    still guards the rule. Both local edits reverted.
