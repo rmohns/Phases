@@ -13,6 +13,8 @@ struct ImageSourcesSection: View {
   @State private var pickerPurpose = FolderPickerPurpose.add
   @State private var pendingRemoval: ImageSource?
   @State private var isChoosingAlbum = false
+  /// The list's rows as laid out, measured; zero until the first layout.
+  @State private var rowsHeight: CGFloat = 0
   @Environment(\.undoManager) private var undoManager
 
   private enum FolderPickerPurpose: Equatable {
@@ -104,6 +106,9 @@ struct ImageSourcesSection: View {
     .listStyle(.plain)
     .alternatingRowBackgrounds(.disabled)
     .scrollContentBackground(.hidden)
+    .onScrollGeometryChange(for: CGFloat.self) { $0.contentSize.height } action: { _, height in
+      rowsHeight = height
+    }
     .frame(height: listHeight)
     // Control-click and right-click, on any row, selected or not.
     .contextMenu(forSelectionType: String.self) { ids in
@@ -166,9 +171,16 @@ struct ImageSourcesSection: View {
     .buttonStyle(.borderless)
   }
 
-  /// Room for every row, up to five before the list scrolls.
+  /// Room for every row, up to five before the list scrolls. Measured, not
+  /// a fixed height per row: a row with a button on its second line
+  /// (Locate…, Grant Access…) is taller than one without, and three of
+  /// them overflowed a 48 pt-per-row guess (52.5 pt each, *verified* from
+  /// a screenshot, 2026-12-03). The guess is only the height before the
+  /// first measurement.
   private var listHeight: CGFloat {
-    CGFloat(min(max(library.sources.count, 1), 5)) * 48 + 4
+    let count = max(library.sources.count, 1)
+    guard rowsHeight > 0 else { return CGFloat(min(count, 5)) * 48 + 4 }
+    return count <= 5 ? rowsHeight : rowsHeight / CGFloat(count) * 5
   }
 
   /// Folders dragged in from Finder, onto the list or the empty prompt
