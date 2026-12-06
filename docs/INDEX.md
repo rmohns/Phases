@@ -29,12 +29,12 @@ tests"). Line numbers are as of the last run.
 | `[D-connected-displays-only]` | spec/displays.md:111 "Display identity" | Only connected displays are shown | DisplayTabs.swift, PhaseEditor.swift, PhaseEditorRulesTests.swift, WallpaperScheduler.swift |
 | `[D-content-vs-tools]` | spec/interface.md:13 "Interface" | Controls stay clearly separate from content | EditorBox.swift |
 | `[D-cover-checks]` | testing/cover-checks.md:11 "Cover checks (draft 33)" | The persistent cover is checked by hand before it merges, and again after any change to `CrossfadeController` |  |
-| `[D-cover-follows-displays]` | spec/transitions.md:340 "The persistent cover" | Covers follow display changes | CrossfadeController.swift, WallpaperScheduler.swift |
-| `[D-cover-iosurface]` | spec/transitions.md:391 "A change, step by step" | Each cover holds one copy of its image, and only while it's up | CoverSurface.swift, CoverSurfaceTests.swift, CrossfadeController.swift |
+| `[D-cover-follows-displays]` | spec/transitions.md:347 "The persistent cover" | Covers follow display changes | CrossfadeController.swift, WallpaperScheduler.swift |
+| `[D-cover-iosurface]` | spec/transitions.md:398 "A change, step by step" | Each cover holds one copy of its image, and only while it's up | CoverSurface.swift, CoverSurfaceTests.swift, CrossfadeController.swift |
 | `[D-cover-level]` | spec/transitions.md:90 "The persistent cover" | It sits just above the desktop picture and below the desktop icons, so icons and windows don't flicker | CrossfadeController.swift |
-| `[D-cover-only-for-crossfade]` | spec/transitions.md:303 "The persistent cover" | No cover at all unless crossfades will actually play | CrossfadeController.swift, WallpaperScheduler.swift |
-| `[D-cover-opacity]` | spec/transitions.md:321 "The persistent cover" | The cover is 99% opaque, not 100% | CrossfadeController.swift |
-| `[D-cover-pause-quit]` | spec/transitions.md:451 "A change, step by step" | Pause, Quit, and crashes | CrossfadeController.swift, WallpaperScheduler.swift |
+| `[D-cover-only-for-crossfade]` | spec/transitions.md:310 "The persistent cover" | No cover at all unless crossfades will actually play | CrossfadeController.swift, WallpaperScheduler.swift |
+| `[D-cover-opacity]` | spec/transitions.md:328 "The persistent cover" | The cover is 99% opaque, not 100% | CrossfadeController.swift |
+| `[D-cover-pause-quit]` | spec/transitions.md:458 "A change, step by step" | Pause, Quit, and crashes | CrossfadeController.swift, WallpaperScheduler.swift |
 | `[D-cover-per-space]` | spec/transitions.md:116 "The persistent cover" | Each Space keeps its own wallpaper | CrossfadeController.swift, WallpaperScheduler.swift |
 | `[D-debug-test-folder]` | spec/sandbox.md:81 "Entitlements" | Debug builds can also read one test folder; Release builds, the ones that ship, can't | EntitlementsTests.swift, TestImages.swift |
 | `[D-delete-selects-next]` | spec/window.md:248 "Phases window (one window for everything)" | After deleting a phase, the next phase down is selected | PhaseListSelection.swift, PhaseListSelectionTests.swift, PhaseListTests.swift, PhasesWindow.swift, UITestMode.swift |
@@ -94,9 +94,9 @@ tests"). Line numbers are as of the last run.
 | `[D-missed-latest-only]` | spec/schedule.md:131 "Missed changes: sleep, wake, unlock" |  | ScheduleEngineTests.swift, WallpaperCheck.swift, WallpaperCheckTests.swift |
 | `[D-name-row]` | spec/phase-editor.md:47 "Phase editor" | The name row | PhaseEditorTests.swift, PhaseNameRow.swift, PhasesApp.swift, SettingsView.swift, SyntheticInput.swift |
 | `[D-new-phase-now]` | spec/window.md:233 "Phases window (one window for everything)" | A new phase starts at the current time | Phase.swift, PhaseTests.swift, WallpaperScheduler.swift |
-| `[D-no-fade-cases]` | spec/transitions.md:426 "A change, step by step" | No fade (instant switch) when | CrossfadeController.swift, ReduceMotionNote.swift |
-| `[D-no-focus-steal]` | spec/transitions.md:467 "A change, step by step" | Phases never activates itself to force a menu bar restyle | WallpaperSetter.swift |
-| `[D-no-screenshots]` | spec/transitions.md:389 "A change, step by step" | The cover is drawn from the image file | CrossfadeController.swift |
+| `[D-no-fade-cases]` | spec/transitions.md:433 "A change, step by step" | No fade (instant switch) when | CrossfadeController.swift, ReduceMotionNote.swift |
+| `[D-no-focus-steal]` | spec/transitions.md:474 "A change, step by step" | Phases never activates itself to force a menu bar restyle | WallpaperSetter.swift |
+| `[D-no-screenshots]` | spec/transitions.md:396 "A change, step by step" | The cover is drawn from the image file | CrossfadeController.swift |
 | `[D-no-shape-matching]` | spec/displays.md:166 "Not included" | Automatic matching of images to each display's shape (portrait, ultrawide, standard) |  |
 | `[D-notice-opens-window]` | spec/outside-change.md:69 "Wallpaper changed outside Phases" | Clicking the notification opens the Phases window | FirstLaunchWindow.swift, MenuBarLabel.swift, OpenPhasesWindow.swift, PauseNotifier.swift, WindowRequest.swift |
 | `[D-onboarding-light]` | spec/onboarding.md:17 "Onboarding" | Onboarding is light: one sheet, one tip, and empty states that do the work | Onboarding.swift |
@@ -399,7 +399,7 @@ No longer defined; mentioned as replaced or retired. The mention says what repla
 
 | Tag | Mentioned in |
 |---|---|
-| `[D-cover-settle]` | experiments/X-cover-settle.md:17, spec/transitions.md:382, spec/transitions.md:99 |
+| `[D-cover-settle]` | experiments/X-cover-settle.md:17, spec/transitions.md:389, spec/transitions.md:99 |
 | `[D-quit-in-window]` | spec/interface.md:244 |
 | `[D-relative-paths]` | spec/image-library.md:182 |
 | `[D-settings-schedule-switch]` | spec/window.md:521 |

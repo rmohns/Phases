@@ -258,6 +258,13 @@ by step.
     a crossfade, or a cut when there's no fade `[D-no-fade-cases]`. There's
     no public way to set a Space before it shows (see "Platform notes and
     limitations"). macOS fights this; see `[Q-space-notify-after-swipe]`.
+    - **Correction, 2026-12-06:** in practice the catch-up starts as
+      the swipe lands, with no noticeable wait after arriving
+      (*observed* by the author, first build of draft 76). Likely
+      (*hypothesis*): the 0.9–1.1 s is counted from the key press and is
+      mostly the swipe animation itself, so the notification comes about
+      when the new Space settles. "About a second later" above
+      overstates it. Not measured.
   - **Which image:** per display, the image Phases last showed there (the
     saved record, `[D-record-after-wait]`), compared with what macOS
     reports for the Space now showing. Only when that image's file is on
