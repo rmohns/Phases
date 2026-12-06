@@ -147,7 +147,9 @@ never by hand in the project file `[D-xcode-project]`.
   the redraw read its file without it, which worked only unsandboxed.
   Covers on a Space change don't read a file: a settled cover is
   removed, and a pending one just sets its wallpaper, which needs no
-  access (`[L-sandbox-x4-container-wallpaper]`).
+  access (`[L-sandbox-x4-container-wallpaper]`). A catch-up from
+  Keep all Spaces in sync does read one, with source access open, like
+  any change `[D-sync-spaces]` (draft 76).
   - The crossfade reads only the incoming image, never the wallpaper it
     replaces, so a previous wallpaper outside every source doesn't stop
     a fade (*observed* in the code, 2026-11-22: the outgoing side is the

@@ -193,7 +193,10 @@ Used by both groups. Reference, not steps.
   - Currently instrumented: the sidebar limits (`[D-sidebar-limits-watch]`,
     category `sidebar`), and covers (category `cover`: each cover made,
     removed and why, redrawn or resized, held pending, and set on
-    returning to its Space; `[D-persistent-cover]`), and window layout
+    returning to its Space; `[D-persistent-cover]`), Space catch-ups
+    (category `spaces`, from draft 76: on each Space change, every
+    display's reported wallpaper, its target, whether a cover is on the
+    Space, and whether it's caught up `[D-sync-spaces]`), and window layout
     (category `window`: the sidebar's and detail pane's top safe area,
     where the pause banner sits and when it goes
     `[D-window-pause-banner]`; under `sidebar`, the title area's height

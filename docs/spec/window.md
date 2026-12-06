@@ -529,7 +529,15 @@ and to Settings, not to the phase editor.
      phase editor's name row `[D-name-row]`, in the same place, scrolling
      with the form. The toolbar title is "Phases"
      `[D-window-title-phases]` (author, 2026-11-25).
-  1. The pause switch `[D-settings-pause-switch]`.
+  1. The pause switch `[D-settings-pause-switch]`, then in the same
+     section (draft 76) **Keep all Spaces in sync** `[D-sync-spaces]`,
+     with a note under it, in the style of Launch & Quit's switch
+     notes: "When you switch Spaces, the wallpaper may take a moment to
+     catch up." Always enabled, pause or not: it's a preference, not a
+     control of the moment.
+     - *Why here:* it's about whether Phases changes the wallpaper, as
+       the pause switch is, and the author asked for it right after
+       that switch (2026-12-06).
   2. **Image Sources** `[D-image-sources]`.
   3. **Transition:** None / Crossfade and duration, with the Reduce
      Motion note `[D-reduce-motion-note]` and the low-memory note

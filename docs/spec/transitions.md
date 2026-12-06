@@ -117,6 +117,10 @@ by step.
   belongs to the Space it was made on, and is removed once that Space is
   no longer showing on its display. The Space keeps its real wallpaper,
   which Phases set at the end of the fade, so it's the same image.
+  - From draft 76, the wallpaper half of this holds only with **Keep all
+    Spaces in sync** off; with it on (the default), a Space arrived on
+    catches up to the current image `[D-sync-spaces]`. Covers stay on
+    their own Space either way.
   - Arriving on a Space shows its own real wallpaper, with no cover, the
     same as without Phases. The next change made there fades in a new
     cover over it.
@@ -181,7 +185,9 @@ by step.
   - A cover whose fade is still running, or whose change is pending, is
     not removed on leaving its Space. The old cover under a pending one
     is removed as usual (off screen).
-  - The Space you arrive on is left alone: it keeps its own image.
+  - The Space you arrive on is left alone: it keeps its own image. With
+    **Keep all Spaces in sync** on, it catches up afterwards
+    `[D-sync-spaces]` (draft 76).
   - *Why:* the public API sets the wallpaper only on the Space showing
     (*recalled*), and macOS announces a Space change only after the swipe,
     about 0.9–1.1 s after the key press (*verified*,
@@ -241,6 +247,66 @@ by step.
     other 5 landed on Space 1. `[Q-set-target-decided-late]`. Answered
     by `[D-reset-on-quick-return]` (approved by the author, 2026-11-03).
     Checks 3–6 rerun on that build the same day: all pass.
+- `[D-sync-spaces]` **Keep all Spaces in sync** (Settings switch, on by
+  default, saved across launches). With it on, arriving on a Space whose
+  wallpaper isn't the image Phases last showed on that display brings it
+  up to date: Phases changes it to that image the way it makes any
+  change, with the chosen transition.
+  - **When:** each time macOS reports a Space change, about 0.9–1.1 s
+    after a swipe starts `[Q-space-notify-after-swipe]`. So the Space
+    slides in showing its old image and catches up about a second later:
+    a crossfade, or a cut when there's no fade `[D-no-fade-cases]`. There's
+    no public way to set a Space before it shows (see "Platform notes and
+    limitations"). macOS fights this; see `[Q-space-notify-after-swipe]`.
+    - **Correction, 2026-12-06:** in practice the catch-up starts as
+      the swipe lands, with no noticeable wait after arriving
+      (*observed* by the author, first build of draft 76). Likely
+      (*hypothesis*): the 0.9–1.1 s is counted from the key press and is
+      mostly the swipe animation itself, so the notification comes about
+      when the new Space settles. "About a second later" above
+      overstates it. Not measured.
+  - **Which image:** per display, the image Phases last showed there (the
+    saved record, `[D-record-after-wait]`), compared with what macOS
+    reports for the Space now showing. Only when that image's file is on
+    hand; otherwise that display is left alone.
+  - **Skipped:**
+    - a display with a cover on the Space now showing: a settled one
+      already shows the image, and a pending one sets its own change
+      `[D-change-stays-on-its-space]`;
+    - while paused, for any reason. Paused means Phases changes nothing
+      on screen by itself, and after a pick in System Settings
+      `[D-outside-change-pauses]` the pick shouldn't spread to other
+      Spaces either;
+    - in UI test mode, which never changes the wallpaper `[D-ui-test-mode]`.
+  - **During a fade:** the check waits until the fade ends, then runs
+    once, so a fade on another display isn't cut short.
+  - Turning the switch on changes nothing until the next Space change.
+    Turning it off stops the catching up; each Space keeps what it shows.
+  - A catch-up is Phases' own set, so it isn't taken for an outside
+    change `[D-outside-change-rule]`.
+  - A catch-up reads the image file, so source access is open while it's
+    made `[D-scoped-bookmarks]` `[D-sandboxed]`.
+  - The decision (which displays to bring up to date) is a pure function,
+    unit-tested `[D-tests-unhosted]`.
+  - *Untested:* Spaces holding a full-screen app. macOS reports a Space
+    change on entering one (*recalled*); what it reports as the wallpaper
+    there, and where a set lands, is unknown. To be handled when seen
+    (author, 2026-12-06). Opening Mission Control doesn't report a Space
+    change; leaving it for another Space does (*recalled*, untested).
+  - *Cost:* the menu bar blinks and restyles when the catch-up lands
+    `[Q-menubar-blank]`, as on any change. Memory is unchanged: a
+    catch-up's cover replaces nothing on another Space, and the cover on
+    the Space left behind goes as usual `[D-cover-per-space]`.
+  - *Why:* a change reaches only the Space showing, so Spaces drift apart,
+    and the author wants them to match, accepting the delay (author,
+    2026-12-06). A switch rather than replacing `[D-cover-per-space]`:
+    it doubles as a feature toggle, keeps per-Space images possible later
+    (SPEC.md "Out of scope"), and lets someone leave their Spaces alone.
+  - *Prior art:* the persistent-cover spike synced each Space's real
+    wallpaper on arrival and it worked every time (*verified* 2026-10-30,
+    `[L-cover-all-spaces]`). Its covers joined every Space, hiding the
+    stale image; here covers stay on their own Space, so the catch-up is
+    visible.
 - `[D-cover-only-for-crossfade]` **No cover at all unless crossfades will
   actually play:** Transition is Crossfade and Reduce Motion is off.
   - With **Transition: None**, or with Reduce Motion on, Phases just asks
