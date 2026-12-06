@@ -20,6 +20,13 @@ struct SettingsView: View {
           .disabled(scheduler.isPausedForOutsideChange)
           // [D-ui-test-ids]
           .accessibilityIdentifier("pauseSwitch")
+        // [D-sync-spaces] Right after the pause switch, always enabled.
+        Toggle(isOn: $scheduler.keepsSpacesInSync) {
+          Text("Keep all Spaces in sync")
+          Text(SpaceSync.note)
+        }
+          // [D-ui-test-ids]
+          .accessibilityIdentifier("syncSpacesSwitch")
       } header: {
         // [D-settings-order] The pane's header, in the phase editor's
         // name-row style [D-name-row].

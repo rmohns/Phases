@@ -80,6 +80,22 @@ final class CrossfadeController {
   /// [D-reduce-motion-note] Called with the new Reduce Motion setting
   /// whenever the display accessibility options change; the one listener.
   var onReduceMotionChange: ((Bool) -> Void)?
+  /// [D-sync-spaces] Called after each Space change, once the covers have
+  /// been dealt with, so the scheduler can bring the arrival Space up to date.
+  var onSpaceChange: (() -> Void)?
+  /// [D-sync-spaces] Called when a fade ends, so a catch-up that waited for
+  /// it can run. May be called from inside `apply`, so don't apply from it
+  /// directly.
+  var onFadeEnd: (() -> Void)?
+
+  /// [D-sync-spaces] A fade is running; a catch-up waits for it.
+  var isFading: Bool { running != nil }
+
+  /// [D-sync-spaces] Whether any cover (fading, settled, or pending) is on
+  /// the Space now showing on a display.
+  func hasCoverShowing(on displayID: CGDirectDisplayID) -> Bool {
+    covers.contains { $0.displayID == displayID && $0.window.isOnActiveSpace }
+  }
 
   init() {
     let center = NSWorkspace.shared.notificationCenter
@@ -271,6 +287,7 @@ final class CrossfadeController {
     for entry in entries {
       if let outgoing = entry.outgoing { remove(outgoing) }
     }
+    onFadeEnd?()
   }
 
   // MARK: - Spaces
@@ -313,6 +330,7 @@ final class CrossfadeController {
         continue
       }
     }
+    onSpaceChange?()
   }
 
   /// The settled or pending cover on the Space now showing on a display.

@@ -1,4 +1,4 @@
-# Phases — Specification (draft 75)
+# Phases — Specification (draft 76)
 
 A personal macOS menu bar app that changes the desktop wallpaper on a schedule.
 Not intended for the App Store.
@@ -81,7 +81,8 @@ them: search `docs/` for a tag to find its decision, or look it up in
 - Choosing different images per Space within a phase. Planned as a later
   enhancement (author, 2026-10-31); `[D-cover-per-space]` keeps the way
   open. Needs a way to tell Spaces apart, which the public API doesn't
-  offer (*recalled*).
+  offer (*recalled*). From draft 76 the Keep all Spaces in sync switch
+  `[D-sync-spaces]` is where it would hook in: off is per-Space.
 - Scaling/fill options (uses the current macOS fill setting)
 
 ## Known issues

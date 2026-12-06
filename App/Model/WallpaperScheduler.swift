@@ -2,6 +2,7 @@ import AppKit
 import Observation
 
 private let diagLog = Diagnostics.logger("photos")
+private let spaceLog = Diagnostics.logger("spaces")
 
 /// Owns the schedule, decides when to change the wallpaper, and applies it.
 @MainActor
@@ -44,6 +45,13 @@ final class WallpaperScheduler {
   /// [D-restore-on-quit] Whether Quit puts back the pre-launch wallpaper.
   var restoresWallpaperOnQuit: Bool {
     didSet { SettingsStore.defaults.set(restoresWallpaperOnQuit, forKey: Keys.restoresWallpaperOnQuit) }
+  }
+
+  /// [D-sync-spaces] Keep all Spaces in sync: a Space arrived on catches up
+  /// to the image Phases last showed on its display. Turning it on or off
+  /// changes nothing until the next Space change.
+  var keepsSpacesInSync: Bool {
+    didSet { SettingsStore.defaults.set(keepsSpacesInSync, forKey: Keys.keepsSpacesInSync) }
   }
 
   /// [D-quit-confirm] Whether Quit Phases asks first.
@@ -129,6 +137,8 @@ final class WallpaperScheduler {
   /// newer one starts.
   @ObservationIgnored private var changeGeneration = 0
   @ObservationIgnored private let crossfade = CrossfadeController()
+  /// [D-sync-spaces] A Space change came during a fade; catch up when it ends.
+  @ObservationIgnored private var spaceSyncWaitsForFade = false
   @ObservationIgnored private let notifier = PauseNotifier()
   @ObservationIgnored private var appearanceObservation: NSKeyValueObservation?
   /// Set at logout, restart, or shutdown, so only a real Quit restores.
@@ -154,6 +164,7 @@ final class WallpaperScheduler {
     static let crossfadeDuration = "crossfadeDuration"
     static let restoresWallpaperOnQuit = "restoresWallpaperOnQuit"
     static let asksBeforeQuitting = "asksBeforeQuitting"
+    static let keepsSpacesInSync = "keepsSpacesInSync"
     static let pausedForOutsideChangeAt = "pausedForOutsideChangeAt"
     static let inOrderPositions = "inOrderPositions"
   }
@@ -192,6 +203,8 @@ final class WallpaperScheduler {
     }
     restoresWallpaperOnQuit = defaults.object(forKey: Keys.restoresWallpaperOnQuit) as? Bool ?? true
     asksBeforeQuitting = defaults.object(forKey: Keys.asksBeforeQuitting) as? Bool ?? true
+    // [D-sync-spaces] On by default.
+    keepsSpacesInSync = defaults.object(forKey: Keys.keepsSpacesInSync) as? Bool ?? true
     transitionStyle = defaults.string(forKey: Keys.transitionStyle).flatMap(TransitionStyle.init) ?? .crossfade
     let duration = defaults.object(forKey: Keys.crossfadeDuration) as? Double ?? TransitionStyle.defaultDuration
     crossfadeDuration = min(max(duration, TransitionStyle.durationRange.lowerBound), TransitionStyle.durationRange.upperBound)
@@ -215,6 +228,13 @@ final class WallpaperScheduler {
     library.onSourcesChange = { [weak self] in self?.cleanUpPhotoCache() }
     location.onChange = { [weak self] in self?.evaluate() }
     crossfade.onReduceMotionChange = { [weak self] in self?.reducesMotion = $0 }
+    crossfade.onSpaceChange = { [weak self] in self?.syncSpaces() }
+    // [D-sync-spaces] Not applied from inside the fade's end, which `apply`
+    // itself can call; the next turn of the main loop is soon enough.
+    crossfade.onFadeEnd = { [weak self] in
+      guard self?.spaceSyncWaitsForFade == true else { return }
+      Task { @MainActor in self?.syncSpaces() }
+    }
     if needsLocation { location.refresh() }
     observeSystemEvents()
     watchForOutsideChanges()
@@ -563,12 +583,57 @@ final class WallpaperScheduler {
     guard !assignments.isEmpty, !UITestMode.isOn else { return }
     // [D-scoped-bookmarks] Open while the images are read. A cover redrawn
     // later, after a display change, opens it again (see the screen-change
-    // handler); a Space change reads no file [D-sandboxed].
+    // handler), as does a Space catching up [D-sync-spaces]; a Space change
+    // otherwise reads no file [D-sandboxed].
     library.withAccessToAllSources {
       crossfade.apply(assignments, duration: transitionStyle == .crossfade ? crossfadeDuration : nil)
     }
     for assignment in assignments { library.photoCache.noteShown(assignment.url) }
     cleanUpPhotoCache()
+  }
+
+  /// [D-sync-spaces] Brings the Space now showing on each display up to the
+  /// image Phases last showed there, with the usual transition. Waits for a
+  /// running fade to end, so one on another display isn't cut short.
+  private func syncSpaces() {
+    // [D-ui-test-mode] Test mode never changes the wallpaper.
+    guard !UITestMode.isOn, keepsSpacesInSync, !isPaused else {
+      spaceSyncWaitsForFade = false
+      return
+    }
+    guard !crossfade.isFading else {
+      spaceSyncWaitsForFade = true
+      return
+    }
+    spaceSyncWaitsForFade = false
+    let images = record.saved?.imagesByDisplay ?? [:]
+    var screens: [String: NSScreen] = [:]
+    let displays = NSScreen.screens.compactMap { screen -> SpaceSync.Display? in
+      guard let uuid = screen.displayUUID, let displayID = screen.displayID else { return nil }
+      screens[uuid] = screen
+      return SpaceSync.Display(
+        id: uuid,
+        target: images[uuid].flatMap { library.fileOnHand(for: $0) },
+        showing: NSWorkspace.shared.desktopImageURL(for: screen),
+        hasCoverShowing: crossfade.hasCoverShowing(on: displayID)
+      )
+    }
+    let toUpdate = Set(SpaceSync.displaysToBringUpToDate(isOn: keepsSpacesInSync, isPaused: isPaused, displays: displays))
+    if Diagnostics.isEnabled {
+      // Every display, every time: what full-screen Spaces report is still
+      // unknown [D-sync-spaces].
+      for display in displays {
+        spaceLog.log("Space on \(display.id, privacy: .public): shows \(display.showing?.lastPathComponent ?? "nil", privacy: .public), target \(display.target?.lastPathComponent ?? "nil", privacy: .public), cover \(display.hasCoverShowing), \(toUpdate.contains(display.id) ? "catching up" : "left alone", privacy: .public)")
+      }
+    }
+    let assignments = displays.compactMap { display -> WallpaperAssignment? in
+      guard toUpdate.contains(display.id), let screen = screens[display.id], let url = display.target else { return nil }
+      return WallpaperAssignment(screen: screen, url: url)
+    }
+    guard !assignments.isEmpty else { return }
+    library.withAccessToAllSources {
+      crossfade.apply(assignments, duration: transitionStyle == .crossfade ? crossfadeDuration : nil)
+    }
   }
 
   /// [D-photos-cache-cleanup] Runs after each change, at launch, after a
