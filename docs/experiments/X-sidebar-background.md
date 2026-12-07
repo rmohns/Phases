@@ -49,3 +49,15 @@ the index of experiments.
    the classic thin material. The layer is a rounded rectangle matching
    the brand panel's width and 10 pt corners, placed from the rows'
    measured frames.
+   - Seen by the author (*observed*, 2026-12-06), with about a dozen
+     phases so the list scrolls the brand panel offscreen: the layer
+     tracks the rows correctly. Liquid Glass (regular) works well. It
+     needs padding inside it (perhaps the same as the gap between the
+     sidebar's edges and its content) and more space between it and the
+     brand panel. Tuning each image's strength is left for later.
+3. Build 3 (2026-12-06): Mockup menu › Glass Padding (0, 6, 8, 10,
+   12 pt) and Gap Below Brand Panel (8, 12, 16, 20 pt). The padding
+   grows the layer outward past the rows; the brand panel's row inset
+   below grows by the gap plus the padding, pushing the rows down. Glass
+   Sides picks whether the padding also widens the layer past the brand
+   panel's edges or the layer keeps the panel's width.

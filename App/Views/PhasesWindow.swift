@@ -28,6 +28,13 @@ struct PhasesWindow: View {
   @AppStorage(SidebarBackdropKeys.strength) private var backdropStrength = 0.35
   @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
   @State private var rowsFrames = SidebarRowsFrames()
+  @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
+  @AppStorage(SidebarBackdropKeys.brandGap) private var brandGap = 12.0
+  @AppStorage(SidebarBackdropKeys.paddedSides) private var paddedSides = true
+  /// [X-sidebar-background] Whether the rows layer is drawn.
+  private var showsRowsLayer: Bool {
+    backdropImage != .none && backdropTreatment.isInsideSidebar && rowsLayer != .none
+  }
 
   var body: some View {
     NavigationSplitView {
@@ -39,7 +46,7 @@ struct PhasesWindow: View {
           .listRowSeparator(.hidden)
           // [D-brand-inset] [Q-list-row-padding] Sides line up with the traffic lights and row
           // icons; top lines up with the detail form's first row.
-          .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: 8, trailing: 3))
+          .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: showsRowsLayer ? brandGap + glassPadding : 8, trailing: 3))
           // [X-sidebar-background] Experiment only.
           .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.brand = $0 }
 
@@ -83,8 +90,12 @@ struct PhasesWindow: View {
         if backdropTreatment.isInsideSidebar {
           SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
         }
-        if backdropImage != .none && backdropTreatment.isInsideSidebar {
-          SidebarRowsLayerView(layer: rowsLayer, rect: rowsFrames.layerRect, strength: backdropStrength)
+        if showsRowsLayer {
+          SidebarRowsLayerView(
+            layer: rowsLayer,
+            rect: rowsFrames.layerRect(gap: brandGap, padding: glassPadding, paddedSides: paddedSides),
+            strength: backdropStrength
+          )
         }
       }
       .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.list = $0 }
