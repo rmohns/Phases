@@ -58,6 +58,7 @@ enum SidebarBackdropKeys {
   static let rowsLayer = "mockupSidebarRowsLayer"
   static let glassPadding = "mockupSidebarGlassPadding"
   static let brandShadow = "mockupSidebarBrandShadow"
+  static let insetMethod = "mockupSidebarInsetMethod"
 }
 
 /// The layer under the rows (Settings through the last phase).
@@ -208,6 +209,7 @@ struct SidebarBackdropCommands: Commands {
   @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
   @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
   @AppStorage(SidebarBackdropKeys.brandShadow) private var brandShadow = true
+  @AppStorage(SidebarBackdropKeys.insetMethod) private var insetMethod = SidebarInsetMethod.rowInsets
 
   var body: some Commands {
     CommandMenu("Mockup") {
@@ -231,6 +233,9 @@ struct SidebarBackdropCommands: Commands {
         ForEach([0.0, 6, 8, 10, 12], id: \.self) { Text("\(Int($0)) pt").tag($0) }
       }
       Toggle("Brand Panel Shadow", isOn: $brandShadow)
+      Picker("Inset Rows By", selection: $insetMethod) {
+        ForEach(SidebarInsetMethod.allCases) { Text($0.title).tag($0) }
+      }
     }
   }
 }
@@ -255,12 +260,43 @@ struct BrandPanelShadow: View {
   }
 }
 
+/// How the rows get inset inside the glass. Build 4's content margins
+/// didn't move the rows, and clicks stopped selecting them; kept as a
+/// choice so the cause can be pinned down.
+enum SidebarInsetMethod: String, CaseIterable, Identifiable {
+  /// Each row's horizontal `.listRowInsets`, and padded section headers.
+  case rowInsets
+  /// Build 4: the list's horizontal `.contentMargins`.
+  case contentMargins
+  /// Not inset.
+  case none
+  var id: Self { self }
+
+  var title: String {
+    switch self {
+    case .rowInsets: "Row insets"
+    case .contentMargins: "Content margins (build 4)"
+    case .none: "Not inset"
+    }
+  }
+}
+
 extension View {
   /// Insets the list's rows and headers by `inset` on each side, or leaves
   /// the list's own margins alone when nil.
   @ViewBuilder func mockupRowsInset(_ inset: Double?) -> some View {
     if let inset {
       contentMargins(.horizontal, inset, for: .scrollContent)
+    } else {
+      self
+    }
+  }
+
+  /// A row's horizontal insets, 3 pt (like the brand panel's) plus
+  /// `inset`, or the list's own insets when nil.
+  @ViewBuilder func mockupRowInsets(_ inset: Double?) -> some View {
+    if let inset {
+      listRowInsets(.horizontal, 3 + inset)
     } else {
       self
     }

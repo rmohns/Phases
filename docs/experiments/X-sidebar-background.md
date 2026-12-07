@@ -82,3 +82,20 @@ the index of experiments.
    shape in the list's background at the panel's measured frame, so
    the row's cell can't clip it; Mockup › Brand Panel Shadow turns it
    off.
+   - Seen by the author (*observed*, 2026-12-06, window screenshot, Light
+     Mode): the glass's width and gap are right and the brand shadow
+     shows, but the rows and headers are not inset (about 13 pt from the
+     window edge, as in build 3, measured by Claude from the
+     screenshot at about 1.53 px per pt), and clicking Settings or a
+     phase does nothing. No selection highlight shows, though Settings
+     was the selected item. The brand panel sat where it did in build 3,
+     so the content margins seem to have moved its cell in by the
+     padding while the rows didn't move (a reading of one screenshot,
+     not measured twice). Hypothesis, not tested: the content margins
+     cause both the missing inset and the dead clicks.
+5. Build 5 (2026-12-06): Mockup › Inset Rows By picks the method: each
+   row's `.listRowInsets(.horizontal, 3 + padding)` (macOS 26 and
+   later) with the section headers padded by the same amount (the
+   default), build 4's content margins, or no inset. With Under the
+   Rows and Brand Panel Shadow also in the menu, the author can
+   switch one thing at a time to find what stops the clicks.

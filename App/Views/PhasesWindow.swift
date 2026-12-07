@@ -30,6 +30,15 @@ struct PhasesWindow: View {
   @State private var rowsFrames = SidebarRowsFrames()
   @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
   @AppStorage(SidebarBackdropKeys.brandShadow) private var brandShadow = true
+  @AppStorage(SidebarBackdropKeys.insetMethod) private var insetMethod = SidebarInsetMethod.rowInsets
+  /// [X-sidebar-background] Padding for each inset method, or nil.
+  private func inset(by method: SidebarInsetMethod) -> Double? {
+    showsRowsLayer && insetMethod == method ? glassPadding : nil
+  }
+  /// [X-sidebar-background] A section header, padded with the row insets.
+  private func header(_ title: LocalizedStringKey) -> some View {
+    Text(title).padding(.horizontal, inset(by: .rowInsets) ?? 0)
+  }
   /// [X-sidebar-background] The author's rule (2026-12-06): the gap between
   /// the brand panel and the glass equals the panel's side inset.
   private var brandGap: Double { rowsFrames.sideInset ?? 12 }
@@ -52,23 +61,26 @@ struct PhasesWindow: View {
           // padding, so the panel's insets shrink by it to stay put.
           .listRowInsets(EdgeInsets(
             top: 20,
-            leading: showsRowsLayer ? 3 - glassPadding : 3,
+            leading: 3 - (inset(by: .contentMargins) ?? 0),
             bottom: showsRowsLayer ? brandGap + glassPadding : 8,
-            trailing: showsRowsLayer ? 3 - glassPadding : 3
+            trailing: 3 - (inset(by: .contentMargins) ?? 0)
           ))
           // [X-sidebar-background] Experiment only.
           .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.brand = $0 }
 
         // [D-settings-at-top] Above the phases, so it's never pushed offscreen.
-        Section("App") {
+        Section {
           Label("Settings", systemImage: "gearshape")
             .tag(SidebarItem.settings)
+            .mockupRowInsets(inset(by: .rowInsets))
             // [X-sidebar-background] Experiment only: the last row when there are no phases.
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
               if scheduler.phasesByTime.isEmpty { rowsFrames.lastRow = frame }
             }
+        } header: {
+          header("App")
         }
-        Section("Phases") {
+        Section {
           ForEach(scheduler.phasesByTime) { phase in
             PhaseRow(
               phase: phase,
@@ -78,6 +90,7 @@ struct PhasesWindow: View {
               availability: scheduler.location.availability(of: phase)
             )
               .tag(SidebarItem.phase(phase.id))
+              .mockupRowInsets(inset(by: .rowInsets))
               // [X-sidebar-background] Experiment only.
               .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
                 if phase.id == scheduler.phasesByTime.last?.id { rowsFrames.lastRow = frame }
@@ -91,6 +104,8 @@ struct PhasesWindow: View {
                 Button("Delete") { deletePhase(phase.id, scheduler: scheduler, selection: &selection) }
               }
           }
+        } header: {
+          header("Phases")
         }
       }
       // [X-sidebar-background] Experiment only.
@@ -111,7 +126,7 @@ struct PhasesWindow: View {
         }
       }
       .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.list = $0 }
-      .mockupRowsInset(showsRowsLayer ? glassPadding : nil)
+      .mockupRowsInset(inset(by: .contentMargins))
       // [D-ui-test-ids]
       .accessibilityIdentifier("sidebar")
       .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { top in
