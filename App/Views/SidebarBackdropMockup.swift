@@ -120,11 +120,12 @@ enum SidebarRowsLayer: String, CaseIterable, Identifiable {
     return brand.offsetBy(dx: -list.minX, dy: -list.minY)
   }
 
-  /// As wide as the brand panel, from `padding` above the App header's
-  /// text to `padding` below the last row, clipped to the list.
+  /// As wide as the brand panel, from the side inset below it to
+  /// `padding` below the last row, clipped to the list.
   func layerRect(padding: Double) -> CGRect? {
     guard list != .zero, brand != .zero, appHeader != .zero, lastRow != .zero else { return nil }
-    let top = max(appHeader.minY - padding, list.minY)
+    // The author's rule: the gap under the brand panel equals its side inset.
+    let top = max(brand.maxY + (brand.minX - list.minX), list.minY)
     let bottom = min(lastRow.maxY + padding, list.maxY)
     guard bottom > top else { return nil }
     return CGRect(x: brand.minX - list.minX, y: top - list.minY, width: brand.width, height: bottom - top)
@@ -148,7 +149,7 @@ private let mockupLog = Diagnostics.logger("mockup")
 /// [X-sidebar-background] Everything drawn behind the sidebar's rows: the
 /// photo, the brand panel's shadow, and the rows layer. The only views that
 /// read `SidebarMockupLayout`.
-struct SidebarMockupBackground: View {
+struct SidebarMockupBackground<BrandPanel: View>: View {
   var layout: SidebarMockupLayout
   var image: SidebarBackdropImage
   var treatment: SidebarBackdropTreatment
@@ -156,6 +157,11 @@ struct SidebarMockupBackground: View {
   var rowsLayer: SidebarRowsLayer
   var padding: Double
   var brandShadow: Bool
+  /// [X-sidebar-background] Option A: the brand panel, drawn here at full
+  /// width over the list's narrowed spacer row. Its edges sit outside the
+  /// narrowed list, so it takes clicks there itself; the spacer takes the
+  /// rest. Same tap either way [D-brand-egg].
+  @ViewBuilder var brandPanel: BrandPanel
 
   var body: some View {
     let showsLayer = image != .none && treatment.isInsideSidebar && rowsLayer != .none
@@ -165,6 +171,13 @@ struct SidebarMockupBackground: View {
       }
       if showsLayer && brandShadow {
         BrandPanelShadow(rect: layout.brandRect)
+      }
+      if showsLayer, let rect = layout.brandRect {
+        brandPanel
+          .frame(width: rect.width, height: rect.height)
+          .offset(x: rect.minX, y: rect.minY)
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+          .accessibilityHidden(true)
       }
       if showsLayer {
         SidebarRowsLayerView(layer: rowsLayer, rect: layout.layerRect(padding: padding), strength: strength)

@@ -203,3 +203,28 @@ the index of experiments.
    did too; the highlight is still 6.5 pt outside it. Adding
    `.scrollClipDisabled()` changed nothing (*observed*, one screenshot
    each): `[L-negative-row-inset-ignored]`, `[L-highlight-past-content]`.
+10. Build 9, option A (2026-12-07, chosen by the author: "let's go for
+    A", and the meme click "should stay where it is"): with the glass,
+    the list's brand row is an empty spacer (same tap and accessibility,
+    nothing drawn), and the panel is drawn in the list's background at
+    the spacer's frame widened by the narrowing. The list is narrowed by
+    `padding + 2.5` a side. The glass's top is the brand panel's bottom
+    plus its side inset (the author's rule); the App header gets
+    `16.5 + padding − 20.5` pt of top padding, since the brand row's
+    bottom inset never changed the gap (12.5 pt in builds 7 and 8 with
+    16 and 20 pt insets, *observed* from two screenshots).
+    - Probe, run 1: row clicks select; a click in the panel's middle
+      shows the meme; one 4 pt in from its left edge doesn't
+      (*verified*). That spot is inside the narrowed list but outside
+      the spacer's cell, so the list's row takes it; widening the
+      spacer's tap shape past its cell didn't help (*verified*, run 2).
+    - Run 3: a `SpatialTapGesture` on the list, in global coordinates,
+      shows the meme when the tap is inside the drawn panel's frame. All
+      probes pass: row clicks, the meme from the middle and from the
+      edge (*verified*).
+    - Run 3 screenshot (2x, Dark Mode, Settings selected), from the
+      sidebar's left edge: brand panel and glass 16.5 pt, right side
+      the same; gap 17 pt; highlight 20.5 pt (4 pt inside the glass);
+      headers 8 pt inside the glass, the App header's text 7.5 pt below
+      its top; icons 14.5 pt inside; last row's text about 11.5 pt above
+      the glass's bottom (*measured* by Claude).
