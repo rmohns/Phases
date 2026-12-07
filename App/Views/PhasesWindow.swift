@@ -29,8 +29,10 @@ struct PhasesWindow: View {
   @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
   @State private var rowsFrames = SidebarRowsFrames()
   @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
-  @AppStorage(SidebarBackdropKeys.brandGap) private var brandGap = 12.0
-  @AppStorage(SidebarBackdropKeys.paddedSides) private var paddedSides = true
+  @AppStorage(SidebarBackdropKeys.brandShadow) private var brandShadow = true
+  /// [X-sidebar-background] The author's rule (2026-12-06): the gap between
+  /// the brand panel and the glass equals the panel's side inset.
+  private var brandGap: Double { rowsFrames.sideInset ?? 12 }
   /// [X-sidebar-background] Whether the rows layer is drawn.
   private var showsRowsLayer: Bool {
     backdropImage != .none && backdropTreatment.isInsideSidebar && rowsLayer != .none
@@ -46,7 +48,14 @@ struct PhasesWindow: View {
           .listRowSeparator(.hidden)
           // [D-brand-inset] [Q-list-row-padding] Sides line up with the traffic lights and row
           // icons; top lines up with the detail form's first row.
-          .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: showsRowsLayer ? brandGap + glassPadding : 8, trailing: 3))
+          // [X-sidebar-background] With the glass, the list's margins grow by the
+          // padding, so the panel's insets shrink by it to stay put.
+          .listRowInsets(EdgeInsets(
+            top: 20,
+            leading: showsRowsLayer ? 3 - glassPadding : 3,
+            bottom: showsRowsLayer ? brandGap + glassPadding : 8,
+            trailing: showsRowsLayer ? 3 - glassPadding : 3
+          ))
           // [X-sidebar-background] Experiment only.
           .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.brand = $0 }
 
@@ -90,15 +99,19 @@ struct PhasesWindow: View {
         if backdropTreatment.isInsideSidebar {
           SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
         }
+        if showsRowsLayer && brandShadow {
+          BrandPanelShadow(rect: rowsFrames.brandRect)
+        }
         if showsRowsLayer {
           SidebarRowsLayerView(
             layer: rowsLayer,
-            rect: rowsFrames.layerRect(gap: brandGap, padding: glassPadding, paddedSides: paddedSides),
+            rect: rowsFrames.layerRect(gap: brandGap, padding: glassPadding),
             strength: backdropStrength
           )
         }
       }
       .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.list = $0 }
+      .mockupRowsInset(showsRowsLayer ? glassPadding : nil)
       // [D-ui-test-ids]
       .accessibilityIdentifier("sidebar")
       .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { top in

@@ -61,3 +61,24 @@ the index of experiments.
    below grows by the gap plus the padding, pushing the rows down. Glass
    Sides picks whether the padding also widens the layer past the brand
    panel's edges or the layer keeps the panel's width.
+   - Seen by the author (*observed*, 2026-12-06, window screenshot, Light
+     Mode, lunar image, Washed, Liquid Glass (regular) under the rows,
+     sides padded): the glass reads well; the rows sit on a pale frosted
+     plate and the photo shows around and below it. The author's rules
+     for the next build: the glass is the brand panel's width; the gap
+     between the brand panel and the glass equals the panel's inset
+     from the sidebar's sides; the App and Phases list is inset inside
+     the glass. The brand panel should cast a shadow like the glass's.
+4. Build 4 (2026-12-06): the glass is always the brand panel's width.
+   The gap is measured (the panel's left edge minus the list's left
+   edge), replacing the Gap menu. The rows and section headers are
+   inset by Glass Padding through the list's horizontal
+   `.contentMargins(for: .scrollContent)`; the brand panel's row insets
+   shrink by the same amount (3 − padding, negative, which
+   `[Q-list-row-padding]` says is honored) to stay where it was.
+   Hypothesis, not tested: the content margins move the selection
+   highlight in with the rows. The brand panel's shadow (black 18 %,
+   10 pt radius, 3 pt down, an estimate of the glass's) is cast by a
+   shape in the list's background at the panel's measured frame, so
+   the row's cell can't clip it; Mockup › Brand Panel Shadow turns it
+   off.

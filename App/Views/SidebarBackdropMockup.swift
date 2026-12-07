@@ -57,8 +57,7 @@ enum SidebarBackdropKeys {
   static let strength = "mockupSidebarStrength"
   static let rowsLayer = "mockupSidebarRowsLayer"
   static let glassPadding = "mockupSidebarGlassPadding"
-  static let brandGap = "mockupSidebarBrandGap"
-  static let paddedSides = "mockupSidebarPaddedSides"
+  static let brandShadow = "mockupSidebarBrandShadow"
 }
 
 /// The layer under the rows (Settings through the last phase).
@@ -93,16 +92,26 @@ struct SidebarRowsFrames: Equatable {
   var brand: CGRect = .zero
   var lastRow: CGRect = .zero
 
-  /// From `gap` under the brand panel (or the list's top, once it has
-  /// scrolled away) to `padding` under the last row. As wide as the
-  /// panel, or `padding` wider on each side.
-  func layerRect(gap: Double, padding: Double, paddedSides: Bool) -> CGRect? {
+  /// The brand panel's distance from the sidebar list's side edge.
+  var sideInset: Double? {
+    guard list != .zero, brand != .zero else { return nil }
+    return brand.minX - list.minX
+  }
+
+  /// The brand panel, in the list's coordinates.
+  var brandRect: CGRect? {
+    guard list != .zero, brand != .zero else { return nil }
+    return brand.offsetBy(dx: -list.minX, dy: -list.minY)
+  }
+
+  /// As wide as the brand panel, from `gap` under it (or the list's top,
+  /// once it has scrolled away) to `padding` under the last row.
+  func layerRect(gap: Double, padding: Double) -> CGRect? {
     guard list != .zero, brand != .zero, lastRow != .zero else { return nil }
     let top = max(brand.maxY + gap, list.minY)
     let bottom = min(lastRow.maxY + padding, list.maxY)
     guard bottom > top else { return nil }
-    let side = paddedSides ? padding : 0
-    return CGRect(x: brand.minX - list.minX - side, y: top - list.minY, width: brand.width + 2 * side, height: bottom - top)
+    return CGRect(x: brand.minX - list.minX, y: top - list.minY, width: brand.width, height: bottom - top)
   }
 }
 
@@ -198,8 +207,7 @@ struct SidebarBackdropCommands: Commands {
   @AppStorage(SidebarBackdropKeys.strength) private var strength = 0.35
   @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
   @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
-  @AppStorage(SidebarBackdropKeys.brandGap) private var brandGap = 12.0
-  @AppStorage(SidebarBackdropKeys.paddedSides) private var paddedSides = true
+  @AppStorage(SidebarBackdropKeys.brandShadow) private var brandShadow = true
 
   var body: some Commands {
     CommandMenu("Mockup") {
@@ -222,13 +230,39 @@ struct SidebarBackdropCommands: Commands {
       Picker("Glass Padding", selection: $glassPadding) {
         ForEach([0.0, 6, 8, 10, 12], id: \.self) { Text("\(Int($0)) pt").tag($0) }
       }
-      Picker("Gap Below Brand Panel", selection: $brandGap) {
-        ForEach([8.0, 12, 16, 20], id: \.self) { Text("\(Int($0)) pt").tag($0) }
-      }
-      Picker("Glass Sides", selection: $paddedSides) {
-        Text("Padded past the brand panel").tag(true)
-        Text("Brand panel's width").tag(false)
-      }
+      Toggle("Brand Panel Shadow", isOn: $brandShadow)
+    }
+  }
+}
+
+/// A shadow like the glass layer's, cast by a shape under the brand panel.
+/// Drawn in the list's background, not on the panel's row, so the row's
+/// cell can't clip it.
+struct BrandPanelShadow: View {
+  var rect: CGRect?
+
+  var body: some View {
+    if let rect {
+      RoundedRectangle(cornerRadius: 10)
+        .fill(.background)
+        .shadow(color: .black.opacity(0.18), radius: 10, y: 3)
+        .frame(width: rect.width, height: rect.height)
+        .offset(x: rect.minX, y: rect.minY)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+  }
+}
+
+extension View {
+  /// Insets the list's rows and headers by `inset` on each side, or leaves
+  /// the list's own margins alone when nil.
+  @ViewBuilder func mockupRowsInset(_ inset: Double?) -> some View {
+    if let inset {
+      contentMargins(.horizontal, inset, for: .scrollContent)
+    } else {
+      self
     }
   }
 }
