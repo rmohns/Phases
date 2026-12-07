@@ -36,20 +36,24 @@ struct PhasesWindow: View {
   private var showsRowsLayer: Bool {
     backdropImage != .none && backdropTreatment.isInsideSidebar && rowsLayer != .none
   }
-  /// [X-sidebar-background] Fixed insets from Glass Padding, no measuring.
-  /// Rows: the brand panel's 3 pt row inset lines its edge up with the row
-  /// icons [D-brand-inset], so the rows' own inset is taken to be 3 pt too
-  /// (a guess); 3 + padding puts the icons `padding` inside the glass.
-  private var mockupRowInset: Double? { showsRowsLayer ? 3 + glassPadding : nil }
-  /// Headers sat about 2 pt left of the panel's edge (build 4 screenshot).
-  private var mockupHeaderInset: Double { showsRowsLayer ? glassPadding + 2 : 0 }
-  /// Space under the brand panel: the gap (about the panel's 14–15 pt side
-  /// inset, a guess) plus the padding, less about 6 pt the header cell keeps
-  /// above its text (a guess). The log reports the real gap.
-  private var mockupBrandBottom: Double { showsRowsLayer ? glassPadding + 8 : 8 }
-  /// [X-sidebar-background] A section header, padded to sit inside the glass.
+  /// [X-sidebar-background] Glass Padding is the distance from the glass's
+  /// edge to the App header's text, at the side, top, and bottom. Measured
+  /// in a 2x test-mode screenshot (Claude, 2026-12-07), from the sidebar's
+  /// left edge: brand panel and glass edge 16.5 pt, selection highlight
+  /// 10 pt, row icons 20.5 pt, headers 14 pt. The highlight and the icons
+  /// can't be inset separately, so the whole list is narrowed: by
+  /// `padding + 2.5` on each side, the headers land `padding` inside the
+  /// glass, the highlight `padding - 4`, and the icons `padding + 6.5`.
+  private var mockupListNarrowing: Double { showsRowsLayer ? glassPadding + 2.5 : 0 }
+  /// The brand panel's side insets shrink by the narrowing (negative
+  /// insets are honored [Q-list-row-padding]), so it stays put.
+  private var mockupBrandSide: Double { 3 - mockupListNarrowing }
+  /// Space under the brand panel, so the gap equals its 16.5 pt side inset:
+  /// build 7 measured a 12.5 pt gap with 16 pt here and 8 pt padding, so
+  /// the header cell keeps about 4.5 pt above the header's frame.
+  private var mockupBrandBottom: Double { showsRowsLayer ? glassPadding + 12 : 8 }
   private func header(_ title: LocalizedStringKey) -> some View {
-    Text(title).padding(.leading, mockupHeaderInset)
+    Text(title)
   }
 
   var body: some View {
@@ -63,7 +67,7 @@ struct PhasesWindow: View {
           // [D-brand-inset] [Q-list-row-padding] Sides line up with the traffic lights and row
           // icons; top lines up with the detail form's first row.
           // [X-sidebar-background] More space below with the glass.
-          .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: mockupBrandBottom, trailing: 3))
+          .listRowInsets(EdgeInsets(top: 20, leading: mockupBrandSide, bottom: mockupBrandBottom, trailing: mockupBrandSide))
           // [X-sidebar-background] Experiment only.
           .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { mockupLayout.set(.brand, $0) }
 
@@ -77,7 +81,6 @@ struct PhasesWindow: View {
               if scheduler.phasesByTime.isEmpty { mockupLayout.set(.lastRow, frame) }
             }
             .tag(SidebarItem.settings)
-            .mockupRowInsets(mockupRowInset)
         } header: {
           header("App")
             // [X-sidebar-background] The glass's top follows the header's text.
@@ -92,12 +95,13 @@ struct PhasesWindow: View {
               sidebarFocused: sidebarFocused,
               availability: scheduler.location.availability(of: phase)
             )
-              .tag(SidebarItem.phase(phase.id))
-              .mockupRowInsets(mockupRowInset)
               // [X-sidebar-background] Experiment only.
               .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
                 if phase.id == scheduler.phasesByTime.last?.id { mockupLayout.set(.lastRow, frame) }
               }
+              // [X-sidebar-background] Outermost, after the experiment's
+              // modifiers: under them, clicks on phase rows selected nothing.
+              .tag(SidebarItem.phase(phase.id))
               // [D-phase-actions] Acts on the row clicked, selected or not.
               .contextMenu {
                 Button("Duplicate") { duplicatePhase(phase.id, scheduler: scheduler, selection: &selection) }
@@ -111,6 +115,11 @@ struct PhasesWindow: View {
           header("Phases")
         }
       }
+      // [X-sidebar-background] Narrowed inside the photo, which stays full width.
+      // The brand panel's negative insets reach past the narrowed list's
+      // edge only if the list doesn't clip (build 8 run 1: it did).
+      .scrollClipDisabled(showsRowsLayer)
+      .padding(.horizontal, mockupListNarrowing)
       // [X-sidebar-background] Experiment only.
       .scrollContentBackground(backdropImage != .none && backdropTreatment.isInsideSidebar ? .hidden : .automatic)
       .background {

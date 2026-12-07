@@ -166,3 +166,40 @@ the index of experiments.
      be reached from Terminal. `-PhasesDiagnostics YES` as a launch
      argument reaches `UserDefaults.standard` instead; `PhasesApp` in
      the input driver already passes it.
+8. Hands-on run (2026-12-07, approved by the author: "yes! I approve!"),
+   Claude, test-mode copies through the input driver, a throwaway click
+   probe (`UITests/Tests/PhasesUITests/SidebarBackgroundProbe.swift`,
+   run only with `PHASES_PROBE=1`): open the window, then click
+   Afternoon, Settings, Evening, checking the selected row through AX
+   and taking a window screenshot after each.
+   - The first run was cut short when the author quit the test copy;
+     rerun.
+   - Build 7: nothing selected at open; Afternoon and Evening clicks
+     selected nothing; Settings selected (*verified*). Matches the
+     author's report.
+   - `main` (`3d2cc13`): Evening (active) selected at open; all three
+     clicks selected (*verified*).
+   - Build 7 with the phase rows' `.tag` moved outermost: all three
+     selected, Evening at open (*verified*).
+   - `.tag` moved only above the `.onGeometryChange`: phase clicks fail
+     again (*verified*). Cause found: `[L-geometry-after-tag]`. Builds 2
+     on had `.onGeometryChange` after `.tag` on the phase rows, so
+     clicks were likely dead from build 2; the layout-loop hypothesis
+     for the dead clicks was wrong. (The crash still was a layout loop.)
+   - Diagnostics' `mockup` lines didn't show in `log show` from Claude's
+     shell (no output at all for subsystem `PhasesDiag`); why is
+     unknown. Measured from screenshots instead.
+   - Build 7 screenshot (2x), from the sidebar's left edge: brand panel
+     and glass 16.5 pt (both sides); gap brand → glass 12.5 pt; highlight
+     10 pt (6.5 pt outside the glass); Settings icon 31 pt, phase icons
+     20.5 pt (so per-row insets reached Settings but not the phase rows,
+     cause unknown); App header 24 pt with its 10 pt padding.
+9. Build 8 (2026-12-07): per-row insets dropped. The list is narrowed by
+   `padding + 2.5` each side so the highlight sits inside the glass; the
+   brand panel gets side insets of `3 − narrowing` to stay put; the
+   space below it is `padding + 12` for a 16.5 pt gap. Probe: all clicks
+   select (*verified*). Screenshot: the brand panel moved in with the
+   list (27 pt from the edge), so the glass, which follows its width,
+   did too; the highlight is still 6.5 pt outside it. Adding
+   `.scrollClipDisabled()` changed nothing (*observed*, one screenshot
+   each): `[L-negative-row-inset-ignored]`, `[L-highlight-past-content]`.
