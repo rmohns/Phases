@@ -292,11 +292,10 @@ extension View {
     }
   }
 
-  /// A row's horizontal insets, 3 pt (like the brand panel's) plus
-  /// `inset`, or the list's own insets when nil.
+  /// A row's horizontal insets, or the list's own insets when nil.
   @ViewBuilder func mockupRowInsets(_ inset: Double?) -> some View {
     if let inset {
-      listRowInsets(.horizontal, 3 + inset)
+      listRowInsets(.horizontal, inset)
     } else {
       self
     }

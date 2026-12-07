@@ -99,3 +99,13 @@ the index of experiments.
    default), build 4's content margins, or no inset. With Under the
    Rows and Brand Panel Shadow also in the menu, the author can
    switch one thing at a time to find what stops the clicks.
+   - Before build 5 was looked at, the author pointed out (2026-12-06)
+     that builds 4 and 5 measure the inset from the sidebar list's edge,
+     not the glass's. Right for the inset: build 5's row inset was a
+     fixed 11 pt against an unknown default, so the rows might barely
+     move. It doesn't explain the dead clicks, which stay open.
+6. Build 6 (2026-12-06): with Row insets, the Settings icon's and App
+   header's window positions are measured and their insets adjusted
+   until each starts Glass Padding inside the brand panel's left edge
+   (within 0.5 pt; insets clamped to 0–40 pt). The phase rows take the
+   Settings row's inset. Content margins and Not inset are unchanged.

@@ -37,7 +37,27 @@ struct PhasesWindow: View {
   }
   /// [X-sidebar-background] A section header, padded with the row insets.
   private func header(_ title: LocalizedStringKey) -> some View {
-    Text(title).padding(.horizontal, inset(by: .rowInsets) ?? 0)
+    Text(title)
+      .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { x in
+        measuredHeaderX = x
+        alignToGlass()
+      }
+      .padding(.leading, inset(by: .rowInsets) == nil ? 0 : headerExtra)
+  }
+  /// [X-sidebar-background] Where the first row's icon and the App header
+  /// start, in window coordinates, and the inset each needs so it starts
+  /// Glass Padding inside the glass (the brand panel's left edge), not
+  /// inside the sidebar list's edge.
+  @State private var measuredRowX: CGFloat?
+  @State private var measuredHeaderX: CGFloat?
+  @State private var rowInset: Double = 11
+  @State private var headerExtra: Double = 8
+  private func alignToGlass() {
+    guard inset(by: .rowInsets) != nil, rowsFrames.brand != .zero else { return }
+    let target = rowsFrames.brand.minX + glassPadding
+    // Clamped, so a row inset the list ignores can't grow without end.
+    if let x = measuredRowX, abs(target - x) > 0.5 { rowInset = min(max(rowInset + target - x, 0), 40) }
+    if let x = measuredHeaderX, abs(target - x) > 0.5 { headerExtra = min(max(0, headerExtra + target - x), 40) }
   }
   /// [X-sidebar-background] The author's rule (2026-12-06): the gap between
   /// the brand panel and the glass equals the panel's side inset.
@@ -66,13 +86,21 @@ struct PhasesWindow: View {
             trailing: 3 - (inset(by: .contentMargins) ?? 0)
           ))
           // [X-sidebar-background] Experiment only.
-          .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.brand = $0 }
+          .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
+            rowsFrames.brand = $0
+            alignToGlass()
+          }
 
         // [D-settings-at-top] Above the phases, so it's never pushed offscreen.
         Section {
           Label("Settings", systemImage: "gearshape")
+            // [X-sidebar-background] Where the icon starts.
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { x in
+              measuredRowX = x
+              alignToGlass()
+            }
             .tag(SidebarItem.settings)
-            .mockupRowInsets(inset(by: .rowInsets))
+            .mockupRowInsets(inset(by: .rowInsets) == nil ? nil : rowInset)
             // [X-sidebar-background] Experiment only: the last row when there are no phases.
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
               if scheduler.phasesByTime.isEmpty { rowsFrames.lastRow = frame }
@@ -90,7 +118,7 @@ struct PhasesWindow: View {
               availability: scheduler.location.availability(of: phase)
             )
               .tag(SidebarItem.phase(phase.id))
-              .mockupRowInsets(inset(by: .rowInsets))
+              .mockupRowInsets(inset(by: .rowInsets) == nil ? nil : rowInset)
               // [X-sidebar-background] Experiment only.
               .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
                 if phase.id == scheduler.phasesByTime.last?.id { rowsFrames.lastRow = frame }
@@ -180,6 +208,10 @@ struct PhasesWindow: View {
         SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
       }
     }
+    // [X-sidebar-background] Realign when the padding or method changes.
+    .onChange(of: glassPadding) { alignToGlass() }
+    .onChange(of: insetMethod) { alignToGlass() }
+    .onChange(of: rowsLayer) { alignToGlass() }
     // [D-window-min-size]
     .frame(minHeight: 480)
     // [D-app-menu] For Settings… in the app menu.
