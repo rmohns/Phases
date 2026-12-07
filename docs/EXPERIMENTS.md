@@ -124,7 +124,7 @@ scheduler made read-only so it could run beside a real Phases.
 
 | Record | When | Question | Outcome |
 |---|---|---|---|
-| [`[X-sidebar-background]` A lunar photo behind the sidebar](experiments/X-sidebar-background.md) | 2026-12-06, macOS 27.2. | can a lunar photo sit behind the sidebar as branding without hurting legibility, and which image and treatment work in Light and Dark Mode? | open. |
+| [`[X-sidebar-background]` A lunar photo behind the sidebar](experiments/X-sidebar-background.md) | 2026-12-06, macOS 27.2. | can a lunar photo sit behind the sidebar as branding without hurting legibility, and which image and treatment work in Light and Dark Mode? | paused at a checkpoint (2026-12-07): washed photo, Liquid Glass under the rows, brand panel drawn behind the list; proposed in the spec (`[D-sidebar-glass]`); final photos and a Settings picker next. |
 
 ## Other investigations
 

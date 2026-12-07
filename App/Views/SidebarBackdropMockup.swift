@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// [X-sidebar-background] Experiment only: a lunar photo behind the sidebar,
-/// switched live from the Mockup menu. Not for `main`.
+/// [D-sidebar-backdrop] A lunar photo behind the sidebar
+/// [X-sidebar-background]. The cases not chosen stay for now: the Settings
+/// picker (planned) replaces this list.
 enum SidebarBackdropImage: String, CaseIterable, Identifiable {
   case none, lunar1, lunar2, lunar3, lunar4
   var id: Self { self }
@@ -51,14 +52,6 @@ enum SidebarBackdropTreatment: String, CaseIterable, Identifiable {
   var isInsideSidebar: Bool { self != .behindGlass }
 }
 
-enum SidebarBackdropKeys {
-  static let image = "mockupSidebarImage"
-  static let treatment = "mockupSidebarTreatment"
-  static let strength = "mockupSidebarStrength"
-  static let rowsLayer = "mockupSidebarRowsLayer"
-  static let glassPadding = "mockupSidebarGlassPadding"
-  static let brandShadow = "mockupSidebarBrandShadow"
-}
 
 /// The layer under the rows (Settings through the last phase).
 enum SidebarRowsLayer: String, CaseIterable, Identifiable {
@@ -271,41 +264,6 @@ struct SidebarBackdrop: View {
       }
     }
     .overlay((isLight ? Color.white : Color.black).opacity(1 - strength))
-  }
-}
-
-/// The Mockup menu: pick the image, treatment, and wash strength.
-struct SidebarBackdropCommands: Commands {
-  @AppStorage(SidebarBackdropKeys.image) private var image = SidebarBackdropImage.lunar1
-  @AppStorage(SidebarBackdropKeys.treatment) private var treatment = SidebarBackdropTreatment.wash
-  @AppStorage(SidebarBackdropKeys.strength) private var strength = 0.35
-  @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
-  @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
-  @AppStorage(SidebarBackdropKeys.brandShadow) private var brandShadow = true
-
-  var body: some Commands {
-    CommandMenu("Mockup") {
-      Picker("Sidebar Image", selection: $image) {
-        ForEach(SidebarBackdropImage.allCases) { Text($0.title).tag($0) }
-      }
-      .pickerStyle(.inline)
-      Divider()
-      Picker("Treatment", selection: $treatment) {
-        ForEach(SidebarBackdropTreatment.allCases) { Text($0.title).tag($0) }
-      }
-      .pickerStyle(.inline)
-      Divider()
-      Picker("Photo Strength (washed)", selection: $strength) {
-        ForEach([0.15, 0.2, 0.25, 0.35, 0.5, 0.7], id: \.self) { Text("\(Int($0 * 100))%").tag($0) }
-      }
-      Picker("Under the Rows", selection: $rowsLayer) {
-        ForEach(SidebarRowsLayer.allCases) { Text($0.title).tag($0) }
-      }
-      Picker("Glass Padding", selection: $glassPadding) {
-        ForEach([0.0, 6, 8, 10, 12], id: \.self) { Text("\(Int($0)) pt").tag($0) }
-      }
-      Toggle("Brand Panel Shadow", isOn: $brandShadow)
-    }
   }
 }
 

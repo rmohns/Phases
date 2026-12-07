@@ -236,6 +236,15 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
   10 pt, row icons 20.5 pt, section headers 14 pt. Per-row
   `.listRowInsets` move the content, not the highlight (author's
   screenshot, build 7). Record: `[X-sidebar-background]`.
+- `[L-row-bottom-inset-ignored]` **Changing the brand row's bottom
+  `.listRowInsets` value didn't move the rows below it:** the gap from
+  the panel to the App header's frame stayed 20.5 pt with bottom insets
+  of 16 and 20 pt, and Glass Padding, which fed that inset, moved only
+  the glass's bottom edge. *Observed* 2026-12-06 to 2026-12-07 (author's
+  report, Claude's measurements from two screenshots), macOS 27.2.
+  Hypotheses, not tested: the inset is ignored, or the row's height is
+  cached once laid out. Worked around by padding the App header
+  `[D-sidebar-glass]`. Record: `[X-sidebar-background]`.
 
 ## Other investigations
 

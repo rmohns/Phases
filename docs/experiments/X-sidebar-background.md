@@ -28,8 +28,15 @@ the index of experiments.
     the glass sidebar shows it at all is part of the question
     (hypothesis: it does, blurred, because macOS 26's sidebar floats
     over the window's content; *recalled*, not tested).
-- **Outcome:** open.
-- **Findings:** none yet.
+- **Outcome:** paused at a checkpoint (2026-12-07): the design is
+  written up as proposed decisions in `docs/spec/window.md` "Sidebar
+  background" (`[D-sidebar-backdrop]`, `[D-sidebar-glass]`,
+  `[D-brand-drawn-behind]`, `[D-brand-shadow]`), the Mockup menu is gone,
+  and the chosen look is fixed in code. Next: the author's final photos
+  and a picker in Settings. Branch pushed to `origin` and `github`, not
+  merged or archived.
+- **Findings:** `[L-geometry-after-tag]`, `[L-negative-row-inset-ignored]`,
+  `[L-highlight-past-content]`, `[L-row-bottom-inset-ignored]`.
 
 ## Runs
 
@@ -228,3 +235,10 @@ the index of experiments.
       headers 8 pt inside the glass, the App header's text 7.5 pt below
       its top; icons 14.5 pt inside; last row's text about 11.5 pt above
       the glass's bottom (*measured* by Claude).
+11. Checkpoint (2026-12-07, the author's request): the Mockup menu is
+    removed and its choices fixed in `PhasesWindow`: photo 1, Washed at
+    20 %, Liquid Glass (regular) under the rows, 8 pt padding, brand
+    shadow on. The click probe stays in `UITests/` (it runs only with
+    `PHASES_PROBE=1`). The spec gets the proposed "Sidebar background"
+    decisions. A resume note for the next session is in
+    `docs/experiments/X-sidebar-background-resume.md`.

@@ -314,6 +314,60 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
       separate view with its own binding to the selection is refreshed
       whenever the selection changes, and reads it at click time. macOS
       fights the inline version; see `[Q-safe-area-inset-refresh]`.
+- **Sidebar background** (*proposed*, 2026-12-07; on the branch
+  `experiment/sidebar-background` only, not on `main` and in no draft
+  yet; the draft number moves when it lands). A decorative photo behind
+  the sidebar, with the rows on a glass panel over it. Worked out in
+  `[X-sidebar-background]`; the author chose each point below
+  (2026-12-06 to 2026-12-07).
+  - `[D-sidebar-backdrop]` **The photo** fills the sidebar behind
+    everything, scaled to fill, in grayscale with its contrast lowered
+    (0.7) and washed toward the window's color: white in Light Mode,
+    black in Dark Mode, leaving 15–25 % of the photo showing.
+    - The photos are vertical crops of lunar surface photos supplied by
+      the author. The right strength differs per photo (author,
+      2026-12-06), so each photo carries its own; until the final
+      images are in, the build uses one placeholder photo at 20 %.
+    - *Planned, not built:* a picker in Settings chooses among several
+      photos, including **None** (no photo, no glass: the sidebar as on
+      `main`).
+    - *Why washed:* the raw photos made the rows' secondary text and
+      icons hard to read; the washed version at 15–25 % looked good
+      (author, 2026-12-06). An inverted-in-Light-Mode variant and a photo
+      behind the system's glass sidebar were also mocked up and not
+      chosen.
+  - `[D-sidebar-glass]` **The rows sit on a Liquid Glass (regular)
+    panel** from the App header to the last phase, so the photo shows
+    around the brand panel and below the list but not behind text.
+    - **Same width as the brand panel,** with the same 10 pt corners.
+    - **The gap between the brand panel and the glass equals the brand
+      panel's inset from the sidebar's sides** (about 16.5 pt, measured
+      2026-12-07).
+    - **The rows are inset inside the glass:** the section headers 8 pt
+      from its side and its top, the selection highlight about 4 pt
+      inside its sides, and about 8 pt (plus the row's own spacing)
+      under the last row. The rows' icons sit about 14.5 pt inside.
+    - *Why:* chosen over a stronger wash under the rows (to 10 % or 5 %)
+      and the thin material, after the author had tried each (2026-12-06).
+      The highlight can't sit inside a glass panel the brand panel's
+      width unless the whole list is narrowed `[L-highlight-past-content]`,
+      which is why `[D-brand-drawn-behind]` exists.
+  - `[D-brand-drawn-behind]` **With the glass, the brand panel is drawn
+    behind the list, not in it.** The list narrows so the highlight fits
+    inside the glass; an empty row the brand panel's height keeps its
+    place, so it still scrolls away with the list `[D-brand-scrolls]`, and
+    the panel is drawn at full width where that row is.
+    - **The easter egg is unchanged** `[D-brand-egg]`: a click anywhere on
+      the panel shows the meme, its edges included (author, 2026-12-07:
+      it "should stay where it is"). VoiceOver still reads the panel as
+      the same button.
+    - *Why:* the author picked this (2026-12-07) over a glass wider than
+      the brand panel or a highlight overhanging the glass. A row inside
+      the narrowed list can't be widened past it
+      `[L-negative-row-inset-ignored]`.
+  - `[D-brand-shadow]` **The brand panel casts a soft shadow like the
+    glass panel's,** and drops it when the window isn't in front, as the
+    glass does (author, 2026-12-06).
 - `[D-initial-focus-sidebar]` **The sidebar list has keyboard focus when
   the window opens.** No text is selected and typing doesn't edit anything,
   the same as after clicking a phase in the sidebar.

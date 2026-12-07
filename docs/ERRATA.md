@@ -460,6 +460,13 @@ once run.
   row insets are honored if ever needed (verified 2026-10-28). Recheck if a
   macOS update moves the traffic lights or row icons. Affects
   `[D-brand-inset]`; numbers in "Branding panel insets".
+  - *Correction 2026-12-07 (Claude, macOS 27.2):* the brand panel's
+    negative side insets had no effect in a sidebar list narrowed with
+    `.padding(.horizontal)` `[L-negative-row-inset-ignored]`. Whether
+    they're ignored everywhere now is untested. Measured the same day
+    from 2× test-mode screenshots: the brand panel's edges at 16.5 pt
+    and row icons at 20.5 pt from the sidebar's left edge, not 19–20
+    `[L-highlight-past-content]`.
 - `[Q-safe-area-inset-refresh]` **Content in a List's `.safeAreaInset` may
   not refresh when the parent view's state changes (macOS).** *Recalled*,
   not verified against Apple documentation or a bug report. Matches the

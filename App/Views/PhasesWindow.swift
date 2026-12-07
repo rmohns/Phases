@@ -22,13 +22,15 @@ struct PhasesWindow: View {
   /// panel away doesn't reset it or its 30-second timer.
   @State private var showsMeme = false
   @FocusState private var sidebarFocused: Bool
-  // [X-sidebar-background] Experiment only.
-  @AppStorage(SidebarBackdropKeys.image) private var backdropImage = SidebarBackdropImage.lunar1
-  @AppStorage(SidebarBackdropKeys.treatment) private var backdropTreatment = SidebarBackdropTreatment.wash
-  @AppStorage(SidebarBackdropKeys.strength) private var backdropStrength = 0.35
-  @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
-  @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
-  @AppStorage(SidebarBackdropKeys.brandShadow) private var brandShadow = true
+  // [D-sidebar-backdrop] [D-sidebar-glass] [D-brand-shadow] The choices
+  // made in [X-sidebar-background]. Fixed until the Settings picker
+  // (planned) chooses the photo and its strength.
+  private let backdropImage = SidebarBackdropImage.lunar1
+  private let backdropTreatment = SidebarBackdropTreatment.wash
+  private let backdropStrength = 0.2
+  private let rowsLayer = SidebarRowsLayer.glassRegular
+  private let glassPadding = 8.0
+  private let brandShadow = true
   /// [X-sidebar-background] Measured frames. Written here, read only by
   /// `SidebarMockupBackground`; the list's own layout never reads them.
   @State private var mockupLayout = SidebarMockupLayout()
@@ -74,7 +76,7 @@ struct PhasesWindow: View {
           // icons; top lines up with the detail form's first row.
           // [X-sidebar-background] More space below with the glass.
           .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: mockupBrandBottom, trailing: 3))
-          // [X-sidebar-background] Experiment only: the drawn panel's frame,
+          // [X-sidebar-background] the drawn panel's frame,
           // the spacer's widened by the narrowing.
           .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
             mockupLayout.set(.brand, frame.insetBy(dx: -mockupListNarrowing, dy: 0))
@@ -104,7 +106,7 @@ struct PhasesWindow: View {
               sidebarFocused: sidebarFocused,
               availability: scheduler.location.availability(of: phase)
             )
-              // [X-sidebar-background] Experiment only.
+              // [X-sidebar-background]
               .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
                 if phase.id == scheduler.phasesByTime.last?.id { mockupLayout.set(.lastRow, frame) }
               }
@@ -132,7 +134,7 @@ struct PhasesWindow: View {
       .simultaneousGesture(SpatialTapGesture(coordinateSpace: .global).onEnded { tap in
         if showsRowsLayer && mockupLayout.brand.contains(tap.location) { showsMeme = true }
       })
-      // [X-sidebar-background] Experiment only.
+      // [X-sidebar-background]
       .scrollContentBackground(backdropImage != .none && backdropTreatment.isInsideSidebar ? .hidden : .automatic)
       .background {
         SidebarMockupBackground(
@@ -190,7 +192,7 @@ struct PhasesWindow: View {
           .navigationSplitViewColumnWidth(min: Self.detailMinWidth, ideal: 720)
       }
     }
-    // [X-sidebar-background] Experiment only.
+    // [X-sidebar-background]
     .background {
       if backdropTreatment == .behindGlass {
         SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
