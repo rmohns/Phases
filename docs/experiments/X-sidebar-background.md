@@ -151,3 +151,18 @@ the index of experiments.
      write` can't write the sandboxed container from there ("Could not
      write domain …/Containers/com.robertmohns.phases/…"), *verified*
      2026-12-06.
+   - Seen by the author (*observed*, 2026-12-06, two window screenshots,
+     Light and Dark Mode): no crash reported. Settings can be selected
+     and its icon is inset inside the glass; the phase rows are not
+     inset (icons about 3 pt inside the glass's edge, as before). The
+     blue selection highlight runs past the glass's sides instead of
+     sitting inside it. The glass starts too close below the brand
+     panel. Right-clicking a phase opens its menu (with a focus ring on
+     the row); **left-clicking a phase still selects nothing**.
+   - `defaults write com.robertmohns.phases PhasesDiagnostics -bool
+     true` failed in the author's own Terminal too, with the same
+     "Could not write domain …/Containers/…" error (*observed*,
+     2026-12-06). Matches TEST-TOOLS.md's note that the container can't
+     be reached from Terminal. `-PhasesDiagnostics YES` as a launch
+     argument reaches `UserDefaults.standard` instead; `PhasesApp` in
+     the input driver already passes it.
