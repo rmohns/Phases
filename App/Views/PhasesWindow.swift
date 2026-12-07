@@ -22,6 +22,10 @@ struct PhasesWindow: View {
   /// panel away doesn't reset it or its 30-second timer.
   @State private var showsMeme = false
   @FocusState private var sidebarFocused: Bool
+  // [X-sidebar-background] Experiment only.
+  @AppStorage(SidebarBackdropKeys.image) private var backdropImage = SidebarBackdropImage.lunar1
+  @AppStorage(SidebarBackdropKeys.treatment) private var backdropTreatment = SidebarBackdropTreatment.wash
+  @AppStorage(SidebarBackdropKeys.strength) private var backdropStrength = 0.35
 
   var body: some View {
     NavigationSplitView {
@@ -59,6 +63,13 @@ struct PhasesWindow: View {
                 Button("Delete") { deletePhase(phase.id, scheduler: scheduler, selection: &selection) }
               }
           }
+        }
+      }
+      // [X-sidebar-background] Experiment only.
+      .scrollContentBackground(backdropImage != .none && backdropTreatment.isInsideSidebar ? .hidden : .automatic)
+      .background {
+        if backdropTreatment.isInsideSidebar {
+          SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
         }
       }
       // [D-ui-test-ids]
@@ -106,6 +117,12 @@ struct PhasesWindow: View {
           // draft 63 editor, a scroll view, from being clipped.
           .frame(minWidth: Self.detailMinWidth)
           .navigationSplitViewColumnWidth(min: Self.detailMinWidth, ideal: 720)
+      }
+    }
+    // [X-sidebar-background] Experiment only.
+    .background {
+      if backdropTreatment == .behindGlass {
+        SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
       }
     }
     // [D-window-min-size]

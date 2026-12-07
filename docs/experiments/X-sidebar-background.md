@@ -1,0 +1,38 @@
+# `[X-sidebar-background]` A lunar photo behind the sidebar
+
+Part of "Sidebar background" in [EXPERIMENTS.md](../EXPERIMENTS.md),
+the index of experiments.
+
+- **Question:** can a lunar photo sit behind the sidebar as a branding
+  element without hurting the rows' legibility, and which image and
+  treatment work in Light and Dark Mode: inside the sidebar (raw,
+  washed, washed and inverted in Light Mode) or behind the Liquid Glass
+  sidebar?
+- **When, on what:** 2026-12-06, macOS 27.2 (macOS 27.3 SDK), by Claude, at
+  the author's request ("I'd like to see some mock-ups"). Debug build
+  from `bitrig preview`.
+- **Branch:** `experiment/sidebar-background`, cut from `main` at
+  `3d2cc13`. Not to be merged; a chosen design goes to `main` through a
+  spec change in `docs/spec/window.md`.
+- **Setup:** four vertical lunar crops supplied by the author (405 × 986,
+  320 × 1100, 417 × 1166, 365 × 1329 px), in the asset catalog as
+  `LunarSidebar1`–`4`, scaled to fill. A temporary **Mockup** menu picks
+  the image (or None), the treatment, and the washed photo's strength
+  (15–70 %), stored in UserDefaults so the choice survives relaunches.
+  - *Washed:* grayscale, contrast 0.7, then white (Light Mode) or black
+    (Dark Mode) laid over at 1 − strength.
+  - *Inverted in Light Mode:* the same, with the photo's tones inverted
+    in Light Mode only, so the dark moon becomes pale.
+  - *Behind the glass sidebar:* the raw photo as the whole split view's
+    background, with the sidebar's own background left alone. Whether
+    the glass sidebar shows it at all is part of the question
+    (hypothesis: it does, blurred, because macOS 26's sidebar floats
+    over the window's content; *recalled*, not tested).
+- **Outcome:** open.
+- **Findings:** none yet.
+
+## Runs
+
+1. Build 1 (2026-12-06): built cleanly with `bitrig preview` (*verified*
+   by Claude, 2026-12-06). Not launched by Claude; the look is not yet
+   seen.

@@ -120,6 +120,12 @@ scheduler made read-only so it could run beside a real Phases.
 |---|---|---|---|
 | [`[X-brand-plate-material]` Which Apple material for the brand panel's tagline plate?](experiments/X-brand-plate-material.md) | 2026-11-29, macOS 27.2. | how do the classic SwiftUI materials and Liquid Glass look as the frosted plate behind the brand panel's tagline, side by side? | Liquid Glass (regular) chosen by the author (2026-11-29); later the plate was dropped for no plate and the bottom gradient, before merging (`[D-brand-layout]`). |
 
+## Sidebar background
+
+| Record | When | Question | Outcome |
+|---|---|---|---|
+| [`[X-sidebar-background]` A lunar photo behind the sidebar](experiments/X-sidebar-background.md) | 2026-12-06, macOS 27.2. | can a lunar photo sit behind the sidebar as branding without hurting legibility, and which image and treatment work in Light and Dark Mode? | open. |
+
 ## Other investigations
 
 Until 2026-11-09 this section was called "Open questions"; most of what

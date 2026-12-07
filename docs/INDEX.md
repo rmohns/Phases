@@ -256,7 +256,7 @@ tests"). Line numbers are as of the last run.
 | `[L-closed-menu-stale]` | LEARNINGS.md:428 "Image sources (issue #33, merge 1)"<br>experiments/X-33-image-sources.md:30 "`[X-33-image-sources]` Image sources: findings from merge 1 of issue #33" | A closed menu's items, read through AX, keep the title and enabled state from when the menu last opened |  |
 | `[L-convert-xcode-project]` | LEARNINGS.md:266 "Other investigations" | `bitrig convert-to-xcode-project` carried every Project.json setting over, added two sandbox build settings, and lost team signing |  |
 | `[L-cover-all-spaces]` | LEARNINGS.md:31 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:46 "`[X-persistent-cover]` Keeping a cover up between changes" | A cover that joins all Spaces shows on every Space and in Mission Control, and slides with each Space like a real wallpaper |  |
-| `[L-cover-alpha-later]` | EXPERIMENTS.md:144 "Still open"<br>LEARNINGS.md:436 "Open questions" | Could the 99% cover go to 100% once the menu bar has restyled, and does it matter? |  |
+| `[L-cover-alpha-later]` | EXPERIMENTS.md:150 "Still open"<br>LEARNINGS.md:436 "Open questions" | Could the 99% cover go to 100% once the menu bar has restyled, and does it matter? |  |
 | `[L-cover-check-driving]` | TEST-TOOLS.md:668 "Driving and measuring the Mac in tests" | What the 2026-11-03 cover checks needed |  |
 | `[L-cover-memory]` | LEARNINGS.md:47 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:80 "`[X-persistent-cover]` Keeping a cover up between changes" | One full-screen cover image cost about 23 MB, held about three times over, and the spike leaked on every change |  |
 | `[L-cover-own-space]` | LEARNINGS.md:58 "Wallpaper, covers, and the menu bar"<br>experiments/X-persistent-cover.md:138 "`[X-persistent-cover]` Keeping a cover up between changes" | A cover that stays on its own Space can be removed unseen when you leave it |  |
@@ -386,6 +386,7 @@ tests"). Line numbers are as of the last run.
 | `[X-reopen-window]` | experiments/X-reopen-window.md:1 | Launching Phases again while it runs |  |
 | `[X-set-target-read]` | experiments/X-set-target-read.md:1 | Which Space a set reaches during a swipe |  |
 | `[X-settings-popup-look]` | experiments/X-settings-popup-look.md:1 | Can the editor's pop-ups look like System Settings'? |  |
+| `[X-sidebar-background]` | experiments/X-sidebar-background.md:1 | A lunar photo behind the sidebar | App.swift, PhasesWindow.swift, SidebarBackdropMockup.swift |
 | `[X-stale-app-icon]` | experiments/X-stale-app-icon.md:1 | Old app icon in the brand panel after an icon change |  |
 | `[X-test-window-layout]` | experiments/X-test-window-layout.md:1 | Test mode guarding its own window layout | TestLayoutGuard.swift |
 | `[X-tip-anchor]` | experiments/X-tip-anchor.md:1 | Anchoring the first-close tip to the menu bar icon | FirstCloseTip.swift, OnboardingTests.swift |

@@ -25,6 +25,10 @@ struct AppDefinition: App {
     // no toolbar buttons. Not enough on its own [Q-no-items-no-toolbar].
     .windowToolbarStyle(.unified)
     .defaultLaunchBehavior(.suppressed)
-    .commands { PhasesCommands(scheduler: scheduler) }
+    .commands {
+      PhasesCommands(scheduler: scheduler)
+      // [X-sidebar-background] Experiment only.
+      SidebarBackdropCommands()
+    }
   }
 }
