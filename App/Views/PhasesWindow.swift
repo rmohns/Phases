@@ -26,6 +26,8 @@ struct PhasesWindow: View {
   @AppStorage(SidebarBackdropKeys.image) private var backdropImage = SidebarBackdropImage.lunar1
   @AppStorage(SidebarBackdropKeys.treatment) private var backdropTreatment = SidebarBackdropTreatment.wash
   @AppStorage(SidebarBackdropKeys.strength) private var backdropStrength = 0.35
+  @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
+  @State private var rowsFrames = SidebarRowsFrames()
 
   var body: some View {
     NavigationSplitView {
@@ -38,11 +40,17 @@ struct PhasesWindow: View {
           // [D-brand-inset] [Q-list-row-padding] Sides line up with the traffic lights and row
           // icons; top lines up with the detail form's first row.
           .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: 8, trailing: 3))
+          // [X-sidebar-background] Experiment only.
+          .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.brand = $0 }
 
         // [D-settings-at-top] Above the phases, so it's never pushed offscreen.
         Section("App") {
           Label("Settings", systemImage: "gearshape")
             .tag(SidebarItem.settings)
+            // [X-sidebar-background] Experiment only: the last row when there are no phases.
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+              if scheduler.phasesByTime.isEmpty { rowsFrames.lastRow = frame }
+            }
         }
         Section("Phases") {
           ForEach(scheduler.phasesByTime) { phase in
@@ -54,6 +62,10 @@ struct PhasesWindow: View {
               availability: scheduler.location.availability(of: phase)
             )
               .tag(SidebarItem.phase(phase.id))
+              // [X-sidebar-background] Experiment only.
+              .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                if phase.id == scheduler.phasesByTime.last?.id { rowsFrames.lastRow = frame }
+              }
               // [D-phase-actions] Acts on the row clicked, selected or not.
               .contextMenu {
                 Button("Duplicate") { duplicatePhase(phase.id, scheduler: scheduler, selection: &selection) }
@@ -71,7 +83,11 @@ struct PhasesWindow: View {
         if backdropTreatment.isInsideSidebar {
           SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
         }
+        if backdropImage != .none && backdropTreatment.isInsideSidebar {
+          SidebarRowsLayerView(layer: rowsLayer, rect: rowsFrames.layerRect, strength: backdropStrength)
+        }
       }
+      .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.list = $0 }
       // [D-ui-test-ids]
       .accessibilityIdentifier("sidebar")
       .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { top in

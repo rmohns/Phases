@@ -36,3 +36,16 @@ the index of experiments.
 1. Build 1 (2026-12-06): built cleanly with `bitrig preview` (*verified*
    by Claude, 2026-12-06). Not launched by Claude; the look is not yet
    seen.
+   - Seen by the author (*observed*, 2026-12-06): Washed looks good at
+     15–25 % strength; the best strength varies by image. Text and glyphs
+     over the photo can get hard to read.
+   - The author is considering several images chosen in Settings,
+     including no custom image (an idea, not a decision).
+2. Build 2 (2026-12-06), at the author's suggestion: a layer under the
+   list's rows only (Settings through the last phase), so the photo
+   shows around the brand panel and below the rows but less behind
+   text. Mockup menu › Under the Rows: none, a stronger wash bringing
+   the photo down to 10 % or 5 %, Liquid Glass (regular or clear), or
+   the classic thin material. The layer is a rounded rectangle matching
+   the brand panel's width and 10 pt corners, placed from the rows'
+   measured frames.
