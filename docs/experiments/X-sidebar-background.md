@@ -109,3 +109,45 @@ the index of experiments.
    until each starts Glass Padding inside the brand panel's left edge
    (within 0.5 pt; insets clamped to 0–40 pt). The phase rows take the
    Settings row's inset. Content margins and Not inset are unchanged.
+   - Seen by the author (*observed*, 2026-12-06, window screenshot, Light
+     Mode): icons about 2 pt inside the glass, headers further in.
+     Headers also need the same inset from the glass's top, and the
+     bottom spacing should match (looks right for now). Clicks still
+     select nothing, so no selection highlight; no Mockup inset choice
+     brings them back. Glass Padding only moves the glass's bottom edge.
+     The brand shadow looks right but should go when the window isn't
+     in front, as the glass's does.
+   - **Phases crashed** (crash report `Phases-2026-12-06-224755.ips`,
+     read by Claude): `EXC_BREAKPOINT` from an AppKit exception thrown
+     in `-[NSWindow(NSDisplayCycle) _postWindowNeedsUpdateConstraints]`,
+     reached from `NSHostingView.layout` → SwiftUI graph invalidation →
+     `setNeedsUpdateConstraints`. That is AppKit giving up on a window
+     whose layout never settles (*verified* from the report's
+     backtrace; the exception's message isn't in the report, and that
+     this is its cause is *recalled* AppKit behavior). Hypothesis:
+     builds 2–6 fed measured frames into `PhasesWindow`'s `@State`, which
+     the list's own rows read (insets, and in build 6 the alignment
+     loop), so each layout pass changed the list and started another.
+     Hypothesis, not tested: the same churn rebuilt rows between mouse
+     down and up, which is why clicks did nothing.
+   - The author also saw a macOS prompt, "“anim4” would like to control
+     this Mac". Not from Claude: nothing Claude ran drives the Mac, no
+     process named anim4 was running (*verified* with `ps`, 2026-12-06),
+     and the only file by that name found was the author's
+     `~/Auto-Optimized Screenshots/anim4.png`.
+7. Build 7 (2026-12-06): measured frames go into an `@Observable`
+   `SidebarMockupLayout` held by the window but read only by the
+   background views; a frame is stored only when it moves by half a
+   point or more. The list's insets are fixed numbers from Glass
+   Padding, never measured: rows `3 + padding` (assuming the rows' own
+   inset is 3 pt, like the brand panel's `[D-brand-inset]`), headers
+   `padding + 2`, the brand panel's bottom `padding + 8`. The glass's
+   top follows the App header's text (`padding` above it) and its bottom
+   the last row (`padding` below). The brand shadow hides when the
+   window isn't in front (`appearsActive`). The Inset Rows By menu is
+   gone. A `mockup` diagnostics line logs the measured side inset, gap,
+   and insets, to set the guesses from real numbers.
+   - Turning diagnostics on from Claude's shell failed: `defaults
+     write` can't write the sandboxed container from there ("Could not
+     write domain …/Containers/com.robertmohns.phases/…"), *verified*
+     2026-12-06.

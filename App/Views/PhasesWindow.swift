@@ -27,44 +27,29 @@ struct PhasesWindow: View {
   @AppStorage(SidebarBackdropKeys.treatment) private var backdropTreatment = SidebarBackdropTreatment.wash
   @AppStorage(SidebarBackdropKeys.strength) private var backdropStrength = 0.35
   @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
-  @State private var rowsFrames = SidebarRowsFrames()
   @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
   @AppStorage(SidebarBackdropKeys.brandShadow) private var brandShadow = true
-  @AppStorage(SidebarBackdropKeys.insetMethod) private var insetMethod = SidebarInsetMethod.rowInsets
-  /// [X-sidebar-background] Padding for each inset method, or nil.
-  private func inset(by method: SidebarInsetMethod) -> Double? {
-    showsRowsLayer && insetMethod == method ? glassPadding : nil
-  }
-  /// [X-sidebar-background] A section header, padded with the row insets.
-  private func header(_ title: LocalizedStringKey) -> some View {
-    Text(title)
-      .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { x in
-        measuredHeaderX = x
-        alignToGlass()
-      }
-      .padding(.leading, inset(by: .rowInsets) == nil ? 0 : headerExtra)
-  }
-  /// [X-sidebar-background] Where the first row's icon and the App header
-  /// start, in window coordinates, and the inset each needs so it starts
-  /// Glass Padding inside the glass (the brand panel's left edge), not
-  /// inside the sidebar list's edge.
-  @State private var measuredRowX: CGFloat?
-  @State private var measuredHeaderX: CGFloat?
-  @State private var rowInset: Double = 11
-  @State private var headerExtra: Double = 8
-  private func alignToGlass() {
-    guard inset(by: .rowInsets) != nil, rowsFrames.brand != .zero else { return }
-    let target = rowsFrames.brand.minX + glassPadding
-    // Clamped, so a row inset the list ignores can't grow without end.
-    if let x = measuredRowX, abs(target - x) > 0.5 { rowInset = min(max(rowInset + target - x, 0), 40) }
-    if let x = measuredHeaderX, abs(target - x) > 0.5 { headerExtra = min(max(0, headerExtra + target - x), 40) }
-  }
-  /// [X-sidebar-background] The author's rule (2026-12-06): the gap between
-  /// the brand panel and the glass equals the panel's side inset.
-  private var brandGap: Double { rowsFrames.sideInset ?? 12 }
+  /// [X-sidebar-background] Measured frames. Written here, read only by
+  /// `SidebarMockupBackground`; the list's own layout never reads them.
+  @State private var mockupLayout = SidebarMockupLayout()
   /// [X-sidebar-background] Whether the rows layer is drawn.
   private var showsRowsLayer: Bool {
     backdropImage != .none && backdropTreatment.isInsideSidebar && rowsLayer != .none
+  }
+  /// [X-sidebar-background] Fixed insets from Glass Padding, no measuring.
+  /// Rows: the brand panel's 3 pt row inset lines its edge up with the row
+  /// icons [D-brand-inset], so the rows' own inset is taken to be 3 pt too
+  /// (a guess); 3 + padding puts the icons `padding` inside the glass.
+  private var mockupRowInset: Double? { showsRowsLayer ? 3 + glassPadding : nil }
+  /// Headers sat about 2 pt left of the panel's edge (build 4 screenshot).
+  private var mockupHeaderInset: Double { showsRowsLayer ? glassPadding + 2 : 0 }
+  /// Space under the brand panel: the gap (about the panel's 14–15 pt side
+  /// inset, a guess) plus the padding, less about 6 pt the header cell keeps
+  /// above its text (a guess). The log reports the real gap.
+  private var mockupBrandBottom: Double { showsRowsLayer ? glassPadding + 8 : 8 }
+  /// [X-sidebar-background] A section header, padded to sit inside the glass.
+  private func header(_ title: LocalizedStringKey) -> some View {
+    Text(title).padding(.leading, mockupHeaderInset)
   }
 
   var body: some View {
@@ -77,36 +62,26 @@ struct PhasesWindow: View {
           .listRowSeparator(.hidden)
           // [D-brand-inset] [Q-list-row-padding] Sides line up with the traffic lights and row
           // icons; top lines up with the detail form's first row.
-          // [X-sidebar-background] With the glass, the list's margins grow by the
-          // padding, so the panel's insets shrink by it to stay put.
-          .listRowInsets(EdgeInsets(
-            top: 20,
-            leading: 3 - (inset(by: .contentMargins) ?? 0),
-            bottom: showsRowsLayer ? brandGap + glassPadding : 8,
-            trailing: 3 - (inset(by: .contentMargins) ?? 0)
-          ))
+          // [X-sidebar-background] More space below with the glass.
+          .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: mockupBrandBottom, trailing: 3))
           // [X-sidebar-background] Experiment only.
-          .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
-            rowsFrames.brand = $0
-            alignToGlass()
-          }
+          .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { mockupLayout.set(.brand, $0) }
 
         // [D-settings-at-top] Above the phases, so it's never pushed offscreen.
         Section {
           Label("Settings", systemImage: "gearshape")
-            // [X-sidebar-background] Where the icon starts.
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { x in
-              measuredRowX = x
-              alignToGlass()
+            // [X-sidebar-background] Where the icon starts; the last row when
+            // there are no phases.
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+              mockupLayout.set(.settingsIcon, frame)
+              if scheduler.phasesByTime.isEmpty { mockupLayout.set(.lastRow, frame) }
             }
             .tag(SidebarItem.settings)
-            .mockupRowInsets(inset(by: .rowInsets) == nil ? nil : rowInset)
-            // [X-sidebar-background] Experiment only: the last row when there are no phases.
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-              if scheduler.phasesByTime.isEmpty { rowsFrames.lastRow = frame }
-            }
+            .mockupRowInsets(mockupRowInset)
         } header: {
           header("App")
+            // [X-sidebar-background] The glass's top follows the header's text.
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { mockupLayout.set(.appHeader, $0) }
         }
         Section {
           ForEach(scheduler.phasesByTime) { phase in
@@ -118,10 +93,10 @@ struct PhasesWindow: View {
               availability: scheduler.location.availability(of: phase)
             )
               .tag(SidebarItem.phase(phase.id))
-              .mockupRowInsets(inset(by: .rowInsets) == nil ? nil : rowInset)
+              .mockupRowInsets(mockupRowInset)
               // [X-sidebar-background] Experiment only.
               .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                if phase.id == scheduler.phasesByTime.last?.id { rowsFrames.lastRow = frame }
+                if phase.id == scheduler.phasesByTime.last?.id { mockupLayout.set(.lastRow, frame) }
               }
               // [D-phase-actions] Acts on the row clicked, selected or not.
               .contextMenu {
@@ -139,22 +114,12 @@ struct PhasesWindow: View {
       // [X-sidebar-background] Experiment only.
       .scrollContentBackground(backdropImage != .none && backdropTreatment.isInsideSidebar ? .hidden : .automatic)
       .background {
-        if backdropTreatment.isInsideSidebar {
-          SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
-        }
-        if showsRowsLayer && brandShadow {
-          BrandPanelShadow(rect: rowsFrames.brandRect)
-        }
-        if showsRowsLayer {
-          SidebarRowsLayerView(
-            layer: rowsLayer,
-            rect: rowsFrames.layerRect(gap: brandGap, padding: glassPadding),
-            strength: backdropStrength
-          )
-        }
+        SidebarMockupBackground(
+          layout: mockupLayout, image: backdropImage, treatment: backdropTreatment,
+          strength: backdropStrength, rowsLayer: rowsLayer, padding: glassPadding, brandShadow: brandShadow
+        )
       }
-      .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rowsFrames.list = $0 }
-      .mockupRowsInset(inset(by: .contentMargins))
+      .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { mockupLayout.set(.list, $0) }
       // [D-ui-test-ids]
       .accessibilityIdentifier("sidebar")
       .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { top in
@@ -208,10 +173,6 @@ struct PhasesWindow: View {
         SidebarBackdrop(image: backdropImage, treatment: backdropTreatment, strength: backdropStrength)
       }
     }
-    // [X-sidebar-background] Realign when the padding or method changes.
-    .onChange(of: glassPadding) { alignToGlass() }
-    .onChange(of: insetMethod) { alignToGlass() }
-    .onChange(of: rowsLayer) { alignToGlass() }
     // [D-window-min-size]
     .frame(minHeight: 480)
     // [D-app-menu] For Settings… in the app menu.

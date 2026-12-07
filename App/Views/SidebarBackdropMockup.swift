@@ -58,7 +58,6 @@ enum SidebarBackdropKeys {
   static let rowsLayer = "mockupSidebarRowsLayer"
   static let glassPadding = "mockupSidebarGlassPadding"
   static let brandShadow = "mockupSidebarBrandShadow"
-  static let insetMethod = "mockupSidebarInsetMethod"
 }
 
 /// The layer under the rows (Settings through the last phase).
@@ -87,16 +86,32 @@ enum SidebarRowsLayer: String, CaseIterable, Identifiable {
   }
 }
 
-/// Where the rows layer goes, in the sidebar list's own coordinates.
-struct SidebarRowsFrames: Equatable {
-  var list: CGRect = .zero
-  var brand: CGRect = .zero
-  var lastRow: CGRect = .zero
+/// [X-sidebar-background] Where things sit in the sidebar, in window
+/// coordinates. Written by the rows' geometry callbacks and read only by
+/// the background views, never by the list, so a measurement can't feed
+/// back into the list's layout. Build 6's did, and AppKit ended the app
+/// for needing endless constraint passes (crash report 2026-12-06 22:47).
+@Observable final class SidebarMockupLayout {
+  private(set) var list: CGRect = .zero
+  private(set) var brand: CGRect = .zero
+  private(set) var appHeader: CGRect = .zero
+  private(set) var settingsIcon: CGRect = .zero
+  private(set) var lastRow: CGRect = .zero
 
-  /// The brand panel's distance from the sidebar list's side edge.
-  var sideInset: Double? {
-    guard list != .zero, brand != .zero else { return nil }
-    return brand.minX - list.minX
+  enum Item { case list, brand, appHeader, settingsIcon, lastRow }
+
+  /// Stores a frame only when it moved by half a point or more.
+  func set(_ item: Item, _ frame: CGRect) {
+    let path: ReferenceWritableKeyPath<SidebarMockupLayout, CGRect> = switch item {
+    case .list: \.list
+    case .brand: \.brand
+    case .appHeader: \.appHeader
+    case .settingsIcon: \.settingsIcon
+    case .lastRow: \.lastRow
+    }
+    let old = self[keyPath: path]
+    let moved = abs(old.minX - frame.minX) + abs(old.minY - frame.minY) + abs(old.width - frame.width) + abs(old.height - frame.height)
+    if moved >= 0.5 { self[keyPath: path] = frame }
   }
 
   /// The brand panel, in the list's coordinates.
@@ -105,14 +120,59 @@ struct SidebarRowsFrames: Equatable {
     return brand.offsetBy(dx: -list.minX, dy: -list.minY)
   }
 
-  /// As wide as the brand panel, from `gap` under it (or the list's top,
-  /// once it has scrolled away) to `padding` under the last row.
-  func layerRect(gap: Double, padding: Double) -> CGRect? {
-    guard list != .zero, brand != .zero, lastRow != .zero else { return nil }
-    let top = max(brand.maxY + gap, list.minY)
+  /// As wide as the brand panel, from `padding` above the App header's
+  /// text to `padding` below the last row, clipped to the list.
+  func layerRect(padding: Double) -> CGRect? {
+    guard list != .zero, brand != .zero, appHeader != .zero, lastRow != .zero else { return nil }
+    let top = max(appHeader.minY - padding, list.minY)
     let bottom = min(lastRow.maxY + padding, list.maxY)
     guard bottom > top else { return nil }
     return CGRect(x: brand.minX - list.minX, y: top - list.minY, width: brand.width, height: bottom - top)
+  }
+
+  /// The numbers the author's rules are checked against, for the log.
+  func summary(padding: Double) -> String {
+    guard list != .zero, brand != .zero, appHeader != .zero, settingsIcon != .zero, lastRow != .zero else { return "incomplete" }
+    let side = brand.minX - list.minX
+    let glassTop = appHeader.minY - padding
+    return String(
+      format: "list x %.1f w %.1f | brand x %.1f w %.1f maxY %.1f | side inset %.1f | gap %.1f (want = side inset) | icon in glass %.1f, header in glass %.1f (want %.0f) | header top pad %.0f | last row maxY %.1f",
+      list.minX, list.width, brand.minX, brand.width, brand.maxY, side, glassTop - brand.maxY,
+      settingsIcon.minX - brand.minX, appHeader.minX - brand.minX, padding, padding, lastRow.maxY
+    )
+  }
+}
+
+private let mockupLog = Diagnostics.logger("mockup")
+
+/// [X-sidebar-background] Everything drawn behind the sidebar's rows: the
+/// photo, the brand panel's shadow, and the rows layer. The only views that
+/// read `SidebarMockupLayout`.
+struct SidebarMockupBackground: View {
+  var layout: SidebarMockupLayout
+  var image: SidebarBackdropImage
+  var treatment: SidebarBackdropTreatment
+  var strength: Double
+  var rowsLayer: SidebarRowsLayer
+  var padding: Double
+  var brandShadow: Bool
+
+  var body: some View {
+    let showsLayer = image != .none && treatment.isInsideSidebar && rowsLayer != .none
+    ZStack {
+      if treatment.isInsideSidebar {
+        SidebarBackdrop(image: image, treatment: treatment, strength: strength)
+      }
+      if showsLayer && brandShadow {
+        BrandPanelShadow(rect: layout.brandRect)
+      }
+      if showsLayer {
+        SidebarRowsLayerView(layer: rowsLayer, rect: layout.layerRect(padding: padding), strength: strength)
+      }
+    }
+    .onChange(of: layout.summary(padding: padding), initial: true) { _, summary in
+      mockupLog.log("sidebar layout: \(summary, privacy: .public)")
+    }
   }
 }
 
@@ -209,7 +269,6 @@ struct SidebarBackdropCommands: Commands {
   @AppStorage(SidebarBackdropKeys.rowsLayer) private var rowsLayer = SidebarRowsLayer.none
   @AppStorage(SidebarBackdropKeys.glassPadding) private var glassPadding = 8.0
   @AppStorage(SidebarBackdropKeys.brandShadow) private var brandShadow = true
-  @AppStorage(SidebarBackdropKeys.insetMethod) private var insetMethod = SidebarInsetMethod.rowInsets
 
   var body: some Commands {
     CommandMenu("Mockup") {
@@ -233,9 +292,6 @@ struct SidebarBackdropCommands: Commands {
         ForEach([0.0, 6, 8, 10, 12], id: \.self) { Text("\(Int($0)) pt").tag($0) }
       }
       Toggle("Brand Panel Shadow", isOn: $brandShadow)
-      Picker("Inset Rows By", selection: $insetMethod) {
-        ForEach(SidebarInsetMethod.allCases) { Text($0.title).tag($0) }
-      }
     }
   }
 }
@@ -245,9 +301,11 @@ struct SidebarBackdropCommands: Commands {
 /// cell can't clip it.
 struct BrandPanelShadow: View {
   var rect: CGRect?
+  /// Like the glass's, the shadow goes when the window isn't in front.
+  @Environment(\.appearsActive) private var appearsActive
 
   var body: some View {
-    if let rect {
+    if let rect, appearsActive {
       RoundedRectangle(cornerRadius: 10)
         .fill(.background)
         .shadow(color: .black.opacity(0.18), radius: 10, y: 3)
@@ -260,38 +318,7 @@ struct BrandPanelShadow: View {
   }
 }
 
-/// How the rows get inset inside the glass. Build 4's content margins
-/// didn't move the rows, and clicks stopped selecting them; kept as a
-/// choice so the cause can be pinned down.
-enum SidebarInsetMethod: String, CaseIterable, Identifiable {
-  /// Each row's horizontal `.listRowInsets`, and padded section headers.
-  case rowInsets
-  /// Build 4: the list's horizontal `.contentMargins`.
-  case contentMargins
-  /// Not inset.
-  case none
-  var id: Self { self }
-
-  var title: String {
-    switch self {
-    case .rowInsets: "Row insets"
-    case .contentMargins: "Content margins (build 4)"
-    case .none: "Not inset"
-    }
-  }
-}
-
 extension View {
-  /// Insets the list's rows and headers by `inset` on each side, or leaves
-  /// the list's own margins alone when nil.
-  @ViewBuilder func mockupRowsInset(_ inset: Double?) -> some View {
-    if let inset {
-      contentMargins(.horizontal, inset, for: .scrollContent)
-    } else {
-      self
-    }
-  }
-
   /// A row's horizontal insets, or the list's own insets when nil.
   @ViewBuilder func mockupRowInsets(_ inset: Double?) -> some View {
     if let inset {
