@@ -18,8 +18,11 @@ copied here so the record reads on its own:
   `experiment/display-plug-store`, cut from `main` at `3d2cc13`
   (draft 76, which includes `[D-sync-spaces]`).
 - **Branch:** `experiment/display-plug-store` (archive tag to come).
-- **Outcome:** in progress.
-- **Findings:** none yet.
+- **Outcome:** run 1 answered it: none of the four hypotheses. On
+  unplug macOS swaps the remaining entries back to older saved values,
+  `LastSet` going *backward*; on replug it swaps them forward again, and
+  the forward swap reads as a pick.
+- **Findings:** `[L-display-plug-swaps-entries]`.
 
 ## Hypotheses going in
 
@@ -84,4 +87,57 @@ steps so each write stands alone. Note the clock time of each plug.
 
 ## Runs
 
-(none yet)
+### Run 1, 2026-12-16 11:56–11:58 local (16:56–16:58 UTC)
+
+Run by the author with `tools/display-plug-run.sh`, Debug build
+`4545244`; read by Claude from `diagnostics.log` and `events.log` in
+`~/Library/Logs/PhasesExperiments/X-display-plug-store/run-20261216-115649/`
+(18 store snapshots kept there). Displays: LG Ultrawide
+(`FF407E21`, display 2) and Cinema HD (`8B2A22B6`, display 3); the
+built-in wasn't in use. The author's notes are typed after each step, so
+they trail the log by 10–30 s.
+
+- **Launch (11:56:53):** Phases set both displays; the store writes that
+  followed matched the own-set list (0.2–0.3 s old) and didn't count.
+  *Verified* (log).
+- **Cinema HD unplugged (11:57:02), replugged (11:57:35):** two and two
+  store writes, **no entry changed** (only `LastUse`, which the reader
+  doesn't keep); no outside change. Author's note: the LG's resolution
+  changed to a remembered one and back. *Verified* (log).
+- **LG unplugged (11:57:56):** six store writes within 1.4 s, entry count
+  unchanged at 1168, nothing added or removed. Three keys were rewritten
+  to **older** values, with older `LastSet` times (*verified*, log):
+  - `space/7BDB3B2B/default`: Phases' 16:56:53 image → an image last set
+    2026-11-10.
+  - `display/8B2A22B6` (the Cinema, still connected): Phases' 16:56:53
+    image → one last set 2026-12-09.
+  - `space/D37B581D/default`: 2026-12-10 → 2026-12-09.
+  - `space//default` (a Space with an empty ID): 2026-10-30 → 2026-10-03.
+  - The rule skips a `LastSet` that moved backward, so no pause, but the
+    watcher's last reading now holds the old values.
+- **LG replugged (11:58:16):** seven store writes within 1.5 s. The same
+  keys swapped back to exactly the values they held before the unplug,
+  `LastSet` included (16:56:53, 2026-12-10, 2026-10-30). Each is later
+  than the swapped-in value the watcher last saw, so the rule counted four
+  outside changes across three writes: "all displays" twice (from the
+  `default` entries), and the Cinema once. Phases paused. *Verified*
+  (log). `space//default` flipped back and forth twice more within
+  0.3 s.
+- **What the hypotheses predicted, and what happened:**
+  1. "now" stamps: no. No `LastSet` was the current time; every value
+     was one seen before.
+  2. new entries on Space moves: no. Nothing added or removed.
+  3. macOS sets its own image: partly. It brings back saved entries,
+     but they're old sets (Phases' own, in the replug case), not a fresh
+     set.
+  4. own set not noted: no `NOT NOTED` line; Phases set nothing during
+     the plugs.
+- **Not checked:** whether the Cinema actually *showed* the 2026-12-09
+  image between the LG unplug and replug. Its cover had been removed at
+  the Cinema's own unplug (11:57:03) and not put back at its replug, and
+  the Space catch-up check at 11:58:16 read `desktopImageURL`, which
+  `[Q-wallpaper-store]` says can't be trusted. *Hypothesis:* macOS keeps
+  wallpaper per display arrangement and puts the old arrangement's back.
+- **Not checked:** the built-in display, a cold plug of a display the
+  store has never seen, and a plug while a Space other than the one the
+  run started on is showing.
