@@ -3,6 +3,7 @@ import Observation
 
 private let diagLog = Diagnostics.logger("photos")
 private let spaceLog = Diagnostics.logger("spaces")
+private let screenLog = Diagnostics.logger("screens")
 
 /// Owns the schedule, decides when to change the wallpaper, and applies it.
 @MainActor
@@ -951,6 +952,8 @@ final class WallpaperScheduler {
         // [D-cover-follows-displays] A redrawn cover reads its image file, so
         // source access is open for it [D-scoped-bookmarks] [D-sandboxed].
         guard let self else { return }
+        // [X-display-plug-store] Which displays macOS reports, and when.
+        screenLog.log("screen parameters changed: \(NSScreen.screens.map { "\($0.localizedName)=\($0.displayUUID ?? "nil")" }.joined(separator: ", "), privacy: .public)")
         self.library.withAccessToAllSources { self.crossfade.screensChanged() }
         self.refreshDisplays()
         self.evaluate(reloadingLibrary: false)
