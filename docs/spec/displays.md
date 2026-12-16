@@ -218,3 +218,9 @@ Shared images, and what happens when displays change.
     by then. `[Q-wallpaper-store]` found it stale after a Space switch.
     If it isn't reliable here, the check sees nothing to fix and the old
     image stays, as before draft 77.
+    - *Verified* 2026-12-16 on one setup (LG Ultrawide unplugged, Cinema HD
+      kept): 3.0 s after the last display change the Cinema reported a
+      non-Phases image, Phases set its own, and the Cinema returned to it
+      (log by Claude, visual check by the author; `[X-display-plug-store]`
+      run 3). Keep all Spaces in sync was on, so running with it off is
+      untested.

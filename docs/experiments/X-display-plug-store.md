@@ -24,7 +24,8 @@ copied here so the record reads on its own:
   the forward swap reads as a pick. Promoted to
   `[Q-display-plug-swaps-entries]` (2026-12-16), with the fix in draft 77
   (`[D-outside-change-rule]`, `[D-screen-change-catch-up]`) on branch
-  `fix/display-plug-pause`.
+  `fix/display-plug-pause`. Run 3 checked the fix: no pause, and the
+  Cinema caught up (2026-12-16).
 - **Findings:** `[L-display-plug-swaps-entries]`.
 
 ## Hypotheses going in
@@ -178,3 +179,40 @@ replugged about 12:33:04.
 - The log's `diff <private>` lines: the entry's kind (added, removed,
   changed) was logged without `privacy: .public` and redacted. Fixed the
   same day.
+
+### Run 3, 2026-12-16 12:35–12:36 local (17:35–17:36 UTC): draft 77's check, passed
+
+Run by the author with `tools/display-plug-run.sh`, build 77
+(`1797442461858-AAEF9182`, `be4ad58` plus the logging fix); read by
+Claude from `run-20261216-123523/`. Phases not paused at the start. LG
+Ultrawide unplugged about 12:35:38.9, replugged about 12:35:50.4.
+
+- **No outside change** at any store write: every `diff:` line says
+  `outside=0`, and Phases didn't pause (*verified*, log). The unplug
+  swapped the same keys as runs 1 and 2 to the same older values; the
+  replug swapped them forward, with the same flipping, and none was later
+  than the newest time seen (17:35:25.390, then 17:35:43.493 after the
+  catch-up's set).
+- **The catch-up ran and fixed the Cinema** (*verified*, log):
+  "catch-up after display change" at 12:35:42.161, 3.0 s after the last
+  screen change (12:35:39.149). `desktopImageURL` for the Cinema reported
+  `Ergo Proxy Re-L wallhaven-eo71eo.jpg`, not Phases' image, so Phases
+  set its image there (cover made, `phases-set` at 12:35:43.330). Its
+  store write was recognised as Phases' own. The Cinema returned to
+  Phases' image (*observed* by the author, visual check, 2026-12-16).
+- **The Cinema reported the LG's Space's image.** Ergo Proxy is what the
+  unplug swapped into `space/7BDB3B2B/default` (the LG's Space), not the
+  Cinema's own `display/8B2A22B6` entry (which got Peter Lik), and the
+  catch-up's set landed in a new-looking entry, `space/7BDB3B2B/8B2A22B6`.
+  So after the unplug the Cinema was showing the LG's Space
+  (*inferred* from the log; it fits macOS moving a removed display's
+  Spaces to a remaining one, hypothesis 2's mechanism, though not its
+  store prediction).
+- **After the replug** two catch-ups ran (12:35:53.966 and 12:35:58.099,
+  a second screen change at 12:35:55.061 restarting the wait); both found
+  both displays already showing Phases' images and left them alone
+  (*verified*, log).
+- **Conclusion:** draft 77 fixes both bugs on this setup. Not covered:
+  the built-in display, unplugging the Cinema with the LG kept (it swapped
+  nothing in run 1), Keep all Spaces in sync turned off, and a plug while
+  paused.

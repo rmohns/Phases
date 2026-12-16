@@ -209,6 +209,10 @@ would stop being true if a future macOS fixed the underlying behavior.
   - **It shows on screen:** with the LG unplugged, the Cinema showed the
     image last set 2026-12-09 instead of Phases' (*observed* by the
     author, 2026-12-16).
+  - What the remaining display shows after the unplug is the removed
+    display's Space: in run 3 the Cinema reported the image swapped into
+    the LG's Space default, and Phases' set landed in that Space's entry
+    for the Cinema (*inferred* from the log, 2026-12-16).
   - Unplugging and replugging the Cinema itself changed no entry (only
     `LastUse`) (*verified*, same run). What makes one display's plug swap
     and not another's is unknown; *hypothesis:* macOS keeps wallpaper per
