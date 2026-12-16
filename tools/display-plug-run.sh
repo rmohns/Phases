@@ -8,11 +8,15 @@
 set -u
 here=${0:A:h}
 builds="$HOME/Library/Bitrig/Users/20692/Builds.noindex/ecd0db30-b411-4419-8736-9fe3d1c96268/Apps/Debug/Phases.app"
-app="${1:-$(ls -td "$builds"/*/Phases.app 2>/dev/null | head -1)}"
+# Newest by folder name (a millisecond timestamp): the inner Phases.app keeps
+# an old modification date, so sorting by date picked a stale build (run 2).
+app="${1:-$(ls -d "$builds"/*/Phases.app 2>/dev/null | sort | tail -1)}"
 [[ -d "$app" ]] || { echo "no Debug build found; pass its path"; exit 1; }
+build=$(defaults read "$app/Contents/Info.plist" CFBundleVersion)
+echo "build number $build (spec draft must match)"
 run="$HOME/Library/Logs/PhasesExperiments/X-display-plug-store/run-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$run"
-echo "build: $app" | tee "$run/run.txt"
+echo "build: $app ($build)" | tee "$run/run.txt"
 
 defaults write com.robertmohns.phases PhasesDiagnostics -bool true
 osascript -e 'tell application id "com.robertmohns.phases" to quit' 2>/dev/null

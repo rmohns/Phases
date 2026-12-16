@@ -148,3 +148,33 @@ they trail the log by 10–30 s.
 - **Not checked:** the built-in display, a cold plug of a display the
   store has never seen, and a plug while a Space other than the one the
   run started on is showing.
+
+### Run 2, 2026-12-16 12:32–12:33 local (17:32–17:33 UTC): meant as the fix's check, ran the old build
+
+Run by the author with `tools/display-plug-run.sh`, meant to check draft
+77 (`be4ad58`); read by Claude from
+`run-20261216-123237/`. LG Ultrawide unplugged about 12:32:49 and
+replugged about 12:33:04.
+
+- **It ran the old build.** `run.txt` names `1797440038320-D2D534F2`,
+  run 1's build (build number 76); the log says `newestOld=` and has no
+  "catch-up after display change" line. The runner sorted builds by the
+  date of the inner `Phases.app` folder, which keeps an old date; the
+  draft 77 build (`1797442132815-E3F7DEB1`, build 77, built 12:28) was
+  passed over. *Verified* (the folders, `CFBundleVersion`, the log).
+  Fixed the same day: the runner picks the newest folder by name (a
+  millisecond timestamp) and prints the build number.
+- **So it's a second reproduction on the old build** (*verified*, log):
+  the same four keys as run 1 (`space/7BDB3B2B/default`,
+  `display/8B2A22B6`, `space/D37B581D/default`, `space//default`)
+  swapped to the same older values on unplug, within 0.9 s of the
+  display change, and back on replug, within 1.3 s. On replug two keys
+  also flipped old → new → old → new over 0.3 s. The old rule found six
+  outside changes in five writes and paused Phases.
+- **What draft 77's rule would have done** (*checked by reading* the
+  logged values against the rule, not run): the newest "last set" seen
+  was 17:32:39.378 (Phases' launch set); no value written during the
+  plugs was later, so nothing would count.
+- The log's `diff <private>` lines: the entry's kind (added, removed,
+  changed) was logged without `privacy: .public` and redacted. Fixed the
+  same day.

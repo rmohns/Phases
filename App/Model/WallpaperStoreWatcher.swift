@@ -95,7 +95,7 @@ final class WallpaperStoreWatcher {
     diagLog.log("diff: \(old.count) -> \(new.count) entries, outside=\(outside), newestSeen=\(newestOld, privacy: .public), screens: \(screens, privacy: .public)")
     for key in Set(old.keys).union(new.keys).sorted() where old[key] != new[key] {
       let kind = old[key] == nil ? "added" : new[key] == nil ? "removed" : "changed"
-      diagLog.log("diff \(kind) \(key, privacy: .public): \(describe(old[key]), privacy: .public) -> \(describe(new[key]), privacy: .public)")
+      diagLog.log("diff \(kind, privacy: .public) \(key, privacy: .public): \(describe(old[key]), privacy: .public) -> \(describe(new[key]), privacy: .public)")
     }
     for own in ownSets {
       diagLog.log("diff own-set \(own.displayUUID, privacy: .public) \(own.fileName, privacy: .public) \(String(format: "%.1f", Date().timeIntervalSince(own.date)), privacy: .public)s ago")
