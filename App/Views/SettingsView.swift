@@ -132,6 +132,21 @@ struct SettingsView: View {
         }
       }
 
+      // [D-settings-order] [D-sidebar-photo-picker] The one purely
+      // cosmetic setting, below everything that changes what Phases does.
+      Section("Appearance") {
+        Picker("Sidebar Photo", selection: $scheduler.sidebarPhoto) {
+          Text(SidebarPhoto.none.title).tag(SidebarPhoto.none)
+          Divider()
+          ForEach(SidebarPhoto.photos) { photo in
+            Text(photo.title).tag(photo)
+          }
+        }
+        .pickerStyle(.menu)
+        // [D-ui-test-ids]
+        .accessibilityIdentifier("sidebarPhotoPicker")
+      }
+
       // [D-version-in-settings]
       Section("About") {
         LabeledContent("Version", value: AppVersion.versionAndBuild)

@@ -207,6 +207,13 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
   over one dark red wallpaper (2026-11-29); the author chose Liquid
   Glass (regular). Record: `[X-brand-plate-material]`.
 
+## Sidebar background
+
+- `[L-geometry-after-tag]` Promoted to `[Q-geometry-after-tag]` (2026-12-16).
+- `[L-negative-row-inset-ignored]` Promoted to `[Q-negative-row-inset-ignored]` (2026-12-16).
+- `[L-highlight-past-content]` Promoted to `[Q-highlight-past-content]` (2026-12-16).
+- `[L-row-bottom-inset-ignored]` Promoted to `[Q-row-bottom-inset-ignored]` (2026-12-16).
+
 ## Other investigations
 
 - `[L-one-key-per-button]` **An alert button holds one key, so a default

@@ -55,6 +55,11 @@ final class WallpaperScheduler {
     didSet { SettingsStore.defaults.set(keepsSpacesInSync, forKey: Keys.keepsSpacesInSync) }
   }
 
+  /// [D-sidebar-photo-picker] The photo behind the window's sidebar.
+  var sidebarPhoto: SidebarPhoto {
+    didSet { SettingsStore.defaults.set(sidebarPhoto.rawValue, forKey: Keys.sidebarPhoto) }
+  }
+
   /// [D-quit-confirm] Whether Quit Phases asks first.
   var asksBeforeQuitting: Bool {
     didSet { SettingsStore.defaults.set(asksBeforeQuitting, forKey: Keys.asksBeforeQuitting) }
@@ -171,6 +176,7 @@ final class WallpaperScheduler {
     static let restoresWallpaperOnQuit = "restoresWallpaperOnQuit"
     static let asksBeforeQuitting = "asksBeforeQuitting"
     static let keepsSpacesInSync = "keepsSpacesInSync"
+    static let sidebarPhoto = "sidebarPhoto"
     static let pausedForOutsideChangeAt = "pausedForOutsideChangeAt"
     static let inOrderPositions = "inOrderPositions"
   }
@@ -211,6 +217,8 @@ final class WallpaperScheduler {
     asksBeforeQuitting = defaults.object(forKey: Keys.asksBeforeQuitting) as? Bool ?? true
     // [D-sync-spaces] On by default.
     keepsSpacesInSync = defaults.object(forKey: Keys.keepsSpacesInSync) as? Bool ?? true
+    // [D-sidebar-photo-picker] Lunar 1 when unset or unknown.
+    sidebarPhoto = SidebarPhoto(stored: defaults.string(forKey: Keys.sidebarPhoto))
     transitionStyle = defaults.string(forKey: Keys.transitionStyle).flatMap(TransitionStyle.init) ?? .crossfade
     let duration = defaults.object(forKey: Keys.crossfadeDuration) as? Double ?? TransitionStyle.defaultDuration
     crossfadeDuration = min(max(duration, TransitionStyle.durationRange.lowerBound), TransitionStyle.durationRange.upperBound)

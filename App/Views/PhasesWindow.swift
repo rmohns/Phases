@@ -22,25 +22,75 @@ struct PhasesWindow: View {
   /// panel away doesn't reset it or its 30-second timer.
   @State private var showsMeme = false
   @FocusState private var sidebarFocused: Bool
+  /// [D-sidebar-glass] The distance from the glass's edge to the App
+  /// header's text, at the side, top, and bottom.
+  private let glassPadding = 8.0
+  /// [D-sidebar-glass] Measured frames. Written here, read only by
+  /// `SidebarBackground`; the list's own layout never reads them.
+  @State private var sidebarLayout = SidebarLayout()
+  /// [D-sidebar-photo-picker] With None, no photo and no glass: the sidebar
+  /// as before, brand panel in the list.
+  private var showsGlass: Bool { scheduler.sidebarPhoto != .none }
+  /// [D-sidebar-glass] [Q-highlight-past-content] [Q-negative-row-inset-ignored] How far the list narrows. Glass Padding is the distance from the glass's
+  /// edge to the App header's text, at the side, top, and bottom. Measured
+  /// in a 2x test-mode screenshot (Claude, 2026-12-07), from the sidebar's
+  /// left edge: brand panel and glass edge 16.5 pt, selection highlight
+  /// 10 pt, row icons 20.5 pt, headers 14 pt. The highlight and the icons
+  /// can't be inset separately, so the whole list is narrowed: by
+  /// `padding + 2.5` on each side, the headers land `padding` inside the
+  /// glass, the highlight `padding - 4`, and the icons `padding + 6.5`.
+  private var listNarrowing: Double { showsGlass ? glassPadding + 2.5 : 0 }
+  /// Space under the brand panel, so the gap equals its 16.5 pt side inset:
+  /// build 7 measured a 12.5 pt gap with 16 pt here and 8 pt padding, so
+  /// the header cell keeps about 4.5 pt above the header's frame.
+  private var brandBottom: Double { showsGlass ? glassPadding + 12 : 8 }
+  /// [Q-row-bottom-inset-ignored] The brand row's bottom inset seemed to change nothing (builds 3–8,
+  /// gap 12.5 pt every time), so the App header is padded down instead: the
+  /// glass's top is 16.5 pt under the panel, and the header's frame should
+  /// start Glass Padding below that; it started 20.5 pt under the panel.
+  private func header(_ title: LocalizedStringKey, top: Bool = false) -> some View {
+    Text(title).padding(.top, top && showsGlass ? 16.5 + glassPadding - 20.5 : 0)
+  }
 
   var body: some View {
     NavigationSplitView {
       List(selection: $selection) {
         // [D-brand-scrolls] First list item, so it scrolls away with long
         // phase lists; never pinned.
-        SidebarBranding(scheduler: scheduler, showsMeme: $showsMeme)
+        // [D-brand-drawn-behind] With the glass, a spacer here and
+        // the panel drawn behind the list at full width.
+        SidebarBranding(
+          scheduler: scheduler, showsMeme: $showsMeme,
+          drawsPanel: !showsGlass, widenedBy: listNarrowing
+        )
           .selectionDisabled()
           .listRowSeparator(.hidden)
           // [D-brand-inset] [Q-list-row-padding] Sides line up with the traffic lights and row
           // icons; top lines up with the detail form's first row.
-          .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: 8, trailing: 3))
+          // [D-sidebar-glass] More space below with the glass.
+          .listRowInsets(EdgeInsets(top: 20, leading: 3, bottom: brandBottom, trailing: 3))
+          // [D-brand-drawn-behind] The drawn panel's frame:
+          // the spacer's widened by the narrowing.
+          .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+            sidebarLayout.set(.brand, frame.insetBy(dx: -listNarrowing, dy: 0))
+          }
 
         // [D-settings-at-top] Above the phases, so it's never pushed offscreen.
-        Section("App") {
+        Section {
           Label("Settings", systemImage: "gearshape")
+            // [D-sidebar-glass] Where the icon starts; the last row when
+            // there are no phases.
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+              sidebarLayout.set(.settingsIcon, frame)
+              if scheduler.phasesByTime.isEmpty { sidebarLayout.set(.lastRow, frame) }
+            }
             .tag(SidebarItem.settings)
+        } header: {
+          header("App", top: true)
+            // [D-sidebar-glass] The glass's top follows the header's text.
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { sidebarLayout.set(.appHeader, $0) }
         }
-        Section("Phases") {
+        Section {
           ForEach(scheduler.phasesByTime) { phase in
             PhaseRow(
               phase: phase,
@@ -49,6 +99,12 @@ struct PhasesWindow: View {
               sidebarFocused: sidebarFocused,
               availability: scheduler.location.availability(of: phase)
             )
+              // [D-sidebar-glass] The last row, for the glass's bottom.
+              .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                if phase.id == scheduler.phasesByTime.last?.id { sidebarLayout.set(.lastRow, frame) }
+              }
+              // [Q-geometry-after-tag] Outermost, after the geometry
+              // modifiers: under them, clicks on phase rows selected nothing.
               .tag(SidebarItem.phase(phase.id))
               // [D-phase-actions] Acts on the row clicked, selected or not.
               .contextMenu {
@@ -59,8 +115,29 @@ struct PhasesWindow: View {
                 Button("Delete") { deletePhase(phase.id, scheduler: scheduler, selection: &selection) }
               }
           }
+        } header: {
+          header("Phases")
         }
       }
+      // [D-brand-drawn-behind] Narrowed inside the photo, which stays full width.
+      .padding(.horizontal, listNarrowing)
+      // [D-brand-drawn-behind] [D-brand-egg] Clicks on the drawn panel's
+      // edges land on the list's row, outside the spacer's cell; catch them
+      // here. Read at click time, so the list doesn't depend on the layout.
+      .simultaneousGesture(SpatialTapGesture(coordinateSpace: .global).onEnded { tap in
+        if showsGlass && sidebarLayout.brand.contains(tap.location) { showsMeme = true }
+      })
+      // [D-sidebar-backdrop]
+      .scrollContentBackground(showsGlass ? .hidden : .automatic)
+      .background {
+        SidebarBackground(layout: sidebarLayout, photo: scheduler.sidebarPhoto, padding: glassPadding) {
+          SidebarBranding(scheduler: scheduler, showsMeme: $showsMeme)
+        }
+      }
+      // [D-sidebar-photo-picker] A new choice takes effect at once, with a
+      // short crossfade.
+      .animation(.smooth, value: scheduler.sidebarPhoto)
+      .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { sidebarLayout.set(.list, $0) }
       // [D-ui-test-ids]
       .accessibilityIdentifier("sidebar")
       .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { top in
@@ -256,6 +333,11 @@ private struct SidebarFooter: View {
 private struct SidebarBranding: View {
   var scheduler: WallpaperScheduler
   @Binding var showsMeme: Bool
+  /// [D-brand-drawn-behind] False for the spacer row: same size,
+  /// tap, and accessibility, but nothing drawn; the panel is drawn behind
+  /// the list instead, `widenedBy` wider on each side than this row.
+  var drawsPanel = true
+  var widenedBy: CGFloat = 0
   @State private var wallpaper: NSImage?
   @Environment(\.displayScale) private var displayScale
 
@@ -265,7 +347,9 @@ private struct SidebarBranding: View {
       .aspectRatio(16 / 10, contentMode: .fit)
       .frame(maxWidth: .infinity)
       .background {
-        if showsMeme {
+        if !drawsPanel {
+          EmptyView()
+        } else if showsMeme {
           // [D-brand-egg] The meme alone: no icon, text, or gradient.
           Image("VibeCodingMeme")
             .resizable()
@@ -296,12 +380,12 @@ private struct SidebarBranding: View {
         }
       }
       .overlay {
-        if !showsMeme {
+        if !showsMeme && drawsPanel {
           brandText
         }
       }
       .clipShape(shape)
-      .overlay(shape.strokeBorder(.separator))
+      .overlay(shape.strokeBorder(drawsPanel ? AnyShapeStyle(.separator) : AnyShapeStyle(.clear)))
       .animation(.smooth, value: wallpaper)
       .animation(.smooth, value: showsMeme)
       .task(id: scheduler.currentImageName) {
@@ -317,6 +401,9 @@ private struct SidebarBranding: View {
       // running); no pointer change, no selection change.
       .contentShape(shape)
       .onTapGesture { showsMeme = true }
+      // [D-brand-drawn-behind] As wide and tall as the panel drawn behind,
+      // so its tap area reaches the panel's edges; laid out at the row's width.
+      .padding(.horizontal, -widenedBy)
       .accessibilityElement(children: .ignore)
       .accessibilityAddTraits(.isButton)
       .accessibilityLabel(showsMeme
