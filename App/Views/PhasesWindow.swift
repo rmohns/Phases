@@ -31,7 +31,7 @@ struct PhasesWindow: View {
   /// [D-sidebar-photo-picker] With None, no photo and no glass: the sidebar
   /// as before, brand panel in the list.
   private var showsGlass: Bool { scheduler.sidebarPhoto != .none }
-  /// [D-sidebar-glass] How far the list narrows. Glass Padding is the distance from the glass's
+  /// [D-sidebar-glass] [Q-highlight-past-content] [Q-negative-row-inset-ignored] How far the list narrows. Glass Padding is the distance from the glass's
   /// edge to the App header's text, at the side, top, and bottom. Measured
   /// in a 2x test-mode screenshot (Claude, 2026-12-07), from the sidebar's
   /// left edge: brand panel and glass edge 16.5 pt, selection highlight
@@ -44,7 +44,7 @@ struct PhasesWindow: View {
   /// build 7 measured a 12.5 pt gap with 16 pt here and 8 pt padding, so
   /// the header cell keeps about 4.5 pt above the header's frame.
   private var brandBottom: Double { showsGlass ? glassPadding + 12 : 8 }
-  /// The brand row's bottom inset seemed to change nothing (builds 3–8,
+  /// [Q-row-bottom-inset-ignored] The brand row's bottom inset seemed to change nothing (builds 3–8,
   /// gap 12.5 pt every time), so the App header is padded down instead: the
   /// glass's top is 16.5 pt under the panel, and the header's frame should
   /// start Glass Padding below that; it started 20.5 pt under the panel.
@@ -103,7 +103,7 @@ struct PhasesWindow: View {
               .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
                 if phase.id == scheduler.phasesByTime.last?.id { sidebarLayout.set(.lastRow, frame) }
               }
-              // [L-geometry-after-tag] Outermost, after the geometry
+              // [Q-geometry-after-tag] Outermost, after the geometry
               // modifiers: under them, clicks on phase rows selected nothing.
               .tag(SidebarItem.phase(phase.id))
               // [D-phase-actions] Acts on the row clicked, selected or not.

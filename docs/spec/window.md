@@ -314,14 +314,15 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
       separate view with its own binding to the selection is refreshed
       whenever the selection changes, and reads it at click time. macOS
       fights the inline version; see `[Q-safe-area-inset-refresh]`.
-- **Sidebar background** (*proposed*, 2026-12-07; on the branch
-  `experiment/sidebar-background` only, not on `main` and in no draft
-  yet; the draft number moves when it lands). A decorative photo behind
+- **Sidebar background** (draft 78). A decorative photo behind
   the sidebar, with the rows on a glass panel over it. Worked out in
   `[X-sidebar-background]`; the author chose each point below
-  (2026-12-06 to 2026-12-07). Copied word for word to the branch
-  `feature/lunar-sidebar` on 2026-12-16, still proposed, with the photo
-  picker `[D-sidebar-photo-picker]` added for the author's approval.
+  (2026-12-06 to 2026-12-07). *History:* proposed 2026-12-07 on the
+  branch `experiment/sidebar-background`; copied word for word to
+  `feature/lunar-sidebar` on 2026-12-16 with the photo picker
+  `[D-sidebar-photo-picker]` added; approved and built by the author's
+  "build it" the same day, and checked by the author in the running app
+  ("looks good, no changes", 2026-12-16).
   - `[D-sidebar-backdrop]` **The photo** fills the sidebar behind
     everything, scaled to fill, in grayscale with its contrast lowered
     (0.7) and washed toward the window's color: white in Light Mode,
@@ -330,7 +331,7 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
       the author. The right strength differs per photo (author,
       2026-12-06), so each photo carries its own; until the final
       images are in, the build uses one placeholder photo at 20 %.
-      - From 2026-12-16 the four test photos ship as the choices
+      - From draft 78 (2026-12-16) the four test photos ship as the choices
         **Lunar 1** to **Lunar 4**, each at 20 % until tuned one by one
         in Light and Dark Mode. Their image files and asset names are
         `lunar1` to `lunar4` (author, 2026-12-16), replacing the
@@ -339,7 +340,8 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
         photos join or replace them later.
     - *Planned, not built:* a picker in Settings chooses among several
       photos, including **None** (no photo, no glass: the sidebar as on
-      `main`). Specified 2026-12-16 as `[D-sidebar-photo-picker]`.
+      `main`). Specified 2026-12-16 as `[D-sidebar-photo-picker]` and
+      built in draft 78.
     - `[D-sidebar-photo-picker]` **Settings chooses the photo** with a
       **Sidebar Photo** pop-up menu: **None**, then a divider, then
       **Lunar 1**, **Lunar 2**, **Lunar 3**, **Lunar 4**. It sits in its
@@ -368,8 +370,8 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
         cosmetic setting, so it sits below everything that changes what
         Phases does, and above About. A heading makes it findable.
       - *Why Lunar 1 as the default:* the theme is the point of shipping
-        it, and None is one click away (Claude's proposal, 2026-12-16,
-        for the author's approval).
+        it, and None is one click away (Claude's proposal, approved by
+        the author, 2026-12-16).
     - *Why washed:* the raw photos made the rows' secondary text and
       icons hard to read; the washed version at 15–25 % looked good
       (author, 2026-12-06). An inverted-in-Light-Mode variant and a photo
@@ -389,7 +391,7 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
     - *Why:* chosen over a stronger wash under the rows (to 10 % or 5 %)
       and the thin material, after the author had tried each (2026-12-06).
       The highlight can't sit inside a glass panel the brand panel's
-      width unless the whole list is narrowed `[L-highlight-past-content]`,
+      width unless the whole list is narrowed `[Q-highlight-past-content]`,
       which is why `[D-brand-drawn-behind]` exists.
   - `[D-brand-drawn-behind]` **With the glass, the brand panel is drawn
     behind the list, not in it.** The list narrows so the highlight fits
@@ -403,7 +405,7 @@ The interface-wide rule `[D-content-vs-tools]`: [interface.md](interface.md).
     - *Why:* the author picked this (2026-12-07) over a glass wider than
       the brand panel or a highlight overhanging the glass. A row inside
       the narrowed list can't be widened past it
-      `[L-negative-row-inset-ignored]`.
+      `[Q-negative-row-inset-ignored]`.
   - `[D-brand-shadow]` **The brand panel casts a soft shadow like the
     glass panel's,** and drops it when the window isn't in front, as the
     glass does (author, 2026-12-06).
@@ -641,10 +643,9 @@ and to Settings, not to the phase editor.
      approval and error lines), **Restore original wallpaper when
      quitting** with a note that says what quitting will do
      `[D-restore-on-quit]`, and **Ask before quitting** `[D-quit-confirm]`.
-  6. *Proposed (2026-12-16, branch `feature/lunar-sidebar`):*
-     **Appearance:** the **Sidebar Photo** pop-up
+  6. From draft 78, **Appearance:** the **Sidebar Photo** pop-up
      `[D-sidebar-photo-picker]`.
-  7. **About** `[D-version-in-settings]` (item 6 until Appearance lands).
+  7. **About** `[D-version-in-settings]` (item 6 through draft 77).
   - No Displays section: display sharing is a phase setting, in the
     phase editor `[D-sharing-per-phase]` (draft 63). Drafts 60–62 had no
     control for it at all (`[D-sharing-no-interface]`, replaced).

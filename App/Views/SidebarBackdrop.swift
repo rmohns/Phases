@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// [D-sidebar-glass] [D-brand-drawn-behind] Where things sit in the
+/// [D-sidebar-glass] [D-brand-drawn-behind] [Q-measured-frames-loop] Where things sit in the
 /// sidebar, in window coordinates. Written by the rows' geometry callbacks
 /// and read only by the background views, never by the list, so a
 /// measurement can't feed back into the list's layout: in

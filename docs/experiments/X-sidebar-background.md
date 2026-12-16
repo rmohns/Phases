@@ -35,6 +35,13 @@ the index of experiments.
   and the chosen look is fixed in code. Next: the author's final photos
   and a picker in Settings. Branch pushed to `origin` and `github`, not
   merged or archived.
+  - *Update 2026-12-16 (Claude):* the chosen look went to `main` through
+    `feature/lunar-sidebar` (draft 78), with the Settings picker
+    `[D-sidebar-photo-picker]` and the four test photos as Lunar 1–4. The
+    four findings were promoted to `[Q-geometry-after-tag]`,
+    `[Q-negative-row-inset-ignored]`, `[Q-highlight-past-content]`, and
+    `[Q-row-bottom-inset-ignored]`, and the build 6 crash became
+    `[Q-measured-frames-loop]`.
 - **Findings:** `[L-geometry-after-tag]`, `[L-negative-row-inset-ignored]`,
   `[L-highlight-past-content]`, `[L-row-bottom-inset-ignored]`.
 

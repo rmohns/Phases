@@ -209,42 +209,10 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
 
 ## Sidebar background
 
-- `[L-geometry-after-tag]` **In a sidebar `List`, `.onGeometryChange`
-  placed after `.tag` on a `ForEach` row hides the tag from the list's
-  selection: clicks on those rows select nothing, and setting the
-  selection to one of them shows no highlight (macOS 27.2).** A row
-  outside the `ForEach` (Settings) with the same order kept working;
-  right-click menus kept working. Moving `.tag` after the
-  `.onGeometryChange` fixed it. *Verified* 2026-12-07 by Claude, four
-  runs of a click probe in test mode: `main` (all clicks select), the
-  experiment (phase clicks fail), `.tag` outermost (all select),
-  `.tag` under `.onGeometryChange` alone (phase clicks fail). Record:
-  `[X-sidebar-background]`.
-- `[L-negative-row-inset-ignored]` **The brand panel's negative side row
-  insets had no effect in a list narrowed with `.padding(.horizontal)`,
-  with or without `.scrollClipDisabled()`: the panel moved in by the
-  narrowing as if its insets were still 3 pt.** *Observed* 2026-12-07 by
-  Claude in two window screenshots (macOS 27.2). Seems to contradict
-  `[Q-list-row-padding]`'s "negative row insets are honored" (verified
-  2026-10-28); untested whether they're ignored everywhere now or only
-  in this setup. Record: `[X-sidebar-background]`.
-- `[L-highlight-past-content]` **The sidebar's selection highlight runs
-  about 6.5 pt outside a row whose side insets are 3 pt, so it can't
-  sit inside a panel as wide as the brand panel without narrowing the
-  whole list.** Measured 2026-12-07 by Claude from 2x test-mode
-  screenshots: from the sidebar's edge, brand panel 16.5 pt, highlight
-  10 pt, row icons 20.5 pt, section headers 14 pt. Per-row
-  `.listRowInsets` move the content, not the highlight (author's
-  screenshot, build 7). Record: `[X-sidebar-background]`.
-- `[L-row-bottom-inset-ignored]` **Changing the brand row's bottom
-  `.listRowInsets` value didn't move the rows below it:** the gap from
-  the panel to the App header's frame stayed 20.5 pt with bottom insets
-  of 16 and 20 pt, and Glass Padding, which fed that inset, moved only
-  the glass's bottom edge. *Observed* 2026-12-06 to 2026-12-07 (author's
-  report, Claude's measurements from two screenshots), macOS 27.2.
-  Hypotheses, not tested: the inset is ignored, or the row's height is
-  cached once laid out. Worked around by padding the App header
-  `[D-sidebar-glass]`. Record: `[X-sidebar-background]`.
+- `[L-geometry-after-tag]` Promoted to `[Q-geometry-after-tag]` (2026-12-16).
+- `[L-negative-row-inset-ignored]` Promoted to `[Q-negative-row-inset-ignored]` (2026-12-16).
+- `[L-highlight-past-content]` Promoted to `[Q-highlight-past-content]` (2026-12-16).
+- `[L-row-bottom-inset-ignored]` Promoted to `[Q-row-bottom-inset-ignored]` (2026-12-16).
 
 ## Other investigations
 

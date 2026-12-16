@@ -497,6 +497,55 @@ once run.
     from 2× test-mode screenshots: the brand panel's edges at 16.5 pt
     and row icons at 20.5 pt from the sidebar's left edge, not 19–20
     `[L-highlight-past-content]`.
+- `[Q-geometry-after-tag]` (was `[L-geometry-after-tag]`, promoted 2026-12-16) **In a sidebar `List`, `.onGeometryChange`
+  placed after `.tag` on a `ForEach` row hides the tag from the list's
+  selection: clicks on those rows select nothing, and setting the
+  selection to one of them shows no highlight (macOS 27.2).** A row
+  outside the `ForEach` (Settings) with the same order kept working;
+  right-click menus kept working. Moving `.tag` after the
+  `.onGeometryChange` fixed it. *Verified* 2026-12-07 by Claude, four
+  runs of a click probe in test mode: `main` (all clicks select), the
+  experiment (phase clicks fail), `.tag` outermost (all select),
+  `.tag` under `.onGeometryChange` alone (phase clicks fail). Record:
+  `[X-sidebar-background]`.
+- `[Q-negative-row-inset-ignored]` (was `[L-negative-row-inset-ignored]`, promoted 2026-12-16) **The brand panel's negative side row
+  insets had no effect in a list narrowed with `.padding(.horizontal)`,
+  with or without `.scrollClipDisabled()`: the panel moved in by the
+  narrowing as if its insets were still 3 pt.** *Observed* 2026-12-07 by
+  Claude in two window screenshots (macOS 27.2). Seems to contradict
+  `[Q-list-row-padding]`'s "negative row insets are honored" (verified
+  2026-10-28); untested whether they're ignored everywhere now or only
+  in this setup. Shapes the sidebar background `[D-sidebar-glass]` `[D-brand-drawn-behind]`. Record: `[X-sidebar-background]`.
+- `[Q-highlight-past-content]` (was `[L-highlight-past-content]`, promoted 2026-12-16) **The sidebar's selection highlight runs
+  about 6.5 pt outside a row whose side insets are 3 pt, so it can't
+  sit inside a panel as wide as the brand panel without narrowing the
+  whole list.** Measured 2026-12-07 by Claude from 2x test-mode
+  screenshots: from the sidebar's edge, brand panel 16.5 pt, highlight
+  10 pt, row icons 20.5 pt, section headers 14 pt. Per-row
+  `.listRowInsets` move the content, not the highlight (author's
+  screenshot, build 7). Shapes the sidebar background `[D-sidebar-glass]` `[D-brand-drawn-behind]`. Record: `[X-sidebar-background]`.
+- `[Q-row-bottom-inset-ignored]` (was `[L-row-bottom-inset-ignored]`, promoted 2026-12-16) **Changing the brand row's bottom
+  `.listRowInsets` value didn't move the rows below it:** the gap from
+  the panel to the App header's frame stayed 20.5 pt with bottom insets
+  of 16 and 20 pt, and Glass Padding, which fed that inset, moved only
+  the glass's bottom edge. *Observed* 2026-12-06 to 2026-12-07 (author's
+  report, Claude's measurements from two screenshots), macOS 27.2.
+  Hypotheses, not tested: the inset is ignored, or the row's height is
+  cached once laid out. Worked around by padding the App header
+  `[D-sidebar-glass]`. Shapes the sidebar background `[D-sidebar-glass]` `[D-brand-drawn-behind]`. Record: `[X-sidebar-background]`.
+- `[Q-measured-frames-loop]` **Feeding a sidebar row's measured frame
+  back into the list's own layout crashed Phases: AppKit gave up on a
+  window whose layout never settled (macOS 27.2).** *Verified* from the
+  crash report's backtrace (`Phases-2026-12-06-224755.ips`, read by
+  Claude): an AppKit exception in
+  `-[NSWindow(NSDisplayCycle) _postWindowNeedsUpdateConstraints]`, from
+  `NSHostingView.layout` through SwiftUI graph invalidation. That the
+  measured frames were the cause is a hypothesis, not tested: builds 2–6
+  of `[X-sidebar-background]` wrote them to `@State` the rows read, and
+  build 7 onward, which kept them out of the list's layout, didn't crash.
+  Shapes `[D-sidebar-glass]` and `[D-brand-drawn-behind]`: `SidebarLayout`
+  is written by the rows' geometry callbacks and read only by the
+  background views. Record: `[X-sidebar-background]`.
 - `[Q-safe-area-inset-refresh]` **Content in a List's `.safeAreaInset` may
   not refresh when the parent view's state changes (macOS).** *Recalled*,
   not verified against Apple documentation or a bug report. Matches the
