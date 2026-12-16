@@ -12,12 +12,15 @@ copied here so the record reads on its own:
   display connects or disconnects, and which part of it does
   `[D-outside-change-rule]` count as a pick? (Long-standing bug: plugging
   or unplugging a display pauses Phases with the outside-change notice,
-  *observed* by the author, no GitHub issue yet.)
+  *observed* by the author; GitHub issue #59, opened 2026-12-16.)
 - **When, on what:** from 2026-12-16, macOS 27.2.1; the author's displays
   (LG Ultrawide, Cinema HD, and the built-in). Debug build of
   `experiment/display-plug-store`, cut from `main` at `3d2cc13`
   (draft 76, which includes `[D-sync-spaces]`).
-- **Branch:** `experiment/display-plug-store` (archive tag to come).
+- **Branch:** `experiment/display-plug-store` (tag
+  `archive/experiment/display-plug-store`); the fix,
+  `fix/display-plug-pause` (tag `archive/fix/display-plug-pause`),
+  GitHub issue #59.
 - **Outcome:** run 1 answered it: none of the four hypotheses. On
   unplug macOS swaps the remaining entries back to older saved values,
   `LastSet` going *backward*; on replug it swaps them forward again, and

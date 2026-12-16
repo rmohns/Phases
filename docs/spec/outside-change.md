@@ -55,7 +55,7 @@ What's here: noticing a wallpaper set by something else, and pausing.
     display arrangement's saved entries in and out, old "last set" times
     included, so the times can go backward and then forward again, all
     to values seen before. Store details: ERRATA.md
-    `[Q-display-plug-swaps-entries]` (draft 77).
+    `[Q-display-plug-swaps-entries]` (draft 77, GitHub issue #59).
   - *Known limit:* if the Mac's clock is set back, picks go unnoticed
     until the clock passes the newest time seen. Clock jumps that size
     are manual and rare; capping the newest time at the current time
