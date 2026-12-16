@@ -14,6 +14,10 @@ the index of experiments.
 - **Branch:** `experiment/sidebar-background`, cut from `main` at
   `3d2cc13`. Not to be merged; a chosen design goes to `main` through a
   spec change in `docs/spec/window.md`.
+  - *Update 2026-12-16 (Claude):* archived as the tag
+    `archive/experiment/sidebar-background` and deleted. The chosen look
+    landed on `main` as `4a11ff6` (draft 78), from the branch
+    `feature/lunar-sidebar`, archived as `archive/feature/lunar-sidebar`.
 - **Setup:** four vertical lunar crops supplied by the author (405 × 986,
   320 × 1100, 417 × 1166, 365 × 1329 px), in the asset catalog as
   `LunarSidebar1`–`4`, scaled to fill. A temporary **Mockup** menu picks

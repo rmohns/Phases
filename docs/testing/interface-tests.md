@@ -80,6 +80,13 @@ fixed bug comes back. Moved here word for word from TESTING.md
     overrides both, unchecked, and the printout says so. The logic is
     pure (`UITests/Sources/PhasesUIDriver/BuildPick.swift`), symlinked
     into the unit tests, and tested there (`BuildPickTests`).
+  - *Observed 2026-12-16 (Claude):* Bitrig now puts its builds under
+    `Builds.noindex/<project>/`, not `Builds/<project>/`, so the harness
+    found no build and every test failed at once ("No built Phases.app
+    under …"). Running with `PHASES_APP` set to
+    `Builds.noindex/<project>/DerivedData/Build/Products/Debug/Phases.app`
+    (build 78) passed both suites. The harness's search path isn't fixed
+    yet; that change belongs on `tools/phases-drive`.
   - *Why:* file dates can't tell Bitrig's builds apart
     `[Q-bitrig-build-dates]`. The build number is the spec draft
     `[D-version-in-settings]`, so the check catches a build from an
