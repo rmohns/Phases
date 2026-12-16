@@ -3,6 +3,7 @@ import Observation
 
 private let diagLog = Diagnostics.logger("photos")
 private let spaceLog = Diagnostics.logger("spaces")
+private let screenLog = Diagnostics.logger("screens")
 
 /// Owns the schedule, decides when to change the wallpaper, and applies it.
 @MainActor
@@ -139,6 +140,11 @@ final class WallpaperScheduler {
   @ObservationIgnored private let crossfade = CrossfadeController()
   /// [D-sync-spaces] A Space change came during a fade; catch up when it ends.
   @ObservationIgnored private var spaceSyncWaitsForFade = false
+  /// [D-screen-change-catch-up] The waiting catch-up came from a display
+  /// change, so it runs whether or not the switch is on.
+  @ObservationIgnored private var spaceSyncWaitIgnoresSwitch = false
+  /// [D-screen-change-catch-up] The catch-up due after the last display change.
+  @ObservationIgnored private var screenCatchUp: Task<Void, Never>?
   @ObservationIgnored private let notifier = PauseNotifier()
   @ObservationIgnored private var appearanceObservation: NSKeyValueObservation?
   /// Set at logout, restart, or shutdown, so only a real Quit restores.
@@ -233,7 +239,10 @@ final class WallpaperScheduler {
     // itself can call; the next turn of the main loop is soon enough.
     crossfade.onFadeEnd = { [weak self] in
       guard self?.spaceSyncWaitsForFade == true else { return }
-      Task { @MainActor in self?.syncSpaces() }
+      Task { @MainActor in
+        guard let self else { return }
+        self.syncSpaces(ignoringSwitch: self.spaceSyncWaitIgnoresSwitch)
+      }
     }
     if needsLocation { location.refresh() }
     observeSystemEvents()
@@ -595,17 +604,23 @@ final class WallpaperScheduler {
   /// [D-sync-spaces] Brings the Space now showing on each display up to the
   /// image Phases last showed there, with the usual transition. Waits for a
   /// running fade to end, so one on another display isn't cut short.
-  private func syncSpaces() {
+  /// [D-screen-change-catch-up] After a display change it runs with
+  /// `ignoringSwitch`, whether or not Keep all Spaces in sync is on.
+  private func syncSpaces(ignoringSwitch: Bool = false) {
+    let isOn = keepsSpacesInSync || ignoringSwitch
     // [D-ui-test-mode] Test mode never changes the wallpaper.
-    guard !UITestMode.isOn, keepsSpacesInSync, !isPaused else {
+    guard !UITestMode.isOn, isOn, !isPaused else {
       spaceSyncWaitsForFade = false
+      spaceSyncWaitIgnoresSwitch = false
       return
     }
     guard !crossfade.isFading else {
       spaceSyncWaitsForFade = true
+      spaceSyncWaitIgnoresSwitch = spaceSyncWaitIgnoresSwitch || ignoringSwitch
       return
     }
     spaceSyncWaitsForFade = false
+    spaceSyncWaitIgnoresSwitch = false
     let images = record.saved?.imagesByDisplay ?? [:]
     var screens: [String: NSScreen] = [:]
     let displays = NSScreen.screens.compactMap { screen -> SpaceSync.Display? in
@@ -618,7 +633,7 @@ final class WallpaperScheduler {
         hasCoverShowing: crossfade.hasCoverShowing(on: displayID)
       )
     }
-    let toUpdate = Set(SpaceSync.displaysToBringUpToDate(isOn: keepsSpacesInSync, isPaused: isPaused, displays: displays))
+    let toUpdate = Set(SpaceSync.displaysToBringUpToDate(isOn: isOn, isPaused: isPaused, displays: displays))
     if Diagnostics.isEnabled {
       // Every display, every time: what full-screen Spaces report is still
       // unknown [D-sync-spaces].
@@ -951,9 +966,21 @@ final class WallpaperScheduler {
         // [D-cover-follows-displays] A redrawn cover reads its image file, so
         // source access is open for it [D-scoped-bookmarks] [D-sandboxed].
         guard let self else { return }
+        // [X-display-plug-store] Which displays macOS reports, and when.
+        screenLog.log("screen parameters changed: \(NSScreen.screens.map { "\($0.localizedName)=\($0.displayUUID ?? "nil")" }.joined(separator: ", "), privacy: .public)")
         self.library.withAccessToAllSources { self.crossfade.screensChanged() }
         self.refreshDisplays()
         self.evaluate(reloadingLibrary: false)
+        // [D-screen-change-catch-up] macOS may put an earlier arrangement's
+        // wallpaper back; its store writes end within about 1.6 s
+        // [Q-display-plug-swaps-entries]. Each display change restarts the wait.
+        self.screenCatchUp?.cancel()
+        self.screenCatchUp = Task { @MainActor [weak self] in
+          try? await Task.sleep(for: .seconds(3))
+          guard !Task.isCancelled, let self else { return }
+          screenLog.log("catch-up after display change")
+          self.syncSpaces(ignoringSwitch: true)
+        }
       }
     }
 

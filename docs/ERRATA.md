@@ -195,6 +195,36 @@ would stop being true if a future macOS fixed the underlying behavior.
   Space looks like a pick on every display, which paused Phases (GitHub
   issue #29). Shapes `[D-outside-change-rule]`: a new entry counts only
   when it's set later than everything in the earlier reading.
+- `[Q-display-plug-swaps-entries]` **Unplugging a display swaps the
+  store's remaining entries back to older saved values, and replugging
+  swaps them forward again, `LastSet` included (macOS 27.2.1).** Nothing
+  is added or removed and nothing is stamped "now"; every value written is
+  one the store held before. *Verified* 2026-12-16 by Claude from the
+  diagnostics log of the author's run (`[X-display-plug-store]` run 1, LG
+  Ultrawide and Cinema HD): unplugging the LG changed four entries,
+  including the Cinema's own `Displays` entry and two Space defaults, to
+  images last set between 2026-10-03 and 2026-12-09; replugging put back
+  exactly the values from before. The writes ended 1.4 s (unplug) and
+  1.6 s (replug) after `didChangeScreenParametersNotification`.
+  - **It shows on screen:** with the LG unplugged, the Cinema showed the
+    image last set 2026-12-09 instead of Phases' (*observed* by the
+    author, 2026-12-16).
+  - What the remaining display shows after the unplug is the removed
+    display's Space: in run 3 the Cinema reported the image swapped into
+    the LG's Space default, and Phases' set landed in that Space's entry
+    for the Cinema (*inferred* from the log, 2026-12-16).
+  - Unplugging and replugging the Cinema itself changed no entry (only
+    `LastUse`) (*verified*, same run). What makes one display's plug swap
+    and not another's is unknown; *hypothesis:* macOS keeps wallpaper per
+    display arrangement, and only some arrangements have saved values.
+  - The saved values aren't in `Index.plist`: its top-level keys are
+    `AllSpacesAndDisplays`, `SystemDefault`, `Spaces`, and `Displays`
+    (*observed* 2026-12-16). Where macOS keeps them is unknown.
+  - Shapes `[D-outside-change-rule]` (a change counts only when newer than
+    any "last set" time seen, so the swap forward isn't a pick) and
+    `[D-screen-change-catch-up]` (Phases puts its image back after the
+    swap). Until draft 77 the replug paused Phases with the outside-change
+    notice.
 - `[Q-store-kind-lastset]` **In the wallpaper store, `LastUse` says
   nothing about which entry is showing; `LastSet` marks the latest pick
   (macOS 27.2).** *Verified* 2026-11-27 by Claude, from the author's

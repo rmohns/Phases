@@ -224,6 +224,7 @@ From `[X-memory]` unless noted: macOS 27.2, two or three displays.
   read as outside changes.** Verified. Promoted to
   `[Q-new-space-copies-entry]` (2026-11-07). Record:
   `[X-new-space-pauses]`.
+- `[L-display-plug-swaps-entries]` Promoted to `[Q-display-plug-swaps-entries]` (2026-12-16).
 - `[L-reopen-event]` **A menu bar accessory gets the reopen call; the menu
   bar icon's view can open the window in every case.** Verified. Promoted
   to `[Q-reopen-ignores-closed-window]` (2026-11-03). Also found: the

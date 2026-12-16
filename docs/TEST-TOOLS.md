@@ -196,7 +196,16 @@ Used by both groups. Reference, not steps.
     returning to its Space; `[D-persistent-cover]`), Space catch-ups
     (category `spaces`, from draft 76: on each Space change, every
     display's reported wallpaper, its target, whether a cover is on the
-    Space, and whether it's caught up `[D-sync-spaces]`), and window layout
+    Space, and whether it's caught up `[D-sync-spaces]`; from draft 77
+    also the catch-up after a display change `[D-screen-change-catch-up]`),
+    display changes (category `screens`, from draft 77: each
+    `didChangeScreenParametersNotification` with every screen's name and
+    UUID, and "catch-up after display change" when that check runs), the
+    wallpaper store (category `store`, from draft 77: for each store write,
+    the entry counts, how many outside changes the rule found, the newest
+    "last set" time seen, and the screens; then every entry added, removed,
+    or changed, and Phases' own recent sets; "phases-set NOT NOTED" when a
+    set's display has no UUID `[X-display-plug-store]`), and window layout
     (category `window`: the sidebar's and detail pane's top safe area,
     where the pause banner sits and when it goes
     `[D-window-pause-banner]`; under `sidebar`, the title area's height
