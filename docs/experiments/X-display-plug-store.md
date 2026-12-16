@@ -21,7 +21,10 @@ copied here so the record reads on its own:
 - **Outcome:** run 1 answered it: none of the four hypotheses. On
   unplug macOS swaps the remaining entries back to older saved values,
   `LastSet` going *backward*; on replug it swaps them forward again, and
-  the forward swap reads as a pick.
+  the forward swap reads as a pick. Promoted to
+  `[Q-display-plug-swaps-entries]` (2026-12-16), with the fix in draft 77
+  (`[D-outside-change-rule]`, `[D-screen-change-catch-up]`) on branch
+  `fix/display-plug-pause`.
 - **Findings:** `[L-display-plug-swaps-entries]`.
 
 ## Hypotheses going in
@@ -132,8 +135,12 @@ they trail the log by 10–30 s.
      set.
   4. own set not noted: no `NOT NOTED` line; Phases set nothing during
      the plugs.
-- **Not checked:** whether the Cinema actually *showed* the 2026-12-09
-  image between the LG unplug and replug. Its cover had been removed at
+- **Not checked** (at first): whether the Cinema actually *showed* the 2026-12-09
+  image between the LG unplug and replug.
+  - *Added 2026-12-16:* it did. "The cinema display did switch to old
+    wallpaper" (*observed* by the author, asked after the run). So the
+    swap isn't only bookkeeping: macOS puts the old wallpaper on screen,
+    and Phases, whose record still named its own image, left it there. Its cover had been removed at
   the Cinema's own unplug (11:57:03) and not put back at its replug, and
   the Space catch-up check at 11:58:16 read `desktopImageURL`, which
   `[Q-wallpaper-store]` says can't be trusted. *Hypothesis:* macOS keeps

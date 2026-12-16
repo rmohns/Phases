@@ -1,37 +1,47 @@
 import Foundation
 
 /// [D-outside-change-rule] Tells a wallpaper picked outside Phases from
-/// Phases' own sets and from macOS's bookkeeping, by comparing two readings
-/// of macOS's wallpaper store. Pure, so the unit tests can test it.
+/// Phases' own sets and from macOS's bookkeeping, by comparing each reading
+/// of macOS's wallpaper store with the newest "last set" time seen before
+/// it. Pure, so the unit tests can test it.
 enum OutsideChangeRule {
   /// How long after Phases sets an image the store's matching write still
   /// counts as Phases' own. The write lands about 0.25 s after the set
   /// (`[L-store-watch]`); the margin covers a busy Mac.
   static let ownSetWindow: TimeInterval = 10
 
-  /// The outside changes between two readings. An entry counts when its
-  /// "last set" time moved and its image isn't one Phases set there just
-  /// now. "Last used"-only writes (System Settings opening or quitting, a
-  /// Space switch) never count, and nothing counts against an empty
-  /// earlier reading, which means the store couldn't be read.
-  /// [Q-new-space-copies-entry] A new entry counts only when it's set later
-  /// than everything in the earlier reading: a new Space's entries are
-  /// copies that keep the display's old "last set" time.
+  /// The outside changes in a reading. An entry counts when its "last set"
+  /// time is later than `newestSeen`, the newest Phases has seen in the
+  /// store since launch, and its image isn't one Phases set there just now.
+  /// A pick is stamped with the current time; everything else macOS writes
+  /// brings back times already seen: a new Space's copies
+  /// [Q-new-space-copies-entry], a display plug's swapped entries
+  /// [Q-display-plug-swaps-entries], and "last used"-only writes. Nothing
+  /// counts when nothing has been read yet (`newestSeen` nil).
   static func changes(
-    from old: [String: WallpaperStoreEntry], to new: [String: WallpaperStoreEntry],
+    in reading: [String: WallpaperStoreEntry], newestSeen: Date?,
     ownSets: [OwnWallpaperSet], now: Date
   ) -> [OutsideChange] {
-    guard !old.isEmpty else { return [] }
-    let newestOld = old.values.compactMap(\.lastSet).max() ?? .distantPast
+    guard let newestSeen else { return [] }
     var found: [OutsideChange] = []
-    for key in new.keys.sorted() {
-      guard let entry = new[key], let lastSet = entry.lastSet else { continue }
-      if lastSet <= (old[key]?.lastSet ?? newestOld) { continue }
+    for key in reading.keys.sorted() {
+      guard let entry = reading[key], let lastSet = entry.lastSet, lastSet > newestSeen else { continue }
       if isOwn(entry, ownSets: ownSets, now: now) { continue }
       let change = OutsideChange(displayUUID: entry.displayUUID, fileName: entry.fileName, isImage: entry.isImage)
       if !found.contains(change) { found.append(change) }
     }
     return found
+  }
+
+  /// The newest "last set" time seen once `reading` is taken in. Nil while
+  /// nothing has been read. Known limit: after the clock is set back, picks
+  /// go unnoticed until it passes the newest time seen.
+  static func newestSeen(_ previous: Date?, after reading: [String: WallpaperStoreEntry]) -> Date? {
+    let newest = reading.values.compactMap(\.lastSet).max()
+    switch (previous, newest) {
+    case let (a?, b?): return max(a, b)
+    case let (a, b): return a ?? b
+    }
   }
 
   private static func isOwn(_ entry: WallpaperStoreEntry, ownSets: [OwnWallpaperSet], now: Date) -> Bool {

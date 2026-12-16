@@ -190,3 +190,31 @@ Shared images, and what happens when displays change.
     a newly connected display can also give the other displays new picks.
     Unchanged from earlier drafts.
   - Covers are redrawn, added, or removed first `[D-cover-follows-displays]`.
+- `[D-screen-change-catch-up]` **After a display change, a display macOS
+  put an old wallpaper back on returns to Phases' image.** About 3 s after
+  the last display change macOS reports, each display whose showing Space
+  reports a wallpaper other than the image Phases last showed there
+  changes to that image, with the usual transition. It's the same
+  check and the same skips as a Space catch-up `[D-sync-spaces]` (a
+  display with a cover on the Space, a missing file, a running fade,
+  paused, UI test mode), except that it runs whether or not Keep all
+  Spaces in sync is on.
+  - *Why:* unplugging one display made macOS put the remaining display's
+    wallpaper from an earlier arrangement back on screen, an image last
+    set a week before (*observed* by the author, 2026-12-16; store
+    details ERRATA.md `[Q-display-plug-swaps-entries]`). Phases didn't
+    notice, because its record still said its own image was showing.
+    The person didn't choose that image, so it isn't an outside change
+    `[D-outside-change-rule]`; it's macOS undoing Phases' change.
+  - *Why regardless of the switch:* the switch is about Spaces drifting
+    apart as the person moves between them. This is the Space they're
+    already on, changed under them.
+  - *Why 3 s:* macOS's store writes for an unplug and a replug ended
+    1.4 s and 1.6 s after the display change was reported (*verified*
+    2026-12-16, `[X-display-plug-store]`); a check before then reads the
+    wallpaper from before the swap. Each new display change restarts the
+    wait, so a burst of them runs one check. Same delay as after wake.
+  - *Untested:* that `desktopImageURL(for:)` reports the swapped-in image
+    by then. `[Q-wallpaper-store]` found it stale after a Space switch.
+    If it isn't reliable here, the check sees nothing to fix and the old
+    image stays, as before draft 77.

@@ -19,12 +19,16 @@ final class WallpaperStoreWatcher {
   private let folderURL = SystemWallpaperCheck.storeFolder()
   private var source: DispatchSourceFileSystemObject?
   private var lastReading: [String: WallpaperStoreEntry] = [:]
+  /// [D-outside-change-rule] The newest "last set" time seen since launch;
+  /// nil until the store has been read.
+  private var newestSeen: Date?
   private var ownSets: [OwnWallpaperSet] = []
 
   func start() {
     guard source == nil else { return }
     if let reading = read() {
       lastReading = reading
+      newestSeen = OutsideChangeRule.newestSeen(nil, after: reading)
     } else {
       // [D-store-unreadable-safe] Said once, at launch.
       diagLog.log("can't read the wallpaper store: outside changes won't be noticed")
@@ -62,11 +66,13 @@ final class WallpaperStoreWatcher {
     // An unreadable store (mid-replace, or not allowed) keeps the last good
     // reading.
     guard let reading = read(), !reading.isEmpty else { return }
-    let changes = OutsideChangeRule.changes(from: lastReading, to: reading, ownSets: ownSets, now: Date())
+    let now = Date()
+    let changes = OutsideChangeRule.changes(in: reading, newestSeen: newestSeen, ownSets: ownSets, now: now)
     // [X-display-plug-store] Every entry added, removed, or changed, so a
     // display plug can be told apart from a pick.
     if Diagnostics.isEnabled { logDiff(from: lastReading, to: reading, outside: changes.count) }
     lastReading = reading
+    newestSeen = OutsideChangeRule.newestSeen(newestSeen, after: reading)
     guard !changes.isEmpty else { return }
     for change in changes {
       diagLog.log("outside change on \(change.displayUUID ?? "all displays", privacy: .public): \(change.isImage ? change.fileName ?? "image" : "system wallpaper", privacy: .public)")
@@ -84,9 +90,9 @@ final class WallpaperStoreWatcher {
       let set = e.lastSet.map(fmt.string(from:)) ?? "nil"
       return "\(e.isImage ? (e.fileName ?? "image?") : "system") set=\(set)"
     }
-    let newestOld = old.values.compactMap(\.lastSet).max().map(fmt.string(from:)) ?? "nil"
+    let newestOld = newestSeen.map(fmt.string(from:)) ?? "nil"
     let screens = NSScreen.screens.map { "\($0.localizedName)=\($0.displayUUID ?? "nil")" }.joined(separator: ", ")
-    diagLog.log("diff: \(old.count) -> \(new.count) entries, outside=\(outside), newestOld=\(newestOld, privacy: .public), screens: \(screens, privacy: .public)")
+    diagLog.log("diff: \(old.count) -> \(new.count) entries, outside=\(outside), newestSeen=\(newestOld, privacy: .public), screens: \(screens, privacy: .public)")
     for key in Set(old.keys).union(new.keys).sorted() where old[key] != new[key] {
       let kind = old[key] == nil ? "added" : new[key] == nil ? "removed" : "changed"
       diagLog.log("diff \(kind) \(key, privacy: .public): \(describe(old[key]), privacy: .public) -> \(describe(new[key]), privacy: .public)")

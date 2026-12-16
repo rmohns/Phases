@@ -40,16 +40,35 @@ What's here: noticing a wallpaper set by something else, and pausing.
 - `[D-outside-change-rule]` **How a change is recognised:** Phases watches
   macOS's wallpaper store (read only, as `[D-aerials-untouched]` already
   does), event-driven with no polling. A change counts as outside when an
-  entry for a display (macOS only sets the showing Space's) gets a new
-  "last set" time and its image isn't one Phases set on that display in
-  the last 10 seconds. Store details: ERRATA.md `[Q-wallpaper-store]`.
+  entry (macOS only sets the showing Space's) gets a "last set" time
+  **later than any Phases has seen in the store since it launched**, and
+  its image isn't one Phases set on that display in the last 10 seconds.
+  A pick is stamped with the current time, so it's always the newest;
+  everything else macOS writes brings back times already seen. Store
+  details: ERRATA.md `[Q-wallpaper-store]`.
   - A new Space doesn't count. Making a desktop in Mission Control or
     taking an app full screen gives the new Space copies of the
-    display's entries, keeping their old "last set" time, so an entry
-    Phases hasn't seen before counts only when it was set later than
-    anything already in the store. A real pick on a new Space still
-    counts. Store details: ERRATA.md `[Q-new-space-copies-entry]`
-    (draft 48, GitHub issue #29).
+    display's entries, keeping their old "last set" time. A real pick on
+    a new Space still counts. Store details: ERRATA.md
+    `[Q-new-space-copies-entry]` (draft 48, GitHub issue #29).
+  - Connecting or disconnecting a display doesn't count. macOS swaps a
+    display arrangement's saved entries in and out, old "last set" times
+    included, so the times can go backward and then forward again, all
+    to values seen before. Store details: ERRATA.md
+    `[Q-display-plug-swaps-entries]` (draft 77).
+  - *Known limit:* if the Mac's clock is set back, picks go unnoticed
+    until the clock passes the newest time seen. Clock jumps that size
+    are manual and rare; capping the newest time at the current time
+    doesn't help, because a pick is always stamped just before Phases
+    reads it (found writing the unit tests, 2026-12-16).
+  - *Replaced (draft 77):* through draft 76 the rule compared each entry with the
+    previous reading only: an entry counted when its "last set" time was
+    later than its own last value (or, for an entry not seen before,
+    later than everything in the previous reading). A display unplug
+    swapped entries back to older times, and the replug's swap forward
+    then read as a pick, pausing Phases (*verified* 2026-12-16,
+    `[X-display-plug-store]`). The newest-time-seen test covers the new
+    Space case too, so one rule replaces two.
   - Writes that change only the "last used" time are ignored: opening or
     quitting System Settings and switching Spaces make them (*verified*
     2026-11-06, `[L-store-watch]`).
