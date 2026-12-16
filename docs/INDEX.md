@@ -13,14 +13,14 @@ tests"). Line numbers are as of the last run.
 | `[D-active-badge]` | spec/window.md:207 "Phases window (one window for everything)" | The active phase is marked with the word "Active" | PhasesWindow.swift, SidebarHighlight.swift, SidebarHighlightTests.swift |
 | `[D-aerials-untouched]` | spec/launch-and-quit.md:59 "Restore original wallpaper on quit" | Aerials and other system wallpapers | OutsideChangeRule.swift, RestorePoint.swift, SystemWallpaperCheck.swift, SystemWallpaperCheckTests.swift, SystemWallpaperInspector.swift |
 | `[D-app-menu]` | spec/interface.md:238 "Dock icon and app menu" | While the window is open, Phases has a standard menu bar | PhasesCommands.swift, PhasesWindow.swift, SettingsView.swift |
-| `[D-brand-drawn-behind]` | spec/window.md:394 "Phases window (one window for everything)" | With the glass, the brand panel is drawn behind the list, not in it |  |
-| `[D-brand-egg]` | spec/window.md:149 "Phases window (one window for everything)" | Easter egg: click the panel and it turns into a meme | PhasesWindow.swift |
+| `[D-brand-drawn-behind]` | spec/window.md:394 "Phases window (one window for everything)" | With the glass, the brand panel is drawn behind the list, not in it | PhasesWindow.swift, SidebarBackdrop.swift |
+| `[D-brand-egg]` | spec/window.md:149 "Phases window (one window for everything)" | Easter egg: click the panel and it turns into a meme | PhasesWindow.swift, SidebarBackdrop.swift |
 | `[D-brand-fixed-text]` | spec/window.md:114 "Phases window (one window for everything)" | Fixed text sizes | PhasesWindow.swift |
 | `[D-brand-inset]` | spec/window.md:21 "Phases window (one window for everything)" | Edges line up with the traffic lights and row icons | PhaseEditor.swift, PhasesWindow.swift |
 | `[D-brand-layout]` | spec/window.md:83 "Phases window (one window for everything)" | *Why:* the first tagline ("Wallpaper sets for every phase of your day", 10 pt) wrapped awkwardly and was hard to read; with a 64 pt icon … | AppearanceTests.swift, PhasesWindow.swift |
 | `[D-brand-legibility]` | spec/window.md:132 "Phases window (one window for everything)" | Legibility | PhasesWindow.swift |
 | `[D-brand-scrolls]` | spec/window.md:146 "Phases window (one window for everything)" | It's the first item in the sidebar list, so it **scrolls away** when there are enough phases to scroll; it's never pinned | PhasesWindow.swift |
-| `[D-brand-shadow]` | spec/window.md:407 "Phases window (one window for everything)" | The brand panel casts a soft shadow like the glass panel's |  |
+| `[D-brand-shadow]` | spec/window.md:407 "Phases window (one window for everything)" | The brand panel casts a soft shadow like the glass panel's | SidebarBackdrop.swift |
 | `[D-brand-spacing]` | spec/window.md:56 "Phases window (one window for everything)" | Spacing is measured from the icon's visible tile, not its 68 pt frame | BundleAppIcon.swift, PhasesWindow.swift |
 | `[D-bundle-id-settings-move]` | spec/project.md:89 "Project and bundle ID" | Settings move to the new ID once, by hand, from the shell |  |
 | `[D-bundle-id]` | spec/project.md:76 "Project and bundle ID" | The bundle ID is `com.robertmohns.phases` |  |
@@ -152,12 +152,12 @@ tests"). Line numbers are as of the last run.
 | `[D-settings-pause-switch]` | spec/window.md:593 "Pause banner and Settings" | Settings starts with a Pause wallpaper changes switch | SettingsView.swift, WallpaperScheduler.swift |
 | `[D-sharing-per-phase]` | spec/displays.md:137 "Displays sharing the Shared images" | A setting of each phase | DisplayTabs.swift, ImageHeader.swift, Phase.swift, PhaseEditorRulesTests.swift, SettingsView.swift, WallpaperScheduler.swift |
 | `[D-sidebar-always-visible]` | spec/window.md:522 "Phases window (one window for everything)" | The sidebar can't be hidden | PhasesCommands.swift, PhasesUITests.swift, PhasesWindow.swift, SidebarTests.swift, WindowLayoutConfigurator.swift |
-| `[D-sidebar-backdrop]` | spec/window.md:325 "Phases window (one window for everything)" | The photo |  |
+| `[D-sidebar-backdrop]` | spec/window.md:325 "Phases window (one window for everything)" | The photo | PhasesWindow.swift, SidebarBackdrop.swift, SidebarPhoto.swift |
 | `[D-sidebar-footer-style]` | spec/window.md:259 "Phases window (one window for everything)" | + / − layout matches System Settings | ImageSourcesSection.swift, ImageSourcesTests.swift, ListFooter.swift, PhasesWindow.swift |
 | `[D-sidebar-footer-view]` | spec/window.md:310 "Phases window (one window for everything)" | The + / − buttons are their own view, bound to the sidebar selection, not inline in the window's body | PhaseListTests.swift, PhasesWindow.swift |
-| `[D-sidebar-glass]` | spec/window.md:378 "Phases window (one window for everything)" | The rows sit on a Liquid Glass (regular) panel |  |
+| `[D-sidebar-glass]` | spec/window.md:378 "Phases window (one window for everything)" | The rows sit on a Liquid Glass (regular) panel | PhasesWindow.swift, SidebarBackdrop.swift |
 | `[D-sidebar-limits-watch]` | spec/window.md:536 "Phases window (one window for everything)" | The limits are watched and put back whenever SwiftUI changes them | PhasesUITests.swift, SidebarTests.swift, WindowLayoutConfigurator.swift |
-| `[D-sidebar-photo-picker]` | spec/window.md:343 "Phases window (one window for everything)" | Settings chooses the photo |  |
+| `[D-sidebar-photo-picker]` | spec/window.md:343 "Phases window (one window for everything)" | Settings chooses the photo | PhasesWindow.swift, SettingsView.swift, SidebarBackdrop.swift, SidebarPhoto.swift, SidebarPhotoTests.swift, WallpaperScheduler.swift |
 | `[D-sidebar-width]` | spec/window.md:419 "Phases window (one window for everything)" | Sidebar width | PhasesApp.swift, PhasesUITests.swift, PhasesWindow.swift, WindowLayoutConfigurator.swift |
 | `[D-single-timer]` | spec/project.md:150 "Platform notes and limitations" | Scheduling uses a single timer aimed at the next event (a change, or from draft 54 a photo fetch ahead of one `[D-photos-fetch-ahead]`), … | WallpaperScheduler.swift |
 | `[D-source-location]` | spec/image-library.md:193 "Image library" | Each source remembers where its folder is in two ways | ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, SourceLocation.swift |
@@ -176,7 +176,7 @@ tests"). Line numbers are as of the last run.
 | `[D-test-photo-cache-files]` | TEST-TOOLS.md:317 "Launch arguments" | start the test photo cache with `<n>` placeholder files of 1 MB each, as if just fetched, when launched with `-PhasesUITestPhotoCacheFile… | CancelKeysTests.swift, PhasesApp.swift, PhotoCache.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-test-window-layout]` | TEST-TOOLS.md:328 "Launch arguments" | keep AppKit's saved window frame and sidebar layout off the real settings, and open the window at a known size (draft 74, GitHub issues #… | PhasesApp.swift, PhasesUITests.swift, ReopenHandler.swift, ReviewLaunch.swift, TestLayoutGuard.swift, TestWindowLayout.swift, TestWindowLayoutTests.swift, UITestMode.swift, WindowLayoutConfigurator.swift |
 | `[D-tests-carry-tags]` | TESTING.md:226 "Rules" | Tests for a tagged decision carry its tag |  |
-| `[D-tests-unhosted]` | TESTING.md:215 "Rules" | The tests never launch Phases | GridOutline.swift, LowMemoryNote.swift, Package.swift, PauseReason.swift, ReduceMotionNote.swift, SpaceSync.swift, SystemWallpaperCheck.swift |
+| `[D-tests-unhosted]` | TESTING.md:215 "Rules" | The tests never launch Phases | GridOutline.swift, LowMemoryNote.swift, Package.swift, PauseReason.swift, ReduceMotionNote.swift, SidebarPhoto.swift, SpaceSync.swift, SystemWallpaperCheck.swift |
 | `[D-ui-menubar-wide]` | testing/interface-tests.md:107 "How the tests work" | Phases' menu bar item is only clicked on a display at least 1200 points wide | PhasesApp.swift |
 | `[D-ui-test-build-pick]` | testing/interface-tests.md:70 "How the tests work" | The UI tests launch the newest Bitrig Debug build, by the time in its folder's name, and refuse it unless its build number matches the pr… | BuildPick.swift, BuildPickTests.swift, PhasesApp.swift |
 | `[D-ui-test-ids]` | testing/interface-tests.md:117 "How the tests work" | Controls the tests use carry accessibility identifiers | CancelKeysTests.swift, DisplayTabsRow.swift, GridCollapseTests.swift, ImageGrid.swift, ImageHeader.swift, ImageSourcesSection.swift, PauseBanner.swift, PhaseNameRow.swift, PhasesApp.swift, PhasesWindow.swift, SettingsView.swift |
@@ -276,7 +276,7 @@ tests"). Line numbers are as of the last run.
 | `[L-display-plug-swaps-entries]` | LEARNINGS.md:266 "Other investigations" (pointer) | *Pointer:* Promoted to `[Q-display-plug-swaps-entries]` (2026-12-16) |  |
 | `[L-divider-drag-right]` | LEARNINGS.md:500 "Test tools" | In the first fast-suite run on the sandboxed build, dragging the sidebar divider far right left the sidebar at 239.5 pt, not 320 |  |
 | `[L-first-launch-activation]` | experiments/X-first-launch-activation.md:23 "`[X-first-launch-activation]` First-launch window staying behind"<br>LEARNINGS.md:304 "Other investigations" (pointer) | First-launch window staying behind: promoted to `[Q-launch-activate-refused]` (2026-11-06) |  |
-| `[L-geometry-after-tag]` | LEARNINGS.md:212 "Sidebar background" | In a sidebar `List`, `.onGeometryChange` placed after `.tag` on a `ForEach` row hides the tag from the list's selection: clicks on those … |  |
+| `[L-geometry-after-tag]` | LEARNINGS.md:212 "Sidebar background" | In a sidebar `List`, `.onGeometryChange` placed after `.tag` on a `ForEach` row hides the tag from the list's selection: clicks on those … | PhasesWindow.swift |
 | `[L-grid-selection-plate]` | LEARNINGS.md:186 "UI mockup (issues #2, #3, #26, #27)" (pointer) | *Pointer:* Promoted to `[D-grid-selection-look]` (2026-11-28) |  |
 | `[L-hdr-wallpaper]` | LEARNINGS.md:282 "Other investigations"<br>experiments/X-hdr-wallpaper.md:23 "`[X-hdr-wallpaper]` HDR photos as wallpaper" | macOS shows an HDR photo as wallpaper in SDR | CoverSurface.swift |
 | `[L-highlight-past-content]` | LEARNINGS.md:231 "Sidebar background" | The sidebar's selection highlight runs about 6.5 pt outside a row whose side insets are 3 pt, so it can't sit inside a panel as wide as t… |  |
@@ -399,7 +399,7 @@ tests"). Line numbers are as of the last run.
 | `[X-reopen-window]` | experiments/X-reopen-window.md:1 | Launching Phases again while it runs |  |
 | `[X-set-target-read]` | experiments/X-set-target-read.md:1 | Which Space a set reaches during a swipe |  |
 | `[X-settings-popup-look]` | experiments/X-settings-popup-look.md:1 | Can the editor's pop-ups look like System Settings'? |  |
-| `[X-sidebar-background]` | experiments/X-sidebar-background.md:1 | A lunar photo behind the sidebar |  |
+| `[X-sidebar-background]` | experiments/X-sidebar-background.md:1 | A lunar photo behind the sidebar | SidebarBackdrop.swift |
 | `[X-stale-app-icon]` | experiments/X-stale-app-icon.md:1 | Old app icon in the brand panel after an icon change |  |
 | `[X-test-window-layout]` | experiments/X-test-window-layout.md:1 | Test mode guarding its own window layout | TestLayoutGuard.swift |
 | `[X-tip-anchor]` | experiments/X-tip-anchor.md:1 | Anchoring the first-close tip to the menu bar icon | FirstCloseTip.swift, OnboardingTests.swift |

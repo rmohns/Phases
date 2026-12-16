@@ -1,0 +1,1 @@
+../../../App/Model/SidebarPhoto.swift
