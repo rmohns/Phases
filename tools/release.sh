@@ -22,6 +22,14 @@
 #                   "Developer ID Application: … (Y382W2CA47)")
 #   OUT_DIR         where the release goes (default: build/release/<version>,
 #                   which .gitignore leaves out)
+#
+# Where it builds: with `bitrig` when it's on the PATH (in Bitrig's own
+# shell, where builds should go through Bitrig); otherwise, as in
+# Terminal, with xcodebuild into build/xcodebuild. `bitrig` refuses to run
+# outside sessions Bitrig starts ("bitrig only works in agent sessions
+# that Bitrig starts", 2026-12-16), so Terminal can't use it. The
+# xcodebuild build is arm64 only, as Bitrig's is (Apple silicon only),
+# and unsigned: step 2 signs it.
 
 set -euo pipefail
 
@@ -51,21 +59,38 @@ if [[ -z ${SIGN_IDENTITY:-} ]]; then
   [[ -n $SIGN_IDENTITY ]] || fail "no Developer ID Application certificate for team $TEAM_ID in the keychain"
 fi
 
+if command -v bitrig >/dev/null; then BUILDER=bitrig; else BUILDER=xcodebuild; fi
+
 print "Phases $VERSION ($BUILD)"
+print "Building with: $BUILDER"
 print "Signing as: $SIGN_IDENTITY"
 print "Notary profile: $NOTARY_PROFILE"
 print "Output: $OUT_DIR"
 
-# 1. Build Release with Bitrig.
-step "Building Release"
-RESULT=$(bitrig build -destination generic/platform=macOS -scheme Phases -configuration Release)
-[[ $(print -r -- $RESULT | plutil -extract result raw -) == success ]] \
-  || { print -r -- $RESULT; fail "the build failed"; }
-BUILT_APP=$(print -r -- $RESULT | plutil -extract builds.0.apps.0 raw -)
+# 1. Build Release.
+step "Building Release with $BUILDER"
+if [[ $BUILDER == bitrig ]]; then
+  RESULT=$(bitrig build -destination generic/platform=macOS -scheme Phases -configuration Release)
+  [[ $(print -r -- $RESULT | plutil -extract result raw -) == success ]] \
+    || { print -r -- $RESULT; fail "the build failed"; }
+  BUILT_APP=$(print -r -- $RESULT | plutil -extract builds.0.apps.0 raw -)
+else
+  DERIVED=build/xcodebuild
+  xcodebuild -project Phases.xcodeproj -scheme Phases -configuration Release \
+    -destination generic/platform=macOS -derivedDataPath "$DERIVED" \
+    ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet build \
+    || fail "the build failed"
+  BUILT_APP="$DERIVED/Build/Products/Release/Phases.app"
+fi
+BUILT_VERSION=$(plutil -extract CFBundleVersion raw "$BUILT_APP/Contents/Info.plist")
+[[ $BUILT_VERSION == $BUILD ]] || fail "built build $BUILT_VERSION, expected $BUILD"
 
-# Work on a copy, so Bitrig's build stays as Bitrig signed it.
-rm -rf "$OUT_DIR"
+# Work on a copy, so the build stays as it was made.
+# Clear only what this script makes: the folder can hold other files, such
+# as the release notes (until 2026-12-16 this removed the whole folder).
 mkdir -p "$OUT_DIR"
+rm -rf "$OUT_DIR/Phases.app" "$OUT_DIR/Phases-submit.zip" "$OUT_DIR/$ZIP_NAME" \
+  "$OUT_DIR/notarytool-submit.plist" "$OUT_DIR/notary-log.json"
 APP="$OUT_DIR/Phases.app"
 ditto "$BUILT_APP" "$APP"
 # Builds update the bundle's contents in place, so the Phases.app folder
