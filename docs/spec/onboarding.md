@@ -47,9 +47,17 @@ Draft 70 (author, 2026-11-29; branch archived as the tag
        - `sun.horizon` · **Your day, in phases** · "Morning, Afternoon
          and Evening are ready to go. Rename them, change their times,
          start at dawn or dusk, add or remove phases."
-       - `photo.on.rectangle.angled` · **Add your images** · "Choose a
-         Photos album or a folder of files on your Mac, then pick images
-         for each phase. Your wallpaper won't change until you do."
+       - `photo.on.rectangle.angled` · **Add your images** · "Add one
+         or more Photos albums or folders, then pick images for each
+         phase from any of them. Your wallpaper won't change until you
+         do."
+         - `[D-setup-says-several]` **The setup text says you can add
+           several sources, and that phases share them,** here and in the
+           empty grid and Image Sources box `[D-empty-grid-add]` (draft
+           82, GitHub issue #56). *Why:* "Choose a Photos album or a
+           folder" (drafts 70–81) read as one source only. A beta tester
+           made an album per phase, then thought Phases could take just
+           one folder; adding all three albums would have worked.
        - Phases' menu bar icon `[D-menubar-icon]` between two thin
          horizontal lines, like a slice of the menu bar. The lines sit
          close to the icon, about 1 pt away, so the slice is about as

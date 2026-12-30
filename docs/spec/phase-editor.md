@@ -270,8 +270,9 @@ branch) supplied the display tabs and pinned header.
   one** (draft 70, `[D-onboarding-light]`). In place of the grid, centered
   in its box (below the header only when the header has something to
   show `[D-image-header]`, from draft 72):
-  - A `photo.on.rectangle.angled` symbol, **No Images Yet**, and "Add a
-    Photos album or a folder of images to choose from."
+  - A `photo.on.rectangle.angled` symbol, **No Images Yet**, and "Add one
+    or more Photos albums or folders, then pick images for each phase."
+    `[D-setup-says-several]`
     - The symbol sits 3 pt left of center (draft 72): its weight is
       right of its frame's center, where the angled photo behind sticks
       out, so centered on its frame it looked too far right. It's

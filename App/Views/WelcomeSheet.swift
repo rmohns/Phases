@@ -70,9 +70,10 @@ struct WelcomeSheet: View {
       ) {
         WelcomeSymbol(name: "sun.horizon")
       }
+      // [D-setup-says-several]
       WelcomeRow(
         title: "Add your images",
-        detail: "Choose a Photos album or a folder of files on your Mac, then pick images for each phase. Your wallpaper won’t change until you do."
+        detail: "Add one or more Photos albums or folders, then pick images for each phase from any of them. Your wallpaper won’t change until you do."
       ) {
         WelcomeSymbol(name: "photo.on.rectangle.angled")
       }
