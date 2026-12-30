@@ -347,6 +347,12 @@ with one `[D-image-header]`.
   (*verified*). Not yet run
   against the code without the fix to show the header test fails there.
 
+### Menu Settings tests (draft 80)
+
+`MenuSettingsTests`: Settings… in the menu bar menu `[D-menu-settings]`
+opens the window with Settings selected, both when the window has never
+been opened and when it was closed with a phase selected.
+
 ### Not covered here
 
 - Crossfade timing (the twitch) and the persistent cover's Space behavior

@@ -12,7 +12,7 @@ tests"). Line numbers are as of the last run.
 |---|---|---|---|
 | `[D-active-badge]` | spec/window.md:207 "Phases window (one window for everything)" | The active phase is marked with the word "Active" | PhasesWindow.swift, SidebarHighlight.swift, SidebarHighlightTests.swift |
 | `[D-aerials-untouched]` | spec/launch-and-quit.md:59 "Restore original wallpaper on quit" | Aerials and other system wallpapers | OutsideChangeRule.swift, RestorePoint.swift, SystemWallpaperCheck.swift, SystemWallpaperCheckTests.swift, SystemWallpaperInspector.swift |
-| `[D-app-menu]` | spec/interface.md:238 "Dock icon and app menu" | While the window is open, Phases has a standard menu bar | PhasesCommands.swift, PhasesWindow.swift, SettingsView.swift |
+| `[D-app-menu]` | spec/interface.md:247 "Dock icon and app menu" | While the window is open, Phases has a standard menu bar | PhasesCommands.swift, PhasesWindow.swift, SettingsView.swift |
 | `[D-brand-drawn-behind]` | spec/window.md:396 "Phases window (one window for everything)" | With the glass, the brand panel is drawn behind the list, not in it | PhasesWindow.swift, SidebarBackdrop.swift, SidebarPhotoTests.swift |
 | `[D-brand-egg]` | spec/window.md:149 "Phases window (one window for everything)" | Easter egg: click the panel and it turns into a meme | PhasesWindow.swift, SidebarBackdrop.swift, SidebarPhotoTests.swift |
 | `[D-brand-fixed-text]` | spec/window.md:114 "Phases window (one window for everything)" | Fixed text sizes | PhasesWindow.swift |
@@ -27,7 +27,7 @@ tests"). Line numbers are as of the last run.
 | `[D-cache-in-about]` | spec/window.md:706 "Pause banner and Settings" | Photos Cache | CancelKeysTests.swift, ClearCacheConfirmation.swift, PhotoCache.swift, PhotoCacheRules.swift, PhotoCacheRulesTests.swift, SettingsView.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-cancel-keys]` | spec/interface.md:20 "Interface" | Every dialog or sheet with a Cancel button cancels on Escape and on ⌘. (Command-period) | CancelKeysTests.swift, ClearCacheConfirmation.swift, SettingsView.swift, SyntheticInput.swift, WelcomeSheet.swift |
 | `[D-change-stays-on-its-space]` | spec/transitions.md:151 "The persistent cover" | A change belongs to the Space it was made on, even if you leave mid-fade | CrossfadeController.swift, SpaceSync.swift, WallpaperScheduler.swift |
-| `[D-close-stays-here]` | spec/interface.md:161 "Dock icon and app menu" | Closing the window keeps you on the current Space | FirstCloseTip.swift, FocusHandoff.swift, HandoffChoice.swift, HandoffChoiceTests.swift, PhasesApp.swift, WindowLayoutConfigurator.swift |
+| `[D-close-stays-here]` | spec/interface.md:170 "Dock icon and app menu" | Closing the window keeps you on the current Space | FirstCloseTip.swift, FocusHandoff.swift, HandoffChoice.swift, HandoffChoiceTests.swift, PhasesApp.swift, WindowLayoutConfigurator.swift |
 | `[D-connected-displays-only]` | spec/displays.md:111 "Display identity" | Only connected displays are shown | DisplayTabs.swift, PhaseEditor.swift, PhaseEditorRulesTests.swift, WallpaperScheduler.swift |
 | `[D-content-vs-tools]` | spec/interface.md:13 "Interface" | Controls stay clearly separate from content | EditorBox.swift |
 | `[D-cover-checks]` | testing/cover-checks.md:11 "Cover checks (draft 33)" | The persistent cover is checked by hand before it merges, and again after any change to `CrossfadeController` |  |
@@ -47,7 +47,7 @@ tests"). Line numbers are as of the last run.
 | `[D-display-tabs]` | spec/displays.md:21 "Per-display images" | The phase editor picks a display with a row of display tabs | DisplayTabs.swift, DisplayTabsRow.swift, PhaseEditor.swift, PhaseEditorRulesTests.swift, WallpaperScheduler.swift |
 | `[D-display-uuid]` | spec/displays.md:108 "Display identity" | Displays are identified by their hardware UUID, so settings survive unplugging, reconnecting, and rearranging | DisplayIdentity.swift |
 | `[D-doc-check]` | TESTING.md:229 "Rules" | A unit test checks the docs' tags and references, and keeps `docs/INDEX.md` current | DocIndex.swift |
-| `[D-dock-while-open]` | spec/interface.md:142 "Dock icon and app menu" | Phases shows a Dock icon, and appears in the ⌘Tab switcher, only while its window is open | DockPresence.swift, FirstCloseTip.swift, OpenPhasesWindow.swift, PhasesApp.swift, WindowLayoutConfigurator.swift |
+| `[D-dock-while-open]` | spec/interface.md:151 "Dock icon and app menu" | Phases shows a Dock icon, and appears in the ⌘Tab switcher, only while its window is open | DockPresence.swift, FirstCloseTip.swift, OpenPhasesWindow.swift, PhasesApp.swift, WindowLayoutConfigurator.swift |
 | `[D-duplicate-phase]` | spec/window.md:277 "Phases window (one window for everything)" | Duplicate makes a copy of a phase | Phase.swift, PhaseEditorRulesTests.swift, PhaseTests.swift, PhasesWindow.swift, WallpaperScheduler.swift |
 | `[D-editor-checks]` | testing/phase-editor-checks.md:11 "Phase editor checks (draft 63)" | The redesigned phase editor is checked by hand before it merges | PhaseEditorTests.swift |
 | `[D-editor-labels]` | spec/phase-editor.md:43 "Phase editor" | Row labels are plain words with no trailing "…" | EditorRow.swift |
@@ -58,10 +58,10 @@ tests"). Line numbers are as of the last run.
 | `[D-fade-in]` | spec/transitions.md:79 "Transitions" | fading the new image in over the old one | CrossfadeController.swift |
 | `[D-fake-photos]` | TEST-TOOLS.md:255 "Launch arguments" | never touch the Photos library (draft 54) | EmptyGridTests.swift, EmptyLibraryPrompt.swift, FakePhotosProvider.swift, ImageLibrary.swift, ImageSourcesSection.swift, PhasesApp.swift, PhasesUITests.swift, PhotosProvider.swift, PhotosSourcesTests.swift, ReviewLaunch.swift, TestImages.swift, UITestMode.swift, main.swift |
 | `[D-first-close-tip]` | spec/onboarding.md:124 "First close: the menu bar tip" | The first time the Phases window closes after a first launch, a popover points at Phases' menu bar icon | FirstCloseTip.swift, Onboarding.swift, OnboardingTests.swift, PhasesWindow.swift, SyntheticInput.swift, WallpaperScheduler.swift |
-| `[D-first-launch-shows-window]` | spec/interface.md:217 "Dock icon and app menu" | The first launch opens the window | FirstLaunch.swift, FirstLaunchTests.swift, FirstLaunchWindow.swift, MenuBarLabel.swift, PhasesApp.swift, ReopenHandler.swift, UITestMode.swift, WallpaperScheduler.swift |
+| `[D-first-launch-shows-window]` | spec/interface.md:226 "Dock icon and app menu" | The first launch opens the window | FirstLaunch.swift, FirstLaunchTests.swift, FirstLaunchWindow.swift, MenuBarLabel.swift, PhasesApp.swift, ReopenHandler.swift, UITestMode.swift, WallpaperScheduler.swift |
 | `[D-follow-links]` | spec/image-library.md:128 "Image library" | Symlinks and Finder aliases count as what they point to | FolderScan.swift, FolderScanTests.swift, ImageLibrary.swift, LibraryListing.swift |
 | `[D-footer-ax-labels]` | spec/window.md:269 "Phases window (one window for everything)" | + and − carry explicit accessibility labels | ImageSourcesSection.swift, PhasesWindow.swift |
-| `[D-github-help-item]` | spec/interface.md:270 "Dock icon and app menu" | Help › Phases on GitHub opens https://github.com/rmohns/Phases | PhasesCommands.swift |
+| `[D-github-help-item]` | spec/interface.md:279 "Dock icon and app menu" | Help › Phases on GitHub opens https://github.com/rmohns/Phases | PhasesCommands.swift |
 | `[D-grid-collapse-saved]` | spec/image-library.md:491 "Image library" | The collapsed headings are saved | GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageLibrary.swift |
 | `[D-grid-collapse]` | spec/image-library.md:417 "Image library" | Every heading in the grid can collapse | GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageLibrary.swift, ImageSourcesTests.swift, PhasesApp.swift, SyntheticInput.swift |
 | `[D-grid-one-tab-stop]` | spec/image-library.md:498 "Image library" | Keyboard: the thumbnail grid is one Tab stop | FocusTests.swift, GridCollapseTests.swift, GridOutline.swift, GridOutlineTests.swift, ImageGrid.swift, ImageGridNavigation.swift, ImageGridNavigationTests.swift, ImageSourcesTests.swift, PhotosProvider.swift, PhotosSourcesTests.swift |
@@ -88,8 +88,9 @@ tests"). Line numbers are as of the last run.
 | `[D-memory-flat]` | spec/project.md:167 "Memory" | Memory doesn't build up with wallpaper changes |  |
 | `[D-memory-in-about]` | spec/window.md:678 "Pause banner and Settings" | Memory | LowMemoryNote.swift, LowMemoryNoteTests.swift, MemoryUse.swift, SettingsView.swift |
 | `[D-memory-protocol]` | testing/memory-checks.md:11 "Memory checks (draft 32; covers, draft 33)" | Memory is checked by hand, ten changes per run, at least two runs before a change and two after |  |
-| `[D-menu-no-shortcuts]` | spec/interface.md:131 "Menu bar menu" | The current image's filename is not shown in the menu | MenuContent.swift |
+| `[D-menu-no-shortcuts]` | spec/interface.md:140 "Menu bar menu" | The current image's filename is not shown in the menu | MenuContent.swift |
 | `[D-menu-pause-verb]` | spec/interface.md:112 "Menu bar menu" | Pause Wallpaper Changes | MenuContent.swift, PauseBanner.swift, WallpaperScheduler.swift |
+| `[D-menu-settings]` | spec/interface.md:128 "Menu bar menu" | Settings… | MenuContent.swift, MenuSettingsTests.swift, PhasesWindow.swift, WallpaperScheduler.swift |
 | `[D-menu-status-header]` | spec/interface.md:93 "Menu bar menu" | Kept short | MenuContent.swift |
 | `[D-menubar-icon-paused]` | spec/interface.md:83 "Icons" | While paused, for any reason, the icon shows a small pause badge | MenuBarLabel.swift, PauseBannerTests.swift |
 | `[D-menubar-icon]` | spec/interface.md:53 "Icons" | Menu bar icon | MenuBarLabel.swift, WelcomeSheet.swift |
@@ -103,7 +104,7 @@ tests"). Line numbers are as of the last run.
 | `[D-notice-opens-window]` | spec/outside-change.md:88 "Wallpaper changed outside Phases" | Clicking the notification opens the Phases window | FirstLaunchWindow.swift, MenuBarLabel.swift, OpenPhasesWindow.swift, PauseNotifier.swift, WindowRequest.swift |
 | `[D-onboarding-light]` | spec/onboarding.md:17 "Onboarding" | Onboarding is light: one sheet, one tip, and empty states that do the work | Onboarding.swift |
 | `[D-one-window]` | spec/window.md:12 "Phases window (one window for everything)" | A single resizable window with a sidebar | App.swift, PhasesCommands.swift, PhasesWindow.swift |
-| `[D-open-here]` | spec/interface.md:175 "Dock icon and app menu" | "Open Phases…" brings the window to the Space you're on; the Dock and ⌘Tab take you to the window | OpenPhasesWindow.swift, WindowSpaceMover.swift |
+| `[D-open-here]` | spec/interface.md:184 "Dock icon and app menu" | "Open Phases…" brings the window to the Space you're on; the Dock and ⌘Tab take you to the window | OpenPhasesWindow.swift, WindowSpaceMover.swift |
 | `[D-order-row]` | spec/phase-editor.md:169 "Phase editor" | Show images | Phase.swift |
 | `[D-outside-change-check]` | testing/outside-change-check.md:11 "Outside change check (draft 37)" | Pausing for a wallpaper picked elsewhere is checked by hand |  |
 | `[D-outside-change-notice]` | spec/outside-change.md:82 "Wallpaper changed outside Phases" | Telling the user | MenuContent.swift, PauseNotifier.swift |
@@ -128,12 +129,12 @@ tests"). Line numbers are as of the last run.
 | `[D-photos-sources]` | spec/photos.md:16 "33)", unless noted." | A Photos album, or a folder of albums, can be an image source | CancelKeysTests.swift, EmptyLibraryPrompt.swift, ImageLibrary.swift, ImageSource.swift, ImageSourceTests.swift, ImageSourcesSection.swift, PhotoKitProvider.swift, PhotosAlbumSheet.swift, PhotosProvider.swift, PhotosSourcesTests.swift |
 | `[D-photos-version]` | spec/photos.md:73 "33)", unless noted." | The wallpaper is the photo as it looks in Photos | ImageLibrary.swift, PhotoCache.swift, PhotoCacheRules.swift, PhotoCacheRulesTests.swift, PhotoKitProvider.swift, PhotosProvider.swift |
 | `[D-problem-info-symbol]` | spec/image-library.md:256 "Image library" | The label is orange text followed by a gray info symbol (`info.circle`), with no warning symbol | ImageSourcesSection.swift |
-| `[D-quit-confirm]` | spec/interface.md:277 "Dock icon and app menu" | Quit Phases (⌘Q) asks first | CancelKeysTests.swift, PhasesCommands.swift, QuitConfirmation.swift, SettingsView.swift, WallpaperScheduler.swift |
+| `[D-quit-confirm]` | spec/interface.md:286 "Dock icon and app menu" | Quit Phases (⌘Q) asks first | CancelKeysTests.swift, PhasesCommands.swift, QuitConfirmation.swift, SettingsView.swift, WallpaperScheduler.swift |
 | `[D-record-after-wait]` | spec/photos.md:121 "33)", unless noted." | A change is saved only once it shows | ChangeRecord.swift, ChangeRecordTests.swift, WallpaperScheduler.swift |
 | `[D-reduce-motion-note]` | spec/transitions.md:15 "Transitions" | Settings says when Reduce Motion turns transitions off | CrossfadeController.swift, ReduceMotionNote.swift, ReduceMotionNoteTests.swift, SettingsView.swift, WallpaperScheduler.swift |
 | `[D-refs-by-id]` | SPEC.md:32 "Design decisions" | Cross-references use a `[D-…]` or `[Q-…]` tag or a section title, never a section number | DocIndex.swift |
 | `[D-refused-shown]` | spec/image-library.md:285 "Image library" | Items Phases may not read are shown in Settings, not skipped silently | ImageLibrary.swift, ImageSourcesSection.swift, SourceProblem.swift, SourceProblemTests.swift |
-| `[D-reopen-shows-window]` | spec/interface.md:197 "Dock icon and app menu" | Launching Phases while it's already running shows the window | App.swift, MenuBarLabel.swift, OpenPhasesWindow.swift, PhasesApp.swift, RelaunchTests.swift, ReopenHandler.swift, WindowRequest.swift |
+| `[D-reopen-shows-window]` | spec/interface.md:206 "Dock icon and app menu" | Launching Phases while it's already running shows the window | App.swift, MenuBarLabel.swift, OpenPhasesWindow.swift, PhasesApp.swift, RelaunchTests.swift, ReopenHandler.swift, WindowRequest.swift |
 | `[D-reset-on-quick-return]` | spec/transitions.md:161 "The persistent cover" | Left just after the set | CrossfadeController.swift |
 | `[D-restore-file-check]` | spec/sandbox.md:137 "What changes inside the sandbox" | Restoring checks a file is gone before skipping it | RestorePoint.swift, SystemWallpaperCheck.swift, SystemWallpaperCheckTests.swift |
 | `[D-restore-on-quit]` | spec/launch-and-quit.md:39 "Restore original wallpaper on quit" | App preference: Restore original wallpaper when quitting | SettingsView.swift, WallpaperCheckTests.swift, WallpaperScheduler.swift |
@@ -420,7 +421,7 @@ No longer defined; mentioned as replaced or retired. The mention says what repla
 | Tag | Mentioned in |
 |---|---|
 | `[D-cover-settle]` | experiments/X-cover-settle.md:17, spec/transitions.md:101, spec/transitions.md:391 |
-| `[D-quit-in-window]` | spec/interface.md:244 |
+| `[D-quit-in-window]` | spec/interface.md:253 |
 | `[D-relative-paths]` | spec/image-library.md:183 |
 | `[D-settings-schedule-switch]` | spec/window.md:616 |
 | `[D-sharing-no-interface]` | spec/displays.md:154, spec/window.md:651 |

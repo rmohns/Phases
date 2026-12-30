@@ -203,6 +203,13 @@ struct PhasesWindow: View {
     .sheet(isPresented: showsWelcome) {
       WelcomeSheet(scheduler: scheduler) { selection = .settings }
     }
+    // [D-menu-settings] `initial` for a request made before the window
+    // first opened.
+    .onChange(of: scheduler.wantsSettings, initial: true) {
+      guard scheduler.wantsSettings else { return }
+      selection = .settings
+      scheduler.wantsSettings = false
+    }
     .onAppear {
       windowOpened()
       scheduler.library.reload()

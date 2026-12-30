@@ -17,6 +17,9 @@ final class WallpaperScheduler {
   /// [D-welcome-sheet] Whether the welcome sheet is on the window: set on a
   /// first launch and by Help › Welcome to Phases [D-welcome-help-item].
   var showsWelcome = false
+  /// [D-menu-settings] Set by the menu bar menu's Settings…; the window
+  /// selects Settings and clears it, at once or when it next opens.
+  var wantsSettings = false
 
   var phases: [Phase] {
     didSet {
