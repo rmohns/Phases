@@ -360,6 +360,11 @@ a Finder window on its folder and selects nothing for the phase. The test
 closes that window again. In `PhotosSourcesTests`, a folder image has the
 menu and a photo in the same grid doesn't.
 
+### Setup wording tests (draft 82)
+
+`SetupWordingTests`: the welcome sheet and the empty grid say that one or
+more albums or folders can be added `[D-setup-says-several]`.
+
 ### Not covered here
 
 - Crossfade timing (the twitch) and the persistent cover's Space behavior

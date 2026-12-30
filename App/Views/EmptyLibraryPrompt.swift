@@ -29,7 +29,8 @@ struct EmptyLibraryPrompt: View {
         .padding(.bottom, 4)
       Text("No Images Yet")
         .font(.headline)
-      Text("Add a Photos album or a folder of images to choose from.")
+      // [D-setup-says-several]
+      Text("Add one or more Photos albums or folders, then pick images for each phase.")
         .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
       // The same size, whatever their titles' lengths.

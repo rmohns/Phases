@@ -55,7 +55,8 @@ in detail: [photos.md](photos.md).
     offers to add one** (draft 72, `[D-onboarding-light]`). In place of
     the empty list and its + / − bar, the box holds the same prompt as
     the empty grid `[D-empty-grid-add]`: the symbol, **No Images Yet**,
-    "Add a Photos album or a folder of images to choose from.", and
+    "Add one or more Photos albums or folders, then pick images for each
+    phase." `[D-setup-says-several]`, and
     **Add Photos Album…** and **Add Folder…** side by side, then "Or drag
     folders here." in secondary text `[D-settings-help-size]` under the
     buttons (small text through draft 78).
