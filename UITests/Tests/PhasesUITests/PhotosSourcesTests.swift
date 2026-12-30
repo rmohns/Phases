@@ -56,6 +56,29 @@ extension PhasesUITests {
       }
     }
 
+    /// [D-image-menu] A photo has no file, so no context menu; a folder's
+    /// image in the same grid has one, which shows right-clicks land.
+    @Test func onlyFolderImagesHaveAContextMenu() async throws {
+      try await Self.withPhotos { app in
+        try await Self.openSettings(app)
+        try await Self.openAlbumSheet(app)
+        try await Self.chooseAlbum(app, "\(Photos.beach), \(Photos.beachCount) photos")
+        try await Self.addChosen(app)
+        try await app.click(try #require(try app.row(named: "Morning")))
+        let file = try await waitFor("a folder image") {
+          try? app.window().first { $0.role == "AXButton" && ($0.label ?? "").hasPrefix("Second Image") }
+        }
+        let items = try await app.openContextMenu(on: file)
+        #expect(items.map(\.title) == ["Show in Finder"], "The file's menu: \(items.map(\.summary))")
+        try await app.press(.escape)
+        let photo = try await app.scrollIntoView("a photo") {
+          try? app.window().first { $0.role == "AXButton" && ($0.label ?? "").hasPrefix("\(Photos.beach) 0") }
+        }
+        let none = try await app.openContextMenu(on: photo)
+        #expect(none.isEmpty, "A photo has a menu: \(none.map(\.summary))")
+      }
+    }
+
     /// [D-photos-sources] A folder of albums is one source: its count is
     /// every album's photos, its grid heading is the folder's name, and each
     /// album under it is a subheading.
