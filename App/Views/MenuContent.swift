@@ -29,6 +29,12 @@ struct MenuContent: View {
     Button("Open Phases…") {
       openWindow.showPhasesWindow()
     }
+    // [D-menu-settings] The window may never have been opened, so there's
+    // no sidebar selection to set from here; it picks up the request.
+    Button("Settings…") {
+      scheduler.wantsSettings = true
+      openWindow.showPhasesWindow()
+    }
   }
 
   /// [D-menu-status-header] One compact line, e.g. "Dusk · until 7:13 PM".

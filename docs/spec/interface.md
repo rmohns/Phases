@@ -125,6 +125,15 @@ following the pattern of Apple's own menu bar extras (e.g. Time Machine's
     pause banner's button `[D-window-pause-banner]` use the same words.
     Drafts 36–59 said Pause Schedule / Resume Schedule.
 - **Open Phases…**: opens the Phases window
+- `[D-menu-settings]` **Settings…**, below Open Phases…: opens the Phases
+  window with Settings selected in the sidebar `[D-one-window]`, whether
+  the window was open, closed, or never opened (draft 80, GitHub issue
+  #55). The same as Settings… in the app menu `[D-app-menu]`, but
+  without its ⌘, shown `[D-menu-no-shortcuts]`.
+  - *Why:* a new user asked whether "Settings" meant macOS's System
+    Settings. The app menu's Settings… shows only while the Phases window
+    is in front; the menu bar icon is where a new user is most likely to
+    look (author, 2026-12-30).
 - If location access is denied and a phase needs it, one extra dimmed line
   says so (see "Location").
 
