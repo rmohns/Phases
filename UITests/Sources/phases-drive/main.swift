@@ -10,6 +10,7 @@ import PhasesUIDriver
 //   swift run phases-drive where            pointer position
 //   swift run phases-drive move <x> <y>     global points, top-left origin
 //   swift run phases-drive click <x> <y>
+//   swift run phases-drive rightclick <x> <y>
 //   swift run phases-drive key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl]
 //   swift run phases-drive flags            modifiers the system reads as held
 //                                           (sends no input)
@@ -41,7 +42,7 @@ func describe(_ modifiers: [SyntheticInput.Modifier]) -> String {
   modifiers.isEmpty ? "none" : modifiers.map(\.description).joined(separator: ", ")
 }
 
-let usage = "usage: phases-drive where | move <x> <y> | click <x> <y> | wheel <x> <y> <lines> | swipe <x> <y> <pixels> | key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl] | flags | photos-library | launch [--new-user] [--first-launch] [--no-images] [--photos] [--app <path>]"
+let usage = "usage: phases-drive where | move <x> <y> | click <x> <y> | rightclick <x> <y> | wheel <x> <y> <lines> | swipe <x> <y> <pixels> | key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl] | flags | photos-library | launch [--new-user] [--first-launch] [--no-images] [--photos] [--app <path>]"
 let modifierNames: [String: SyntheticInput.Modifier] = ["shift": .shift, "cmd": .command, "opt": .option, "ctrl": .control]
 
 let args = CommandLine.arguments.dropFirst()
@@ -57,6 +58,10 @@ case "click":
   guard let target = point(args.dropFirst()) else { fail("usage: click <x> <y>") }
   try await SyntheticInput.click(at: target)
   print("click at \(Int(target.x)),\(Int(target.y))")
+case "rightclick":
+  guard let target = point(args.dropFirst()) else { fail("usage: rightclick <x> <y>") }
+  try await SyntheticInput.rightClick(at: target)
+  print("right-click at \(Int(target.x)),\(Int(target.y))")
 case "key":
   let keys: [String: SyntheticInput.Key] = [
     "tab": .tab, "down": .downArrow, "right": .rightArrow, "x": .x,

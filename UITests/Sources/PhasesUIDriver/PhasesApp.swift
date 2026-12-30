@@ -567,6 +567,24 @@ public final class PhasesApp {
     return shown
   }
 
+  /// Right-clicks `node` and returns its context menu's items, or none if no
+  /// menu opens within `timeout` [D-image-menu].
+  public func openContextMenu(on node: AXNode, timeout: Duration = .seconds(2)) async throws -> [AXNode] {
+    try await ensureFrontmost()
+    try await SyntheticInput.rightClick(at: try center(of: node))
+    // Only items really on screen: a closed menu's items can stay in the
+    // tree at a made-up position.
+    let shown = {
+      self.app.descendants().filter { $0.role == kAXMenuItemRole && ($0.title ?? "") != "" && self.isOwnedByUs($0) }
+    }
+    return (try? await waitFor("a context menu", timeout: timeout) { shown().isEmpty ? nil : shown() }) ?? []
+  }
+
+  /// Clicks an item of an open context menu.
+  public func chooseContextMenuItem(_ item: AXNode) async throws {
+    try await clickOwnElement(item, what: item.title ?? "the menu item")
+  }
+
   /// Clicks `inset` points in from the node's top-left corner instead of its
   /// center, for checking that a control's whole frame responds. Refuses a
   /// point outside the node or outside the window.

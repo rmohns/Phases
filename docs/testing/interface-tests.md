@@ -353,6 +353,13 @@ with one `[D-image-header]`.
 opens the window with Settings selected, both when the window has never
 been opened and when it was closed with a phase selected.
 
+### Image menu tests (draft 81)
+
+`ImageMenuTests`: Show in Finder on a folder image `[D-image-menu]` opens
+a Finder window on its folder and selects nothing for the phase. The test
+closes that window again. In `PhotosSourcesTests`, a folder image has the
+menu and a photo in the same grid doesn't.
+
 ### Not covered here
 
 - Crossfade timing (the twitch) and the persistent cover's Space behavior

@@ -244,10 +244,26 @@ struct ImageGrid: View {
       isFocused = true
       toggle(name, extendingRange: NSEvent.modifierFlags.contains(.shift))
     }
+    // [D-image-menu] The image clicked, not the selection. No file, no
+    // menu: a photo from Photos.
+    .contextMenu {
+      if let url = library.url(for: name) {
+        Button("Show in Finder") { showInFinder(url) }
+      }
+    }
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(library.isPhoto(name) ? library.fileName(of: name) : ImageLibrary.path(of: name))
     .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     .accessibilityAction { toggle(name, extendingRange: false) }
+    .accessibilityActions {
+      if let url = library.url(for: name) {
+        Button("Show in Finder") { showInFinder(url) }
+      }
+    }
+  }
+
+  private func showInFinder(_ url: URL) {
+    NSWorkspace.shared.activateFileViewerSelecting([url])
   }
 
   private var emptyMessage: String {

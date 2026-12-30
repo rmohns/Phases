@@ -540,6 +540,20 @@ in detail: [photos.md](photos.md).
   - *Verified* 2026-10-28 by the author: Tab enters and leaves the grid in
     one stop, arrows (including up/down column math) and ⇧-Space work, and
     the window scrolls to follow the cursor.
+- `[D-image-menu]` **Right-clicking an image from a folder offers Show in
+  Finder** (draft 81, GitHub issue #45). It opens a Finder window with the
+  file selected, as Show in Finder does for a source in Settings
+  `[D-image-sources]`. Control-click works too, as for any context menu.
+  - It acts on the image clicked, and only that one, and leaves the
+    phase's selection alone. *Why:* "selected" in this grid means "used by
+    this phase", not "what a command acts on" as in Finder, so acting on
+    the selection could open dozens of files.
+  - An image reached through a symlink or alias `[D-follow-links]` shows
+    the original file, the one Phases reads.
+  - A photo from a Photos source has no menu: it has no file to show, and
+    a way to show it in Photos isn't known (*recalled*
+    `[D-photos-sources]`, not researched).
+  - VoiceOver has Show in Finder as an action on the image.
 - `[D-grid-release-on-close]` **Closing the Phases window releases the
   grid's thumbnails.** Reopening it loads them again.
   - *Why:* the closed window kept every thumbnail and its view for as

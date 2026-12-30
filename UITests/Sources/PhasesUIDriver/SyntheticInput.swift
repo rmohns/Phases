@@ -32,6 +32,15 @@ public enum SyntheticInput {
     try await pause(0.2)
   }
 
+  /// A right-click, for context menus [D-image-menu].
+  package static func rightClick(at point: CGPoint) async throws {
+    post(.mouseMoved, at: point)
+    try await pause(0.05)
+    post(.rightMouseDown, at: point, button: .right)
+    post(.rightMouseUp, at: point, button: .right)
+    try await pause(0.2)
+  }
+
   /// A click with `modifiers` held (⇧-click, ⌥-click; draft 64). Each
   /// modifier goes down as a key of its own before the click and up after
   /// it, as `press` does, and the click carries their flags. Throws if any
@@ -203,9 +212,11 @@ public enum SyntheticInput {
   /// [L-click-state-not-needed]. Taken from MDPrinter's copy of this
   /// driver (`e40eef1`), whose claim that AppKit read `clickCount` 0 is
   /// unsupported.
-  private static func post(_ type: CGEventType, at point: CGPoint, flags: CGEventFlags = []) {
-    let event = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: .left)
-    if [.leftMouseDown, .leftMouseUp, .leftMouseDragged].contains(type) {
+  private static func post(
+    _ type: CGEventType, at point: CGPoint, flags: CGEventFlags = [], button: CGMouseButton = .left
+  ) {
+    let event = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: button)
+    if [.leftMouseDown, .leftMouseUp, .leftMouseDragged, .rightMouseDown, .rightMouseUp].contains(type) {
       event?.setIntegerValueField(.mouseEventClickState, value: 1)
     }
     if !flags.isEmpty { event?.flags = flags }

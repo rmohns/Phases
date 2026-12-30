@@ -26,7 +26,8 @@ Used by both groups. Reference, not steps.
   new input helpers; if something's missing (a key, a right-click), add
   it to `SyntheticInput` and `phases-drive`.
   - From `UITests/`: `swift run phases-drive where`,
-    `… move <x> <y>`, `… click <x> <y>`,
+    `… move <x> <y>`, `… click <x> <y>`, `… rightclick <x> <y>` (from
+    2026-12-30, for `[D-image-menu]`),
     `… key tab|down|right|x|escape|return|period|w [shift] [cmd] [opt] [ctrl]` (period and the Escape and Return keys from 2026-11-28, for `[D-cancel-keys]`; W from 2026-11-29, so ⌘W can close the window for `[D-first-close-tip]`; modifiers are pressed
     around the key `[D-input-modifier-keys]`), and `… flags`, which sends
     no input and prints the modifiers the system reads as held.
