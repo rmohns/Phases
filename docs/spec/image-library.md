@@ -57,7 +57,8 @@ in detail: [photos.md](photos.md).
     the empty grid `[D-empty-grid-add]`: the symbol, **No Images Yet**,
     "Add a Photos album or a folder of images to choose from.", and
     **Add Photos Album…** and **Add Folder…** side by side, then "Or drag
-    folders here." in small secondary text under the buttons.
+    folders here." in secondary text `[D-settings-help-size]` under the
+    buttons (small text through draft 78).
     - The buttons do what the + menu's items do `[D-photos-sources]`.
       The box then shows the list with the new source selected, and the
       + / − bar under it, as usual.

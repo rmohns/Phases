@@ -626,8 +626,8 @@ and to Settings, not to the phase editor.
      `[D-window-title-phases]` (author, 2026-11-25).
   1. The pause switch `[D-settings-pause-switch]`, then in the same
      section (draft 76) **Keep all Spaces in sync** `[D-sync-spaces]`,
-     with a note under it, in the style of Launch & Quit's switch
-     notes: "When you switch Spaces, the wallpaper may take a moment to
+     with a note under it, as Launch & Quit's switches have
+     `[D-settings-help-size]`: "When you switch Spaces, the wallpaper may take a moment to
      catch up." Always enabled, pause or not: it's a preference, not a
      control of the moment.
      - *Why here:* it's about whether Phases changes the wallpaper, as
@@ -656,6 +656,19 @@ and to Settings, not to the phase editor.
     2026-11-24, GitHub issue #2).
   - *Replaced:* drafts up to 59 ran Schedule, Image Sources, Displays,
     Transition, Startup, Location, Quitting, About.
+- `[D-settings-help-size]` **All help text in Settings is body size,** in
+  the secondary color (draft 79, GitHub issue #58). Help text is any
+  sentence that explains a setting or a state: the notes under switches
+  (Keep all Spaces in sync, Launch & Quit), the Reduce Motion, low-memory
+  and Location notes, the Photos Cache's low-disk line, and "Or drag
+  folders here." in the empty Image Sources box.
+  - It has to be set on notes inside a switch's or a row's label: a
+    grouped form draws a label's second line smaller by itself.
+  - Not help text, so not covered: a source row's second line (location
+    and count), which is the row's data, in small text.
+  - *Why:* smaller help text looks nice, but the loss of readability is
+    too big a cost (author, 2026-12-30). Through draft 78 it came in two
+    sizes, depending on how each note was built.
 - `[D-version-in-settings]` **About section,** last in Settings, below
   Launch & Quit, one line each:
   - **Version:** the app's version and build number, e.g. "0.1 (47)".
@@ -697,7 +710,7 @@ and to Settings, not to the phase editor.
     - Shown only when there's a Photos source or the cache isn't empty,
       so someone using only folders never sees it.
     - **While the low-disk rule applies** `[D-photos-cache-cleanup]`, a
-      second line in secondary text under it: "Kept small because the
+      second line in secondary text `[D-settings-help-size]` under it: "Kept small because the
       disk has less than 25.6 GB free." It goes when space comes back
       (as of the last reading). This is the only place Phases says so:
       not a banner (see the low-disk *Why* in `[D-photos-cache-cleanup]`).

@@ -1,5 +1,21 @@
 import SwiftUI
 
+/// [D-settings-help-size] A note under a switch's or row's title. A grouped
+/// form draws a label's second line smaller unless its size is set.
+private struct HelpText: View {
+  var text: String
+
+  init(_ text: String) { self.text = text }
+
+  var body: some View {
+    Text(text)
+      .font(.body)
+      .foregroundStyle(.secondary)
+  }
+}
+
+/// [D-settings-help-size] All help text here is body size: `HelpText` in
+/// labels, plain secondary `Text` elsewhere.
 struct SettingsView: View {
   @Bindable var scheduler: WallpaperScheduler
   @State private var isConfirmingLaunchAtLogin = false
@@ -23,7 +39,7 @@ struct SettingsView: View {
         // [D-sync-spaces] Right after the pause switch, always enabled.
         Toggle(isOn: $scheduler.keepsSpacesInSync) {
           Text("Keep all Spaces in sync")
-          Text(SpaceSync.note)
+          HelpText(SpaceSync.note)
         }
           // [D-ui-test-ids]
           .accessibilityIdentifier("syncSpacesSwitch")
@@ -86,7 +102,6 @@ struct SettingsView: View {
         if let note = ReduceMotionNote.text(reducesMotion: scheduler.reducesMotion) {
           VStack(alignment: .leading, spacing: 6) {
             Text(note)
-              .font(.caption)
               .foregroundStyle(.secondary)
             // Opens only when clicked; Phases never opens it by itself.
             Button("Open Motion Settings…") {
@@ -119,7 +134,7 @@ struct SettingsView: View {
         }
         Toggle(isOn: $scheduler.restoresWallpaperOnQuit) {
           Text("Restore original wallpaper when quitting")
-          Text(
+          HelpText(
             scheduler.restoresWallpaperOnQuit
               ? "Quitting Phases puts back the wallpaper you had before it started."
               : "Quitting Phases keeps the current wallpaper."
@@ -128,7 +143,7 @@ struct SettingsView: View {
         // [D-quit-confirm] Turns the question back on after "Don't ask again".
         Toggle(isOn: $scheduler.asksBeforeQuitting) {
           Text("Ask before quitting")
-          Text("Quit Phases (⌘Q) checks first, and offers to keep Phases running in the menu bar.")
+          HelpText("Quit Phases (⌘Q) checks first, and offers to keep Phases running in the menu bar.")
         }
       }
 
@@ -179,7 +194,7 @@ struct SettingsView: View {
             Text("Photos Cache")
             // [D-photos-cache-cleanup] The only place the low-disk rule is said.
             if photoCacheUsage.isLowDisk {
-              Text("Kept small because the disk has less than 25.6 GB free.")
+              HelpText("Kept small because the disk has less than 25.6 GB free.")
             }
           }
         }
@@ -227,7 +242,6 @@ private struct LocationStatusView: View {
       VStack(alignment: .leading, spacing: 6) {
         Label("Location access is off", systemImage: "location.slash")
         Text("Dawn and dusk phases are skipped until you allow access in System Settings › Privacy & Security › Location Services.")
-          .font(.caption)
           .foregroundStyle(.secondary)
         Button("Open Location Settings…") {
           if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices") {
