@@ -51,8 +51,8 @@ struct EmptyLibraryPrompt: View {
       .fixedSize()
       .padding(.top, 12)
       if showsDropHint {
+        // [D-settings-help-size]
         Text("Or drag folders here.")
-          .font(.caption)
           .foregroundStyle(.secondary)
           .padding(.top, 4)
       }

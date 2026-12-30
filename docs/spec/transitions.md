@@ -17,6 +17,8 @@ by step.
   Accessibility › Display), the Transition section shows: "Transitions
   are off because Reduce Motion is on in System Settings." With it off,
   no note. The note follows the system setting while Settings is open.
+  It's body size, as all help text in Settings is
+  `[D-settings-help-size]` (a caption through draft 78).
   - While Reduce Motion is on, the Transition and Duration controls are
     dimmed and can't be changed: they'd have no effect
     `[D-no-fade-cases]`, and a control that does nothing shouldn't look
